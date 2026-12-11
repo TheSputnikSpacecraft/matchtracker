@@ -1,0 +1,55 @@
+{
+  "dataset": "SoccerNet/SN-GSR-2025",
+  "train": {
+    "clips": 57,
+    "frames": 42750,
+    "frames_with_ball": 40234,
+    "frames_with_pitch_lines": 42750,
+    "boxes": {
+      "ball": 40931,
+      "goalkeeper": 24107,
+      "player": 604971,
+      "referee": 61546
+    },
+    "clips_per_game": {
+      "4": 18,
+      "6": 19,
+      "9": 20
+    }
+  },
+  "valid": {
+    "clips": 58,
+    "frames": 43500,
+    "frames_with_ball": 40439,
+    "frames_with_pitch_lines": 43500,
+    "boxes": {
+      "ball": 40900,
+      "goalkeeper": 26020,
+      "player": 619500,
+      "referee": 61847
+    },
+    "clips_per_game": {
+      "2": 18,
+      "3": 21,
+      "5": 19
+    }
+  },
+  "test": {
+    "clips": 49,
+    "frames": 36750,
+    "frames_with_ball": 33804,
+    "frames_with_pitch_lines": 36750,
+    "boxes": {
+      "ball": 34129,
+      "goalkeeper": 19459,
+      "player": 464689,
+      "referee": 44957
+    },
+    "clips_per_game": {
+      "11": 14,
+      "7": 16,
+      "8": 19
+    }
+  },
+  "games_in_more_than_one_split": {}
+}

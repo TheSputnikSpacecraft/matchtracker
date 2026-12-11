@@ -1,0 +1,47 @@
+# Decision log
+
+Newest last. Each entry: what we chose, why, and what it costs.
+
+## D1. Ultralytics YOLO, AGPL-3.0 repo
+**Why:** fastest route to a fine-tuned detector with ONNX and OpenVINO export.
+**Cost:** this repo must be AGPL-3.0. A company wanting closed-source use would need Ultralytics'
+paid licence, or a permissively licensed detector such as RT-DETR.
+
+## D2. Two datasets
+**Why:** SoccerNet GSR has a moving camera with dense labels, so it gives the benchmark numbers.
+SoccerTrack v2 is CC BY 4.0, so its video can be shown publicly, and it has pass labels.
+**Cost:** two visual domains. A model tuned on one may do worse on the other, so report both.
+
+## D3. OpenVINO first, TensorRT as a stretch
+**Why:** the development laptop has an Intel Core Ultra 9 185H with Arc graphics and no NVIDIA GPU.
+**Cost:** numbers are not comparable with NVIDIA benchmarks; always name the hardware.
+
+## D4. Do not use SoccerTrack v2's ball track when scoring passes
+**Why:** it is reconstructed from the pass labels themselves, so using it would leak the answers.
+**Cost:** pass scores will look lower, because they include our own ball-detection errors.
+
+## D5. Read SoccerNet zips by HTTP range request
+**Why:** the splits are 9-11 GB zips. Reading a zip's index first lets us fetch single clips.
+**Cost:** many small requests, so it is slower than a bulk download when a whole split is needed.
+
+## D6. Drop old frames live, never in evaluation
+**Why:** a live view must not fall further behind; an evaluation must be repeatable.
+**Cost:** live accuracy can be lower than measured accuracy, so the drop rate is reported too.
+
+## Known issues to handle
+- **Cut-off players (M4):** when the frame edge hides a player's feet, the bottom of the box is not
+  the foot point, so the pitch position is wrong. Seen in SNGS-147 frame 1.
+- **SoccerNet terms:** the Hugging Face repo is tagged GPL-3.0, which is unusual for video. Until
+  clarified: research use only, and no frames or clips published here.
+- **Few matches:** each SoccerNet split has only 3 matches (see `eval/results/data_report.json`).
+  No match is in two splits, but thousands of test frames are still only 3 independent samples of
+  kits, stadiums and lighting. Report results per match, not just overall.
+- **Duplicate balls:** some frames have more than one ball label; M3 must handle this.
+- **The panorama is curved (M1/M4):** SoccerTrack stitches several views, so straight pitch lines
+  bend and one homography does not fit. Correct the distortion first, then fit; measure both.
+- **Spare balls and bystanders (M2/M3):** SoccerTrack frames show loose balls and people beyond the
+  touchline. Ignore detections that map outside the pitch.
+- **Partial labels:** SoccerTrack's 4-minute clips have boxes for the 22 players only (no ball or
+  referee), so ball and referee scores come from SoccerNet.
+- **Pass labels are not aligned to the 4-minute clips (M5):** event times refer to the full-half
+  videos, and the clips' start times are undocumented. Find the offset, or cut from a half video.

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+dist/
+
+# Secrets
+.env
+
+# Datasets, weights and media are downloaded or generated, never committed
+/data/
+/weights/
+*.pt
+*.onnx
+*.mp4
+*.zip
+
+# Frontend
+node_modules/
+
+# Editor / OS
+.vscode/
+.DS_Store

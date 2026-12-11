@@ -1,0 +1,11 @@
+# Validated by matchtracker.config.Settings. Unknown keys are rejected.
+data:
+  root: data
+  soccernet_repo: SoccerNet/SN-GSR-2025
+  soccertrack_repo: atomscott/soccertrack-v2
+  # Official SoccerTrack v2 split. Tune on validation only.
+  soccertrack_validation: ["117093", "132877"]
+  soccertrack_test: ["128057", "132831"]
+pitch:
+  length_m: 105.0
+  width_m: 68.0
