@@ -9,3 +9,28 @@ data:
 pitch:
   length_m: 105.0
   width_m: 68.0
+detection:
+  weights: weights/yolo26n.pt
+  # Low on purpose: ByteTrack uses weak boxes to keep an existing track alive.
+  confidence: 0.1
+  tile_width: 768
+  tile_overlap: 100
+  # Rows of the SoccerTrack panorama that contain the pitch. The rest is sky and advertising.
+  roi_top: 120
+  roi_bottom: 824
+  # Boxes from neighbouring tiles that overlap this much are one object seen twice.
+  duplicate_overlap: 0.7
+tracking:
+  # Ultralytics' ByteTrack defaults; M3 tunes them.
+  high_threshold: 0.25
+  low_threshold: 0.1
+  new_track_threshold: 0.25
+  lost_frames: 30
+  match_threshold: 0.8
+pipeline:
+  # Process 1 frame in N. Tracking gets worse as N grows, because players move further.
+  frame_stride: 2
+  # People just over the line still count: players take throw-ins and corners there.
+  pitch_margin_m: 2.0
+  preview_width: 1600
+  preview_quality: 70

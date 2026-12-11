@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import yaml
-from pydantic import BaseModel, ConfigDict, PositiveFloat
+from pydantic import BaseModel, ConfigDict, Field, NonNegativeFloat, PositiveFloat, PositiveInt
 
 
 class _Strict(BaseModel):
@@ -24,9 +24,37 @@ class PitchSettings(_Strict):
     width_m: PositiveFloat
 
 
+class DetectionSettings(_Strict):
+    weights: Path
+    confidence: float = Field(ge=0, le=1)
+    tile_width: PositiveInt
+    tile_overlap: PositiveInt
+    roi_top: int = Field(ge=0)
+    roi_bottom: PositiveInt
+    duplicate_overlap: float = Field(gt=0, le=1)
+
+
+class TrackingSettings(_Strict):
+    high_threshold: float = Field(ge=0, le=1)
+    low_threshold: float = Field(ge=0, le=1)
+    new_track_threshold: float = Field(ge=0, le=1)
+    lost_frames: PositiveInt
+    match_threshold: float = Field(ge=0, le=1)
+
+
+class PipelineSettings(_Strict):
+    frame_stride: PositiveInt
+    pitch_margin_m: NonNegativeFloat
+    preview_width: PositiveInt
+    preview_quality: int = Field(ge=1, le=100)
+
+
 class Settings(_Strict):
     data: DataSettings
     pitch: PitchSettings
+    detection: DetectionSettings
+    tracking: TrackingSettings
+    pipeline: PipelineSettings
 
 
 def load_settings(path: Path = Path("configs/default.yaml")) -> Settings:

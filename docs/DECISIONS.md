@@ -28,6 +28,24 @@ SoccerTrack v2 is CC BY 4.0, so its video can be shown publicly, and it has pass
 **Why:** a live view must not fall further behind; an evaluation must be repeatable.
 **Cost:** live accuracy can be lower than measured accuracy, so the drop rate is reported too.
 
+## D7. Model the panorama as a sphere instead of using the dataset's distortion maps
+**Why:** the lens has only two unknowns and inverts with a formula. Error is far lower than a plain
+homography (`eval/results/pitch_error.json`).
+**Cost:** it assumes one ideal sphere; the real image is stitched, so some error remains.
+
+## D8. Detect on overlapping tiles
+**Why:** shrinking the 4096 px panorama to fit YOLO's input made it miss distant players.
+**Cost:** six tiles per frame make detection by far the slowest stage. M6 tackles this.
+
+## D9. Process every second frame
+**Why:** in a 12 s trial this gave no more ID changes than using every frame, at half the work.
+Using 1 frame in 3 clearly broke more tracks, because players move too far between frames.
+**Cost:** ball events shorter than two frames can be missed. M3 measures this properly.
+
+## D10. One background thread for vision in M1
+**Why:** it keeps the API responsive with little code. M6 replaces it with separate processes.
+**Cost:** Python's GIL lets only one thread run Python code at a time, which limits throughput.
+
 ## Known issues to handle
 - **Cut-off players (M4):** when the frame edge hides a player's feet, the bottom of the box is not
   the foot point, so the pitch position is wrong. Seen in SNGS-147 frame 1.

@@ -1,0 +1,15 @@
+{
+  "match": "117093",
+  "points": 65,
+  "method": "leave-one-out",
+  "homography": {
+    "median_m": 6.34,
+    "p95_m": 12.28,
+    "max_m": 14.93
+  },
+  "spherical_lens": {
+    "median_m": 0.32,
+    "p95_m": 1.02,
+    "max_m": 1.46
+  }
+}
