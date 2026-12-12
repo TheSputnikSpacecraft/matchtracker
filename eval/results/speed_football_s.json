@@ -1,0 +1,34 @@
+{
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "weights": "weights/football_s.pt",
+  "match": "117093",
+  "frames_measured": 100,
+  "frame_stride": 2,
+  "processed_fps": 1.0,
+  "stages": {
+    "read": {
+      "p50_ms": 10.0,
+      "p95_ms": 13.9
+    },
+    "detect": {
+      "p50_ms": 937.4,
+      "p95_ms": 1127.2
+    },
+    "track": {
+      "p50_ms": 4.4,
+      "p95_ms": 5.8
+    },
+    "map": {
+      "p50_ms": 0.5,
+      "p95_ms": 0.8
+    },
+    "preview": {
+      "p50_ms": 28.1,
+      "p95_ms": 36.9
+    },
+    "total": {
+      "p50_ms": 982.4,
+      "p95_ms": 1190.0
+    }
+  }
+}

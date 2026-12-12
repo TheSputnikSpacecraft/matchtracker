@@ -62,6 +62,14 @@ that referees and balls are background.
 **Cost:** the demo footage looks different from the training footage. `eval/panorama_detection.py`
 checks that the fine-tuned model is not worse there.
 
+## D14. The demo uses the fine-tuned nano model for now
+**Why:** on the panorama it finds as many players as the pretrained model (90.7% vs 90.8%), with
+about a quarter of the false balls (1.78 vs 7.67 per frame). It is also as fast (2.57 vs 2.61
+frames per second) and tells goalkeepers apart. The small model is better everywhere (95.9% recall,
+ball AP50 0.424 vs 0.324) but runs at 1.00 frame per second on the laptop.
+**Cost:** it gives up accuracy for speed. Revisit after M6: if OpenVINO makes the small model fast
+enough, switch to it.
+
 ## Known issues to handle
 - **Cut-off players (M4):** when the frame edge hides a player's feet, the bottom of the box is not
   the foot point, so the pitch position is wrong. Seen in SNGS-147 frame 1.
@@ -77,5 +85,11 @@ checks that the fine-tuned model is not worse there.
   touchline. Ignore detections that map outside the pitch.
 - **Partial labels:** SoccerTrack's 4-minute clips have boxes for the 22 players only (no ball or
   referee), so ball and referee scores come from SoccerNet.
+- **Referees on the panorama (M3):** the fine-tuned model labels SoccerTrack's referee as a player,
+  because SoccerNet's referees wear different kits. Team clustering in M3 may separate the
+  referee as the odd one out.
+- **Trained weights can't be shared yet (M7):** they are trained on SoccerNet, whose terms are
+  unclear, so a fresh clone runs with the pretrained model. Clarify the terms before publishing the
+  weights or the Docker image.
 - **Pass labels are not aligned to the 4-minute clips (M5):** event times refer to the full-half
   videos, and the clips' start times are undocumented. Find the offset, or cut from a half video.

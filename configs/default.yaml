@@ -10,7 +10,9 @@ pitch:
   length_m: 105.0
   width_m: 68.0
 detection:
-  weights: weights/yolo26n.pt
+  # Fine-tuned nano model (docs/DECISIONS.md D14). Without it, start the server with
+  # --weights weights/yolo26n.pt to use the pretrained model, which downloads by itself.
+  weights: weights/football_n.pt
   # Low on purpose: ByteTrack uses weak boxes to keep an existing track alive.
   confidence: 0.1
   tile_width: 768

@@ -9,6 +9,20 @@
       "players_labelled": 1320,
       "recall": 0.9076,
       "ball_detections_per_frame": 7.67
+    },
+    "tuned_n": {
+      "frames": 60,
+      "players_found": 1197,
+      "players_labelled": 1320,
+      "recall": 0.9068,
+      "ball_detections_per_frame": 1.78
+    },
+    "tuned_s": {
+      "frames": 60,
+      "players_found": 1266,
+      "players_labelled": 1320,
+      "recall": 0.9591,
+      "ball_detections_per_frame": 3.42
     }
   }
 }

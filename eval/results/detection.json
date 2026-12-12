@@ -1,0 +1,297 @@
+{
+  "dataset": "SoccerNet SN-GSR-2025 test",
+  "images": 1470,
+  "matches": 3,
+  "models": {
+    "pretrained_n_1280": {
+      "image_size": 1280,
+      "people": {
+        "images": 1470,
+        "objects": 21216,
+        "ap50": 0.8464,
+        "ap50_95": 0.4704
+      },
+      "ball": {
+        "images": 1470,
+        "objects": 1368,
+        "ap50": 0.201,
+        "ap50_95": 0.0683
+      },
+      "by_match": {
+        "11": {
+          "people": {
+            "images": 420,
+            "objects": 7114,
+            "ap50": 0.8651,
+            "ap50_95": 0.4454
+          },
+          "ball": {
+            "images": 420,
+            "objects": 400,
+            "ap50": 0.1677,
+            "ap50_95": 0.0494
+          }
+        },
+        "7": {
+          "people": {
+            "images": 480,
+            "objects": 6888,
+            "ap50": 0.8756,
+            "ap50_95": 0.5075
+          },
+          "ball": {
+            "images": 480,
+            "objects": 429,
+            "ap50": 0.2585,
+            "ap50_95": 0.0894
+          }
+        },
+        "8": {
+          "people": {
+            "images": 570,
+            "objects": 7214,
+            "ap50": 0.8008,
+            "ap50_95": 0.457
+          },
+          "ball": {
+            "images": 570,
+            "objects": 539,
+            "ap50": 0.2044,
+            "ap50_95": 0.0741
+          }
+        }
+      }
+    },
+    "tuned_n_640": {
+      "image_size": 640,
+      "people": {
+        "images": 1470,
+        "objects": 21216,
+        "ap50": 0.9158,
+        "ap50_95": 0.5162
+      },
+      "ball": {
+        "images": 1470,
+        "objects": 1368,
+        "ap50": 0.1395,
+        "ap50_95": 0.0404
+      },
+      "player": {
+        "images": 1470,
+        "objects": 18637,
+        "ap50": 0.9089,
+        "ap50_95": 0.5191
+      },
+      "goalkeeper": {
+        "images": 1470,
+        "objects": 780,
+        "ap50": 0.529,
+        "ap50_95": 0.2574
+      },
+      "referee": {
+        "images": 1470,
+        "objects": 1799,
+        "ap50": 0.6375,
+        "ap50_95": 0.3452
+      },
+      "by_match": {
+        "11": {
+          "people": {
+            "images": 420,
+            "objects": 7114,
+            "ap50": 0.8942,
+            "ap50_95": 0.452
+          },
+          "ball": {
+            "images": 420,
+            "objects": 400,
+            "ap50": 0.0256,
+            "ap50_95": 0.0059
+          }
+        },
+        "7": {
+          "people": {
+            "images": 480,
+            "objects": 6888,
+            "ap50": 0.947,
+            "ap50_95": 0.5837
+          },
+          "ball": {
+            "images": 480,
+            "objects": 429,
+            "ap50": 0.2434,
+            "ap50_95": 0.0781
+          }
+        },
+        "8": {
+          "people": {
+            "images": 570,
+            "objects": 7214,
+            "ap50": 0.9078,
+            "ap50_95": 0.5084
+          },
+          "ball": {
+            "images": 570,
+            "objects": 539,
+            "ap50": 0.1585,
+            "ap50_95": 0.0432
+          }
+        }
+      }
+    },
+    "tuned_n_1280": {
+      "image_size": 1280,
+      "people": {
+        "images": 1470,
+        "objects": 21216,
+        "ap50": 0.9524,
+        "ap50_95": 0.5745
+      },
+      "ball": {
+        "images": 1470,
+        "objects": 1368,
+        "ap50": 0.3238,
+        "ap50_95": 0.1169
+      },
+      "player": {
+        "images": 1470,
+        "objects": 18637,
+        "ap50": 0.9436,
+        "ap50_95": 0.5735
+      },
+      "goalkeeper": {
+        "images": 1470,
+        "objects": 780,
+        "ap50": 0.5721,
+        "ap50_95": 0.3149
+      },
+      "referee": {
+        "images": 1470,
+        "objects": 1799,
+        "ap50": 0.7108,
+        "ap50_95": 0.4191
+      },
+      "by_match": {
+        "11": {
+          "people": {
+            "images": 420,
+            "objects": 7114,
+            "ap50": 0.9513,
+            "ap50_95": 0.5309
+          },
+          "ball": {
+            "images": 420,
+            "objects": 400,
+            "ap50": 0.2321,
+            "ap50_95": 0.0766
+          }
+        },
+        "7": {
+          "people": {
+            "images": 480,
+            "objects": 6888,
+            "ap50": 0.9682,
+            "ap50_95": 0.6238
+          },
+          "ball": {
+            "images": 480,
+            "objects": 429,
+            "ap50": 0.3769,
+            "ap50_95": 0.132
+          }
+        },
+        "8": {
+          "people": {
+            "images": 570,
+            "objects": 7214,
+            "ap50": 0.9365,
+            "ap50_95": 0.5724
+          },
+          "ball": {
+            "images": 570,
+            "objects": 539,
+            "ap50": 0.354,
+            "ap50_95": 0.136
+          }
+        }
+      }
+    },
+    "tuned_s_1280": {
+      "image_size": 1280,
+      "people": {
+        "images": 1470,
+        "objects": 21216,
+        "ap50": 0.9599,
+        "ap50_95": 0.5925
+      },
+      "ball": {
+        "images": 1470,
+        "objects": 1368,
+        "ap50": 0.4236,
+        "ap50_95": 0.1562
+      },
+      "player": {
+        "images": 1470,
+        "objects": 18637,
+        "ap50": 0.9446,
+        "ap50_95": 0.5891
+      },
+      "goalkeeper": {
+        "images": 1470,
+        "objects": 780,
+        "ap50": 0.6281,
+        "ap50_95": 0.3775
+      },
+      "referee": {
+        "images": 1470,
+        "objects": 1799,
+        "ap50": 0.6798,
+        "ap50_95": 0.406
+      },
+      "by_match": {
+        "11": {
+          "people": {
+            "images": 420,
+            "objects": 7114,
+            "ap50": 0.9605,
+            "ap50_95": 0.5576
+          },
+          "ball": {
+            "images": 420,
+            "objects": 400,
+            "ap50": 0.3234,
+            "ap50_95": 0.1037
+          }
+        },
+        "7": {
+          "people": {
+            "images": 480,
+            "objects": 6888,
+            "ap50": 0.9702,
+            "ap50_95": 0.63
+          },
+          "ball": {
+            "images": 480,
+            "objects": 429,
+            "ap50": 0.4789,
+            "ap50_95": 0.1854
+          }
+        },
+        "8": {
+          "people": {
+            "images": 570,
+            "objects": 7214,
+            "ap50": 0.9467,
+            "ap50_95": 0.5862
+          },
+          "ball": {
+            "images": 570,
+            "objects": 539,
+            "ap50": 0.4569,
+            "ap50_95": 0.1751
+          }
+        }
+      }
+    }
+  }
+}
