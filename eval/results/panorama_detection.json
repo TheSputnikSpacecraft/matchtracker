@@ -1,0 +1,14 @@
+{
+  "match": "117093",
+  "min_iou": 0.5,
+  "min_confidence": 0.25,
+  "models": {
+    "pretrained": {
+      "frames": 60,
+      "players_found": 1198,
+      "players_labelled": 1320,
+      "recall": 0.9076,
+      "ball_detections_per_frame": 7.67
+    }
+  }
+}

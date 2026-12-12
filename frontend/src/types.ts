@@ -1,7 +1,7 @@
 // Mirrors src/matchtracker/engine/messages.py.
 // Positions are metres from the centre spot: x to the right, y towards the camera.
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export interface Point {
   x: number;
@@ -10,6 +10,7 @@ export interface Point {
 
 export interface Person extends Point {
   id: number;
+  role: "player" | "goalkeeper" | "referee";
 }
 
 export interface Hello {

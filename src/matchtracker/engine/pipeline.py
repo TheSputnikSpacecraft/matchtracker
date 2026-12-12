@@ -12,8 +12,8 @@ from numpy.typing import NDArray
 
 from matchtracker.config import Settings
 from matchtracker.data.soccertrack import parse_keypoints
-from matchtracker.detection.detector import BALL, PERSON, Detections, TiledDetector
-from matchtracker.engine.messages import FrameMessage, Person, Point, StageTimes
+from matchtracker.detection.detector import Detections, TiledDetector
+from matchtracker.engine.messages import ROLES, FrameMessage, Person, Point, StageTimes
 from matchtracker.pitch.panorama import PanoramaMapper, on_pitch
 from matchtracker.tracking.tracker import PlayerTracker, Track
 
@@ -103,17 +103,17 @@ def run_clip(settings: Settings, match: str) -> Iterator[Update]:
             found = detector(image)
             detected = perf_counter()
 
-            tracks = tracker.update(found.of_class(PERSON), (height, width))
+            tracks = tracker.update(found.people(), (height, width))
             tracked = perf_counter()
 
             positions = mapper.to_pitch([t.foot for t in tracks])
             inside = on_pitch(positions, pitch.length_m, pitch.width_m, options.pitch_margin_m)
             visible = [t for t, keep in zip(tracks, inside, strict=True) if keep]
             people = [
-                Person(id=t.id, x=round(float(x), 2), y=round(float(y), 2))
+                Person(id=t.id, role=ROLES[t.role], x=round(float(x), 2), y=round(float(y), 2))
                 for t, (x, y) in zip(visible, positions[inside], strict=True)
             ]
-            ball = _best_ball(found.of_class(BALL), mapper, settings)
+            ball = _best_ball(found.balls(), mapper, settings)
             mapped = perf_counter()
 
             preview = _draw_preview(image, visible, options.preview_width, options.preview_quality)

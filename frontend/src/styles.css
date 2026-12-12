@@ -33,6 +33,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-
 .lines .spot { fill: var(--line); stroke: none; }
 .person { transition: transform 250ms linear; }
 .person circle { fill: var(--text); }
+.person.goalkeeper circle { fill: #7fd4ff; }
+.person.referee circle { fill: #ff9d5c; }
 .person text { font-size: 1.5px; font-weight: 700; text-anchor: middle; fill: #11161a; }
 .ball { fill: var(--accent); stroke: #11161a; stroke-width: 0.2; }
 dl { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 0; }

@@ -46,6 +46,22 @@ Using 1 frame in 3 clearly broke more tracks, because players move too far betwe
 **Why:** it keeps the API responsive with little code. M6 replaces it with separate processes.
 **Cost:** Python's GIL lets only one thread run Python code at a time, which limits throughput.
 
+## D11. Train two model sizes, at 1280 px
+**Why:** the ball is about 15 px wide in a 1920 px frame; at YOLO's usual 640 it would be 5 px. The
+small model is more accurate and the nano model faster, so measure both before choosing.
+**Cost:** larger inputs are slower to train and run.
+
+## D12. Score detection with pycocotools, and people as one class
+**Why:** it is the reference implementation of mAP. The pretrained model cannot tell a referee from a
+player, so only a combined "people" score compares it fairly with ours.
+**Cost:** the combined score hides role mistakes, so each role is also reported for our model.
+
+## D13. Train on SoccerNet only, then check on the panorama
+**Why:** SoccerTrack's boxes leave out the referee and ball. Training on them would teach the model
+that referees and balls are background.
+**Cost:** the demo footage looks different from the training footage. `eval/panorama_detection.py`
+checks that the fine-tuned model is not worse there.
+
 ## Known issues to handle
 - **Cut-off players (M4):** when the frame edge hides a player's feet, the bottom of the box is not
   the foot point, so the pitch position is wrong. Seen in SNGS-147 frame 1.

@@ -41,7 +41,7 @@ export function Pitch({ hello, frame }: { hello: Hello | null; frame: Frame | nu
       </g>
       {frame?.people.map((p) => (
         // Keying by ID lets CSS slide each dot from its old place to its new one.
-        <g key={p.id} className="person" style={{ transform: `translate(${p.x}px, ${p.y}px)` }}>
+        <g key={p.id} className={`person ${p.role}`} style={{ transform: `translate(${p.x}px, ${p.y}px)` }}>
           <circle r={1.5} />
           <text y={0.55}>{p.id}</text>
         </g>

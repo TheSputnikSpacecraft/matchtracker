@@ -25,7 +25,7 @@ def make_update(frame):
     message = FrameMessage(
         frame=frame,
         video_time_s=frame / 25,
-        people=[Person(id=7, x=1.5, y=-2)],
+        people=[Person(id=7, role="referee", x=1.5, y=-2)],
         ball=Point(x=0, y=0),
         times_ms=StageTimes(read=1, detect=2, track=3, map=4, preview=5, total=15),
     )
@@ -76,7 +76,7 @@ def test_stream_matches_the_schema(client):
         assert client.post("/api/session", json=START).status_code == 201
         assert StatusMessage.model_validate_json(socket.receive_text()).state == "running"
         frame = FrameMessage.model_validate_json(socket.receive_text())
-        assert frame.people[0].id == 7
+        assert (frame.people[0].id, frame.people[0].role) == (7, "referee")
 
 
 def test_late_viewer_is_told_the_current_status(client):

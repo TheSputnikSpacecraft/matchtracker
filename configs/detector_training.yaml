@@ -1,0 +1,15 @@
+# 25 fps video, so 15 keeps a frame every 0.6 s. Neighbouring frames are near copies.
+# Every clip still contributes.
+keep_one_frame_in: { train: 15, valid: 30, test: 25 }
+
+# Passed straight to Ultralytics. Anything not listed is its default.
+train:
+  # The ball is about 15 px wide in a 1920 px frame. At YOLO's usual 640 it would be 5 px.
+  imgsz: 1280
+  epochs: 30
+  patience: 8   # stop early if validation has not improved for this many epochs
+  batch: 8
+  workers: 2
+  seed: 0
+  deterministic: true
+  plots: false  # plots contain SoccerNet frames, which must not be published

@@ -22,7 +22,14 @@ Both come from one SoccerTrack v2 match (117093); scripts are in `eval/`.
 |---|---|---|
 | 3.53 | 283.3 ms | 257.0 ms |
 
-Detection, tracking, team and pass accuracy: [TBD].
+**Players found in the panorama** (`eval/panorama_detection.py`): 60 frames, at IoU 0.5 and confidence 0.25.
+
+| Model | Found | Recall |
+|---|---|---|
+| Pretrained YOLO26n | 1198 of 1320 | 90.8% |
+| Fine-tuned | [TBD] | [TBD] |
+
+Detection mAP, tracking, team and pass accuracy: [TBD].
 
 ## Run it
 Needs Python 3.11+, [uv](https://docs.astral.sh/uv/) and Node 22.12+. First get access to SoccerTrack v2
@@ -39,6 +46,10 @@ npm install
 npm run dev
 ```
 Open http://127.0.0.1:5173 and press **Start**. YOLO's weights (5 MB) download on the first run.
+
+## Train the detector
+Open `notebooks/train_detector.ipynb` on Kaggle and follow its first cell. It writes the trained
+weights and `detection.json`. Keep the notebook private: SoccerNet's sharing terms are unclear.
 
 ## Check it
 ```bash

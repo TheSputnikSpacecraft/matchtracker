@@ -7,7 +7,10 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
+
+Role = Literal["player", "goalkeeper", "referee"]
+ROLES: tuple[Role, ...] = ("player", "goalkeeper", "referee")  # indexed by detector class
 
 
 class Point(BaseModel):
@@ -17,6 +20,7 @@ class Point(BaseModel):
 
 class Person(Point):
     id: int
+    role: Role
 
 
 class StageTimes(BaseModel):

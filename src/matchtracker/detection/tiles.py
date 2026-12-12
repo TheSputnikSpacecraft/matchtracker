@@ -6,6 +6,7 @@ at least one of them.
 """
 
 import math
+from typing import Any
 
 import numpy as np
 from numpy.typing import NDArray
@@ -24,9 +25,11 @@ def tile_starts(total: int, tile: int, overlap: int) -> list[int]:
 
 
 def merge_tiles(
-    boxes: Array, scores: Array, classes: Array, tiles: Array, max_overlap: float
+    boxes: Array, scores: Array, groups: NDArray[Any], tiles: Array, max_overlap: float
 ) -> NDArray[np.intp]:
     """Indices to keep after removing objects seen in two tiles, best score first.
+
+    Only boxes in the same group (people or balls) are compared.
 
     Overlap is intersection over the *smaller* box, not IoU: half a player cut by a seam
     lies entirely inside the full box, yet their IoU is low. Boxes from the same tile are
@@ -36,7 +39,7 @@ def merge_tiles(
     kept: list[int] = []
     for i in np.argsort(-scores, kind="stable"):
         for k in kept:
-            if tiles[i] == tiles[k] or classes[i] != classes[k]:
+            if tiles[i] == tiles[k] or groups[i] != groups[k]:
                 continue
             size = np.minimum(boxes[i, 2:], boxes[k, 2:]) - np.maximum(boxes[i, :2], boxes[k, :2])
             smaller = min(areas[i], areas[k])

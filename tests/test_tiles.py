@@ -20,8 +20,8 @@ def test_overlap_must_be_smaller_than_tile():
         tile_starts(1000, 100, 100)
 
 
-def merge(boxes, scores, classes, tiles):
-    arrays = (np.array(a, float) for a in (boxes, scores, classes, tiles))
+def merge(boxes, scores, groups, tiles):
+    arrays = (np.array(a, float) for a in (boxes, scores, groups, tiles))
     return merge_tiles(*arrays, max_overlap=0.7).tolist()
 
 
@@ -37,7 +37,7 @@ def test_overlapping_players_in_one_tile_are_both_kept():
 
 def test_ball_at_a_players_feet_is_kept():
     player, ball = [100, 0, 140, 100], [110, 90, 120, 100]
-    assert merge([player, ball], [0.9, 0.5], [0, 32], [0, 1]) == [0, 1]
+    assert merge([player, ball], [0.9, 0.5], [0, 1], [0, 1]) == [0, 1]
 
 
 def test_no_detections():
