@@ -1,0 +1,14 @@
+# Validated by matchtracker.config.TrackingEvalSettings. Used by scripts/cache_tracking.py
+# and eval/tracking.py.
+
+# SoccerNet frames are 1920x1080 TV pictures, detected whole (no tiles) at the training size.
+image_size: 1280
+batch: 16  # frames per GPU call
+# Score every frame, and 1 in 2 as the live demo does.
+strides: [1, 2]
+
+# Settings tried on SoccerNet's valid split. The best is then scored once on test.
+tune:
+  stride: 2
+  lost_frames: [15, 30, 60]       # processed frames a lost track waits to be found again
+  match_threshold: [0.7, 0.8, 0.9]

@@ -9,32 +9,17 @@ own split is kept: no match appears in two splits (see eval/results/data_report.
 
 import argparse
 import json
-import zipfile
-from collections.abc import Iterator
-from contextlib import contextmanager
 from pathlib import Path
 
 import yaml
-from huggingface_hub import hf_hub_download
 
 from matchtracker.config import load_settings
-from matchtracker.data.remote import clip_of, open_split
+from matchtracker.data.remote import clip_of, download_split, open_split
 from matchtracker.data.soccernet import parse_clip
 from matchtracker.data.yolo_format import coco_ground_truth, image_name, yolo_label
 from matchtracker.detection.classes import CLASS_NAMES
 
 TRAINING_CONFIG = Path("configs/detector_training.yaml")
-
-
-@contextmanager
-def _open_downloaded(repo: str, split: str, folder: Path) -> Iterator[zipfile.ZipFile]:
-    """Download a split's zip, then delete it so only one is ever on disk."""
-    path = Path(hf_hub_download(repo, f"{split}.zip", repo_type="dataset", local_dir=folder))
-    try:
-        with zipfile.ZipFile(path) as archive:
-            yield archive
-    finally:
-        path.unlink(missing_ok=True)
 
 
 def main() -> None:
@@ -60,7 +45,7 @@ def main() -> None:
         source = (
             open_split(repo, split)
             if args.stream
-            else _open_downloaded(repo, split, root / "download")
+            else download_split(repo, split, root / "download")
         )
         samples = []
         with source as archive:

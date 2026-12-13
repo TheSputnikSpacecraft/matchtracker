@@ -23,6 +23,10 @@ detection:
   # Boxes from neighbouring tiles that overlap this much are one object seen twice.
   duplicate_overlap: 0.7
 tracking:
+  # bytetrack or botsort. BoT-SORT adds camera-motion correction (eval/tracking.py compares them).
+  method: bytetrack
+  # The SoccerTrack panorama never moves, so there is no camera motion to correct.
+  camera_motion: none
   # Ultralytics' ByteTrack defaults; M3 tunes them.
   high_threshold: 0.25
   low_threshold: 0.1

@@ -15,7 +15,7 @@ from matchtracker.data.soccertrack import parse_keypoints
 from matchtracker.detection.detector import Detections, TiledDetector
 from matchtracker.engine.messages import ROLES, FrameMessage, Person, Point, StageTimes
 from matchtracker.pitch.panorama import PanoramaMapper, on_pitch
-from matchtracker.tracking.tracker import PlayerTracker, Track
+from matchtracker.tracking.tracker import CameraMotion, PlayerTracker, Track
 
 Image = NDArray[np.uint8]
 
@@ -90,6 +90,10 @@ def run_clip(settings: Settings, match: str) -> Iterator[Update]:
         mapper = PanoramaMapper.fit(pixels, metres, (width, height))
         detector = TiledDetector(settings.detection)
         tracker = PlayerTracker(settings.tracking)
+        moving_camera = settings.tracking.method == "botsort" and (
+            settings.tracking.camera_motion != "none"
+        )
+        camera_motion = CameraMotion() if moving_camera else None
 
         index = 0
         while True:
@@ -103,7 +107,8 @@ def run_clip(settings: Settings, match: str) -> Iterator[Update]:
             found = detector(image)
             detected = perf_counter()
 
-            tracks = tracker.update(found.people(), (height, width))
+            motion = camera_motion(image) if camera_motion else None
+            tracks = tracker.update(found.people(), (height, width), motion)
             tracked = perf_counter()
 
             positions = mapper.to_pitch([t.foot for t in tracks])
