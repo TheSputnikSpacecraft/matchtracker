@@ -70,6 +70,14 @@ ball AP50 0.424 vs 0.324) but runs at 1.00 frame per second on the laptop.
 **Cost:** it gives up accuracy for speed. Revisit after M6: if OpenVINO makes the small model fast
 enough, switch to it.
 
+## D15. BoT-SORT with camera motion for moving cameras
+**Why:** on SoccerNet's test split, processing 1 frame in 2, it scores HOTA 0.6012 against ByteTrack's
+0.5238, and wins in each of the 3 matches. Most of the gain is the camera motion: without it, BoT-SORT
+scores 0.5356. Between processed frames a TV camera moves far enough to break box overlap.
+**Cost:** about 55 ms per frame to measure motion on the 4K panorama, where the camera never moves.
+So the demo keeps `camera_motion: none`, and its tracker settings are unchanged until tracking is
+measured on the panorama itself (SoccerTrack labels player IDs).
+
 ## Known issues to handle
 - **Cut-off players (M4):** when the frame edge hides a player's feet, the bottom of the box is not
   the foot point, so the pitch position is wrong. Seen in SNGS-147 frame 1.

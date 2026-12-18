@@ -11,4 +11,6 @@ strides: [1, 2]
 tune:
   stride: 2
   lost_frames: [15, 30, 60]       # processed frames a lost track waits to be found again
-  match_threshold: [0.7, 0.8, 0.9]
+  # Ultralytics accepts a pair when 1 - (overlap x score) is below this, so higher is looser.
+  # 0.95 and 0.99 were added after the first run's best (0.9) sat at the edge of the grid.
+  match_threshold: [0.7, 0.8, 0.9, 0.95, 0.99]

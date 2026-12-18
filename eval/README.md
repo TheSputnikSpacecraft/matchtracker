@@ -52,6 +52,31 @@ measured yet are shown as `[TBD]`.
     pretrained=weights/yolo26n.pt tuned_n=weights/football_n.pt tuned_s=weights/football_s.pt
   ```
 
+## Tracking on SoccerNet: `tracking.py`
+- **Data:** every frame of SoccerNet's valid split (58 clips) and test split (49 clips), with 750
+  frames each. Labelled people (players, goalkeepers and referees) are scored as one class. The
+  ball is left out.
+- **Saved first:** `notebooks/evaluate_tracking.ipynb` runs `scripts/cache_tracking.py` on Kaggle.
+  This saves our detector's boxes (confidence 0.1 or higher, whole frame at 1280 px) and the camera
+  motion for each frame. No images are saved. Trackers then run on any computer from these files.
+- **Metrics:** TrackEval's HOTA (averaged over overlap thresholds 0.05 to 0.95), MOTA and IDF1, with
+  boxes paired at IoU 0.5 for MOTA and IDF1. Clips are combined by adding their counts, as
+  benchmarks do. `tests/test_tracking_metrics.py` checks the scores on cases worked out by hand.
+- **Tuning:** `--tune` tries each tracker with `lost_frames` 15, 30 or 60 and `match_threshold`
+  0.7 to 0.99, on valid only, processing 1 frame in 2. The highest HOTA wins; results are in
+  `tracking_tuning.json`. The first grid stopped at 0.9, which won, so 0.95 and 0.99 were added
+  before test was scored. 0.99 is close to the setting's natural limit of 1.
+- **Test:** scored once with the chosen settings. Each tracker runs on our detections and on the
+  labelled boxes, at every frame and at 1 in 2. BoT-SORT also runs without camera motion, to show
+  what that part adds.
+- **Run:**
+  ```bash
+  uv run --extra vision python eval/tracking.py --tune
+  uv run --extra vision python eval/tracking.py
+  ```
+- **Limitation:** SoccerNet's camera is a moving TV camera. The demo's panorama is fixed, so these
+  settings are not yet shown to be best there.
+
 ## Pitch mapping: `pitch_error.py`
 - **Data:** the 65 hand-marked pitch points of match 117093.
 - **Metric:** leave-one-out error in metres. Hide one point, fit to the rest, then measure how far
@@ -70,5 +95,5 @@ measured yet are shown as `[TBD]`.
   timed back to back in one session.
 
 ## Not measured yet
-Tracking (HOTA, MOTA, IDF1), team accuracy, pass precision and recall, and end-to-end delay all
-arrive with milestones M3 to M6.
+Ball tracking, team accuracy, pass precision and recall, and end-to-end delay arrive with
+milestones M3 to M6.

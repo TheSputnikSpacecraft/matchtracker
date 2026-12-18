@@ -1,0 +1,690 @@
+{
+  "split": "test",
+  "clips": 49,
+  "runs": {
+    "bytetrack/detections/stride_1": {
+      "settings": {
+        "method": "bytetrack",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 15,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.5806,
+        "det_a": 0.6976,
+        "ass_a": 0.4848,
+        "mota": 0.8702,
+        "idf1": 0.6845,
+        "id_switches": 2295,
+        "false_positives": 17544,
+        "misses": 48818,
+        "labelled_boxes": 529105
+      },
+      "by_match": {
+        "11": {
+          "hota": 0.5662,
+          "det_a": 0.6819,
+          "ass_a": 0.4709,
+          "mota": 0.8695,
+          "idf1": 0.6899,
+          "id_switches": 648,
+          "false_positives": 6742,
+          "misses": 15767,
+          "labelled_boxes": 177474
+        },
+        "7": {
+          "hota": 0.6182,
+          "det_a": 0.7305,
+          "ass_a": 0.5248,
+          "mota": 0.9008,
+          "idf1": 0.7161,
+          "id_switches": 627,
+          "false_positives": 3885,
+          "misses": 12533,
+          "labelled_boxes": 171890
+        },
+        "8": {
+          "hota": 0.5564,
+          "det_a": 0.6834,
+          "ass_a": 0.4545,
+          "mota": 0.8417,
+          "idf1": 0.6484,
+          "id_switches": 1020,
+          "false_positives": 6917,
+          "misses": 20518,
+          "labelled_boxes": 179741
+        }
+      }
+    },
+    "bytetrack/detections/stride_2": {
+      "settings": {
+        "method": "bytetrack",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 15,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.5238,
+        "det_a": 0.6626,
+        "ass_a": 0.4159,
+        "mota": 0.8255,
+        "idf1": 0.6204,
+        "id_switches": 3486,
+        "false_positives": 8166,
+        "misses": 34501,
+        "labelled_boxes": 264562
+      },
+      "by_match": {
+        "11": {
+          "hota": 0.5225,
+          "det_a": 0.65,
+          "ass_a": 0.4209,
+          "mota": 0.836,
+          "idf1": 0.6375,
+          "id_switches": 752,
+          "false_positives": 2913,
+          "misses": 10884,
+          "labelled_boxes": 88736
+        },
+        "7": {
+          "hota": 0.5642,
+          "det_a": 0.6976,
+          "ass_a": 0.4582,
+          "mota": 0.8612,
+          "idf1": 0.6587,
+          "id_switches": 887,
+          "false_positives": 1856,
+          "misses": 9182,
+          "labelled_boxes": 85944
+        },
+        "8": {
+          "hota": 0.4826,
+          "det_a": 0.6431,
+          "ass_a": 0.3641,
+          "mota": 0.7811,
+          "idf1": 0.5659,
+          "id_switches": 1847,
+          "false_positives": 3397,
+          "misses": 14435,
+          "labelled_boxes": 89882
+        }
+      }
+    },
+    "bytetrack/labels/stride_1": {
+      "settings": {
+        "method": "bytetrack",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 15,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.7466,
+        "det_a": 0.8599,
+        "ass_a": 0.649,
+        "mota": 0.9745,
+        "idf1": 0.7879,
+        "id_switches": 2448,
+        "false_positives": 3539,
+        "misses": 7517,
+        "labelled_boxes": 529105
+      },
+      "by_match": {
+        "11": {
+          "hota": 0.782,
+          "det_a": 0.8725,
+          "ass_a": 0.7019,
+          "mota": 0.9869,
+          "idf1": 0.8295,
+          "id_switches": 289,
+          "false_positives": 767,
+          "misses": 1271,
+          "labelled_boxes": 177474
+        },
+        "7": {
+          "hota": 0.7726,
+          "det_a": 0.8698,
+          "ass_a": 0.6869,
+          "mota": 0.9805,
+          "idf1": 0.8184,
+          "id_switches": 438,
+          "false_positives": 1040,
+          "misses": 1874,
+          "labelled_boxes": 171890
+        },
+        "8": {
+          "hota": 0.6834,
+          "det_a": 0.8386,
+          "ass_a": 0.5577,
+          "mota": 0.9565,
+          "idf1": 0.7173,
+          "id_switches": 1721,
+          "false_positives": 1732,
+          "misses": 4372,
+          "labelled_boxes": 179741
+        }
+      }
+    },
+    "bytetrack/labels/stride_2": {
+      "settings": {
+        "method": "bytetrack",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 15,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.6252,
+        "det_a": 0.7759,
+        "ass_a": 0.5061,
+        "mota": 0.9179,
+        "idf1": 0.6829,
+        "id_switches": 4933,
+        "false_positives": 2855,
+        "misses": 13922,
+        "labelled_boxes": 264562
+      },
+      "by_match": {
+        "11": {
+          "hota": 0.667,
+          "det_a": 0.7953,
+          "ass_a": 0.5621,
+          "mota": 0.953,
+          "idf1": 0.7332,
+          "id_switches": 738,
+          "false_positives": 594,
+          "misses": 2838,
+          "labelled_boxes": 88736
+        },
+        "7": {
+          "hota": 0.6581,
+          "det_a": 0.7879,
+          "ass_a": 0.5517,
+          "mota": 0.93,
+          "idf1": 0.7238,
+          "id_switches": 1132,
+          "false_positives": 902,
+          "misses": 3985,
+          "labelled_boxes": 85944
+        },
+        "8": {
+          "hota": 0.5459,
+          "det_a": 0.7459,
+          "ass_a": 0.4018,
+          "mota": 0.8718,
+          "idf1": 0.5925,
+          "id_switches": 3063,
+          "false_positives": 1359,
+          "misses": 7099,
+          "labelled_boxes": 89882
+        }
+      }
+    },
+    "botsort_no_motion/detections/stride_1": {
+      "settings": {
+        "method": "botsort",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 60,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.5926,
+        "det_a": 0.7145,
+        "ass_a": 0.4931,
+        "mota": 0.8823,
+        "idf1": 0.6869,
+        "id_switches": 2388,
+        "false_positives": 14890,
+        "misses": 44989,
+        "labelled_boxes": 529105
+      },
+      "by_match": {
+        "11": {
+          "hota": 0.5811,
+          "det_a": 0.693,
+          "ass_a": 0.4881,
+          "mota": 0.8794,
+          "idf1": 0.7031,
+          "id_switches": 643,
+          "false_positives": 6041,
+          "misses": 14721,
+          "labelled_boxes": 177474
+        },
+        "7": {
+          "hota": 0.6322,
+          "det_a": 0.7518,
+          "ass_a": 0.5332,
+          "mota": 0.914,
+          "idf1": 0.7164,
+          "id_switches": 644,
+          "false_positives": 2872,
+          "misses": 11274,
+          "labelled_boxes": 171890
+        },
+        "8": {
+          "hota": 0.5631,
+          "det_a": 0.7024,
+          "ass_a": 0.453,
+          "mota": 0.8549,
+          "idf1": 0.6422,
+          "id_switches": 1101,
+          "false_positives": 5977,
+          "misses": 18994,
+          "labelled_boxes": 179741
+        }
+      }
+    },
+    "botsort_no_motion/detections/stride_2": {
+      "settings": {
+        "method": "botsort",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 60,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.5356,
+        "det_a": 0.6886,
+        "ass_a": 0.4186,
+        "mota": 0.8424,
+        "idf1": 0.6162,
+        "id_switches": 3816,
+        "false_positives": 6352,
+        "misses": 31531,
+        "labelled_boxes": 264562
+      },
+      "by_match": {
+        "11": {
+          "hota": 0.5258,
+          "det_a": 0.6703,
+          "ass_a": 0.4133,
+          "mota": 0.851,
+          "idf1": 0.6241,
+          "id_switches": 782,
+          "false_positives": 2337,
+          "misses": 10107,
+          "labelled_boxes": 88736
+        },
+        "7": {
+          "hota": 0.5807,
+          "det_a": 0.7274,
+          "ass_a": 0.4656,
+          "mota": 0.879,
+          "idf1": 0.6585,
+          "id_switches": 1004,
+          "false_positives": 1165,
+          "misses": 8226,
+          "labelled_boxes": 85944
+        },
+        "8": {
+          "hota": 0.4979,
+          "det_a": 0.6716,
+          "ass_a": 0.3711,
+          "mota": 0.7989,
+          "idf1": 0.567,
+          "id_switches": 2030,
+          "false_positives": 2850,
+          "misses": 13198,
+          "labelled_boxes": 89882
+        }
+      }
+    },
+    "botsort_no_motion/labels/stride_1": {
+      "settings": {
+        "method": "botsort",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 60,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.807,
+        "det_a": 0.9317,
+        "ass_a": 0.6994,
+        "mota": 0.9861,
+        "idf1": 0.7946,
+        "id_switches": 2567,
+        "false_positives": 404,
+        "misses": 4391,
+        "labelled_boxes": 529105
+      },
+      "by_match": {
+        "11": {
+          "hota": 0.8487,
+          "det_a": 0.9448,
+          "ass_a": 0.7626,
+          "mota": 0.995,
+          "idf1": 0.8434,
+          "id_switches": 271,
+          "false_positives": 49,
+          "misses": 561,
+          "labelled_boxes": 177474
+        },
+        "7": {
+          "hota": 0.8335,
+          "det_a": 0.9393,
+          "ass_a": 0.7399,
+          "mota": 0.9917,
+          "idf1": 0.8246,
+          "id_switches": 429,
+          "false_positives": 87,
+          "misses": 916,
+          "labelled_boxes": 171890
+        },
+        "8": {
+          "hota": 0.7367,
+          "det_a": 0.912,
+          "ass_a": 0.5956,
+          "mota": 0.9719,
+          "idf1": 0.7172,
+          "id_switches": 1867,
+          "false_positives": 268,
+          "misses": 2914,
+          "labelled_boxes": 179741
+        }
+      }
+    },
+    "botsort_no_motion/labels/stride_2": {
+      "settings": {
+        "method": "botsort",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 60,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.6626,
+        "det_a": 0.8352,
+        "ass_a": 0.5275,
+        "mota": 0.9328,
+        "idf1": 0.6797,
+        "id_switches": 5474,
+        "false_positives": 761,
+        "misses": 11547,
+        "labelled_boxes": 264562
+      },
+      "by_match": {
+        "11": {
+          "hota": 0.7035,
+          "det_a": 0.8481,
+          "ass_a": 0.5853,
+          "mota": 0.9617,
+          "idf1": 0.729,
+          "id_switches": 836,
+          "false_positives": 137,
+          "misses": 2424,
+          "labelled_boxes": 88736
+        },
+        "7": {
+          "hota": 0.697,
+          "det_a": 0.8485,
+          "ass_a": 0.5744,
+          "mota": 0.9455,
+          "idf1": 0.7198,
+          "id_switches": 1229,
+          "false_positives": 213,
+          "misses": 3246,
+          "labelled_boxes": 85944
+        },
+        "8": {
+          "hota": 0.5829,
+          "det_a": 0.8099,
+          "ass_a": 0.4213,
+          "mota": 0.8921,
+          "idf1": 0.5913,
+          "id_switches": 3409,
+          "false_positives": 411,
+          "misses": 5877,
+          "labelled_boxes": 89882
+        }
+      }
+    },
+    "botsort/detections/stride_1": {
+      "settings": {
+        "method": "botsort",
+        "camera_motion": "sparseOptFlow",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 60,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.6104,
+        "det_a": 0.7239,
+        "ass_a": 0.5162,
+        "mota": 0.8897,
+        "idf1": 0.7105,
+        "id_switches": 1983,
+        "false_positives": 18668,
+        "misses": 37711,
+        "labelled_boxes": 529105
+      },
+      "by_match": {
+        "11": {
+          "hota": 0.5808,
+          "det_a": 0.697,
+          "ass_a": 0.4848,
+          "mota": 0.8826,
+          "idf1": 0.7015,
+          "id_switches": 641,
+          "false_positives": 6797,
+          "misses": 13403,
+          "labelled_boxes": 177474
+        },
+        "7": {
+          "hota": 0.6508,
+          "det_a": 0.7594,
+          "ass_a": 0.5589,
+          "mota": 0.92,
+          "idf1": 0.7447,
+          "id_switches": 558,
+          "false_positives": 3904,
+          "misses": 9297,
+          "labelled_boxes": 171890
+        },
+        "8": {
+          "hota": 0.5984,
+          "det_a": 0.7188,
+          "ass_a": 0.4996,
+          "mota": 0.8678,
+          "idf1": 0.6864,
+          "id_switches": 784,
+          "false_positives": 7967,
+          "misses": 15011,
+          "labelled_boxes": 179741
+        }
+      }
+    },
+    "botsort/detections/stride_2": {
+      "settings": {
+        "method": "botsort",
+        "camera_motion": "sparseOptFlow",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 60,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.6012,
+        "det_a": 0.7116,
+        "ass_a": 0.5095,
+        "mota": 0.8763,
+        "idf1": 0.7068,
+        "id_switches": 1839,
+        "false_positives": 8923,
+        "misses": 21966,
+        "labelled_boxes": 264562
+      },
+      "by_match": {
+        "11": {
+          "hota": 0.5722,
+          "det_a": 0.6859,
+          "ass_a": 0.478,
+          "mota": 0.8719,
+          "idf1": 0.6967,
+          "id_switches": 539,
+          "false_positives": 3278,
+          "misses": 7551,
+          "labelled_boxes": 88736
+        },
+        "7": {
+          "hota": 0.6398,
+          "det_a": 0.7475,
+          "ass_a": 0.549,
+          "mota": 0.9081,
+          "idf1": 0.74,
+          "id_switches": 566,
+          "false_positives": 1935,
+          "misses": 5396,
+          "labelled_boxes": 85944
+        },
+        "8": {
+          "hota": 0.5902,
+          "det_a": 0.7049,
+          "ass_a": 0.4956,
+          "mota": 0.8502,
+          "idf1": 0.6848,
+          "id_switches": 734,
+          "false_positives": 3710,
+          "misses": 9019,
+          "labelled_boxes": 89882
+        }
+      }
+    },
+    "botsort/labels/stride_1": {
+      "settings": {
+        "method": "botsort",
+        "camera_motion": "sparseOptFlow",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 60,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.8454,
+        "det_a": 0.9544,
+        "ass_a": 0.7489,
+        "mota": 0.9928,
+        "idf1": 0.8271,
+        "id_switches": 1055,
+        "false_positives": 289,
+        "misses": 2449,
+        "labelled_boxes": 529105
+      },
+      "by_match": {
+        "11": {
+          "hota": 0.8647,
+          "det_a": 0.9587,
+          "ass_a": 0.78,
+          "mota": 0.9958,
+          "idf1": 0.8515,
+          "id_switches": 222,
+          "false_positives": 44,
+          "misses": 473,
+          "labelled_boxes": 177474
+        },
+        "7": {
+          "hota": 0.8594,
+          "det_a": 0.9576,
+          "ass_a": 0.7714,
+          "mota": 0.994,
+          "idf1": 0.8439,
+          "id_switches": 264,
+          "false_positives": 80,
+          "misses": 693,
+          "labelled_boxes": 171890
+        },
+        "8": {
+          "hota": 0.812,
+          "det_a": 0.9471,
+          "ass_a": 0.6963,
+          "mota": 0.9888,
+          "idf1": 0.7867,
+          "id_switches": 569,
+          "false_positives": 165,
+          "misses": 1283,
+          "labelled_boxes": 179741
+        }
+      }
+    },
+    "botsort/labels/stride_2": {
+      "settings": {
+        "method": "botsort",
+        "camera_motion": "sparseOptFlow",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 60,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.7899,
+        "det_a": 0.9056,
+        "ass_a": 0.6896,
+        "mota": 0.9849,
+        "idf1": 0.8056,
+        "id_switches": 1133,
+        "false_positives": 340,
+        "misses": 2533,
+        "labelled_boxes": 264562
+      },
+      "by_match": {
+        "11": {
+          "hota": 0.8099,
+          "det_a": 0.9092,
+          "ass_a": 0.7221,
+          "mota": 0.9905,
+          "idf1": 0.8333,
+          "id_switches": 232,
+          "false_positives": 55,
+          "misses": 558,
+          "labelled_boxes": 88736
+        },
+        "7": {
+          "hota": 0.8075,
+          "det_a": 0.9118,
+          "ass_a": 0.7158,
+          "mota": 0.9865,
+          "idf1": 0.8218,
+          "id_switches": 283,
+          "false_positives": 115,
+          "misses": 758,
+          "labelled_boxes": 85944
+        },
+        "8": {
+          "hota": 0.752,
+          "det_a": 0.8962,
+          "ass_a": 0.6317,
+          "mota": 0.9777,
+          "idf1": 0.7626,
+          "id_switches": 618,
+          "false_positives": 170,
+          "misses": 1217,
+          "labelled_boxes": 89882
+        }
+      }
+    }
+  }
+}

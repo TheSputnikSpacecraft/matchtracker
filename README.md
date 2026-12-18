@@ -61,7 +61,25 @@ the others.
 | Plain homography | 6.34 m | 12.28 m |
 | Spherical lens + homography | 0.32 m | 1.02 m |
 
-Tracking, team and pass accuracy: [TBD].
+**Tracking on SoccerNet's test split** (`eval/tracking.py`): 49 clips of 30 s from 3 matches, people
+only. Settings were tuned on the valid split first. "1 in 2" is what the live demo processes.
+
+| Tracker | Boxes from | Frames | HOTA | MOTA | IDF1 | ID switches |
+|---|---|---|---|---|---|---|
+| ByteTrack (baseline) | our detector | every | 0.5806 | 0.8702 | 0.6845 | 2295 |
+| BoT-SORT, camera motion | our detector | every | **0.6104** | **0.8897** | **0.7105** | 1983 |
+| ByteTrack (baseline) | our detector | 1 in 2 | 0.5238 | 0.8255 | 0.6204 | 3486 |
+| BoT-SORT, no camera motion | our detector | 1 in 2 | 0.5356 | 0.8424 | 0.6162 | 3816 |
+| BoT-SORT, camera motion | our detector | 1 in 2 | **0.6012** | **0.8763** | **0.7068** | 1839 |
+| BoT-SORT, camera motion | labels | 1 in 2 | 0.7899 | 0.9849 | 0.8056 | 1133 |
+
+At 1 in 2 frames, BoT-SORT with camera motion beats ByteTrack in each test match (HOTA 0.5722 vs 0.5225,
+0.6398 vs 0.5642, 0.5902 vs 0.4826). Fed the labelled boxes, the same tracker reaches HOTA 0.7899. So
+perfect detection would close about half of the gap to a perfect score; the tracker's own mistakes
+are the other half. All runs are in
+`eval/results/tracking.json`.
+
+Team and pass accuracy: [TBD].
 
 ## Run it
 Needs Python 3.11+, [uv](https://docs.astral.sh/uv/) and Node 22.12+. First get access to SoccerTrack v2
