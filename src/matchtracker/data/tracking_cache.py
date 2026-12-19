@@ -103,6 +103,11 @@ class CachedClip:
             tr.team[part][keep],
         )
 
+    def balls_at(self, t: int) -> FloatArray:
+        """Labelled ball boxes in frame t (usually one; sometimes none or two)."""
+        part = slice(self._truth_rows[t], self._truth_rows[t + 1])
+        return np.asarray(self.truth.xyxy[part][self.truth.cls[part] == BALL], np.float32)
+
     def save(self, path: Path) -> None:
         arrays: dict[str, Any] = {
             "name": np.array(self.name),

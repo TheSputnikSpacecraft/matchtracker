@@ -1,4 +1,4 @@
-import type { Frame, Hello } from "./types";
+import type { Frame, Hello, MatchEvent } from "./types";
 
 const BORDER = 4;
 // Standard pitch markings, in metres.
@@ -7,6 +7,8 @@ const BOX = { depth: 16.5, width: 40.32 };
 const GOAL_BOX = { depth: 5.5, width: 18.32 };
 const SPOT = 11;
 const ARC_Y = Math.sqrt(CIRCLE_R ** 2 - (BOX.depth - SPOT) ** 2);
+// Passes stay drawn for this long after they happen.
+const ARROW_SECONDS = 4;
 
 /** The markings at one end. `side` is -1 for left, 1 for right. */
 function End({ side, half }: { side: -1 | 1; half: number }) {
@@ -24,11 +26,19 @@ function End({ side, half }: { side: -1 | 1; half: number }) {
   );
 }
 
-export function Pitch({ hello, frame }: { hello: Hello | null; frame: Frame | null }) {
+interface PitchProps {
+  hello: Hello | null;
+  frame: Frame | null;
+  events: MatchEvent[];
+  fps: number;
+}
+
+export function Pitch({ hello, frame, events, fps }: PitchProps) {
   const length = hello?.pitch_length_m ?? 105;
   const width = hello?.pitch_width_m ?? 68;
   const half = length / 2;
   const viewBox = [-half - BORDER, -width / 2 - BORDER, length + 2 * BORDER, width + 2 * BORDER];
+  const recent = frame ? events.filter((e) => frame.frame - e.frame <= ARROW_SECONDS * fps).slice(-4) : [];
   return (
     <svg className="pitch" viewBox={viewBox.join(" ")} role="img" aria-label="Player positions">
       <g className="lines">
@@ -39,9 +49,29 @@ export function Pitch({ hello, frame }: { hello: Hello | null; frame: Frame | nu
         <End side={-1} half={half} />
         <End side={1} half={half} />
       </g>
+      <defs>
+        <marker id="head" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto">
+          <path d="M 0 0 L 6 3 L 0 6 z" />
+        </marker>
+      </defs>
+      {recent.map((e) => (
+        <line
+          key={`${e.frame}-${e.from_id}-${e.to_id}`}
+          className={`event ${e.kind} team-${e.team}`}
+          x1={e.start.x}
+          y1={e.start.y}
+          x2={e.end.x}
+          y2={e.end.y}
+          markerEnd="url(#head)"
+        />
+      ))}
       {frame?.people.map((p) => (
         // Keying by ID lets CSS slide each dot from its old place to its new one.
-        <g key={p.id} className={`person ${p.role}`} style={{ transform: `translate(${p.x}px, ${p.y}px)` }}>
+        <g
+          key={p.id}
+          className={`person ${p.role} team-${p.team ?? "none"}`}
+          style={{ transform: `translate(${p.x}px, ${p.y}px)` }}
+        >
           <circle r={1.5} />
           <text y={0.55}>{p.id}</text>
         </g>

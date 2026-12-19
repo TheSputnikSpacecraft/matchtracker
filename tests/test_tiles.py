@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from matchtracker.detection.tiles import merge_tiles, tile_starts
+from matchtracker.detection.tiles import merge_tiles, rows_around, tile_starts
 
 
 @pytest.mark.parametrize("total", [768, 769, 1920, 4096, 5000])
@@ -42,3 +42,11 @@ def test_ball_at_a_players_feet_is_kept():
 
 def test_no_detections():
     assert merge_tiles(np.empty((0, 4)), *(np.empty(0),) * 3, 0.7).tolist() == []
+
+
+def test_rows_reach_a_margin_past_the_pitch_points():
+    assert rows_around([155.0, 719.6, 400.0], margin=120, height=1080) == (35, 840)
+
+
+def test_rows_stay_inside_the_image():
+    assert rows_around([50.0, 1050.0], margin=120, height=1080) == (0, 1080)

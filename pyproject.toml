@@ -19,7 +19,13 @@ dependencies = [
 
 [project.optional-dependencies]
 # Kept separate so CI does not install PyTorch. lap is what Ultralytics' ByteTrack uses.
-vision = ["lap>=0.5.12", "torch>=2.4", "torchvision>=0.19", "ultralytics>=8.4"]
+vision = [
+    "lap>=0.5.12",
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "transformers>=4.50",
+    "ultralytics>=8.4",
+]
 
 [dependency-groups]
 dev = [
@@ -63,7 +69,7 @@ ignore_missing_imports = true
 
 # Skipped so mypy gives the same answer with the vision extra (locally) and without it (CI).
 [[tool.mypy.overrides]]
-module = ["ultralytics.*"]
+module = ["ultralytics.*", "transformers.*", "torch.*"]
 follow_imports = "skip"
 ignore_missing_imports = true
 

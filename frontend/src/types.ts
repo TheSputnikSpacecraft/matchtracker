@@ -1,7 +1,9 @@
 // Mirrors src/matchtracker/engine/messages.py.
 // Positions are metres from the centre spot: x to the right, y towards the camera.
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 4;
+
+export type Team = 0 | 1;
 
 export interface Point {
   x: number;
@@ -11,6 +13,21 @@ export interface Point {
 export interface Person extends Point {
   id: number;
   role: "player" | "goalkeeper" | "referee";
+  /** Which group is 0 is arbitrary. null for referees, and before the teams are learnt. */
+  team: Team | null;
+}
+
+/** The ball moving from one player to another: a teammate (pass) or not (interception). */
+export interface MatchEvent {
+  kind: "pass" | "interception";
+  /** When it left from_id. Earlier than the frame that reports it. */
+  frame: number;
+  /** The team that had the ball. */
+  team: Team;
+  from_id: number;
+  to_id: number;
+  start: Point;
+  end: Point;
 }
 
 export interface Hello {
@@ -26,6 +43,8 @@ export interface Frame {
   video_time_s: number;
   people: Person[];
   ball: Point | null;
+  possession: Team | null;
+  events: MatchEvent[];
   times_ms: { read: number; detect: number; track: number; map: number; preview: number; total: number };
 }
 

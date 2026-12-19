@@ -14,3 +14,18 @@ tune:
   # Ultralytics accepts a pair when 1 - (overlap x score) is below this, so higher is looser.
   # 0.95 and 0.99 were added after the first run's best (0.9) sat at the edge of the grid.
   match_threshold: [0.7, 0.8, 0.9, 0.95, 0.99]
+
+# Ball (eval/ball.py). Distances are in ball widths, so they mean the same on TV and panorama.
+ball:
+  hit_radius_widths: 2  # a reported ball within 2 widths of a labelled one is correct
+  tune:  # tried on valid, chosen by F1
+    stride: 2
+    # The first grid's best (0.2 and 8) sat on its edges, so 0.1, 0.15 and 11 were added.
+    # 0.1 is the lowest confidence saved.
+    start_score: [0.1, 0.15, 0.2, 0.3, 0.5]
+    gate_widths: [3.0, 5.0, 8.0]
+    max_gap: [2, 4, 8, 11]
+    # Filling holds the ball back (max_gap + 1) x stride frames. Settings that would show it
+    # more than this late are not chosen: (11 + 1) x 2 / 25 fps = 0.96 s.
+    max_delay_s: 1.0
+    fps: 25

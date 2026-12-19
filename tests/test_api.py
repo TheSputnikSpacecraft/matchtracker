@@ -25,11 +25,11 @@ def make_update(frame):
     message = FrameMessage(
         frame=frame,
         video_time_s=frame / 25,
-        people=[Person(id=7, role="referee", x=1.5, y=-2)],
+        people=[Person(id=7, role="referee", team=None, x=1.5, y=-2)],
         ball=Point(x=0, y=0),
         times_ms=StageTimes(read=1, detect=2, track=3, map=4, preview=5, total=15),
     )
-    return Update(message, b"jpeg")
+    return Update(message, b"jpeg", {})
 
 
 class FakePipeline:

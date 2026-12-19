@@ -17,9 +17,9 @@ detection:
   confidence: 0.1
   tile_width: 768
   tile_overlap: 100
-  # Rows of the SoccerTrack panorama that contain the pitch. The rest is sky and advertising.
-  roi_top: 120
-  roi_bottom: 824
+  # Only rows this close to the hand-marked pitch points are searched: the rest is sky and
+  # advertising. Players reach about 110 px past the points (a throw-in on the near side).
+  roi_margin: 120
   # Boxes from neighbouring tiles that overlap this much are one object seen twice.
   duplicate_overlap: 0.7
 tracking:
@@ -33,6 +33,37 @@ tracking:
   new_track_threshold: 0.25
   lost_frames: 30
   match_threshold: 0.8
+ball:
+  # Chosen on SoccerNet's valid split by eval/ball.py (eval/results/ball_tuning.json).
+  start_score: 0.15
+  # Over 2 frames the ball moves under 5 ball widths 99% of the time (SoccerNet valid).
+  gate_widths: 5.0
+  # Everything is shown (max_gap + 1) processed frames late, so a missed ball can be filled
+  # in once it is seen again: (11 + 1) x 2 / 25 fps = 0.96 s at frame_stride 2.
+  max_gap: 11
+teams:
+  # colour (baseline) or embedding (SigLIP); eval/teams.py compares them.
+  method: colour
+  seed: 0
+  # Upper body, away from the edges where grass and other players creep in.
+  shirt_rows: [0.15, 0.5]
+  shirt_columns: [0.2, 0.8]
+  grass_hue: [35, 85]
+  grass_saturation: 60
+  min_shirt_pixels: 20  # if grass removal leaves fewer, use the whole shirt area
+  embedding_model: google/siglip-base-patch16-224
+  embedding_batch: 32
+  learn_frames: 25  # 2 s at 1 frame in 2: enough players seen to place the two kits
+  samples_per_track: 10
+  crop_size: [64, 128]  # the size eval/teams.py scores at (configs/team_eval.yaml)
+events:
+  # A player controls the ball when it is this close to their feet and nobody is closer.
+  control_radius_m: 2.0
+  # Processed frames in a row of control before it counts as possession, so a ball rolling
+  # past someone's feet is not a touch.
+  min_hold_frames: 2
+  # Longer than this between two players' touches is not one pass: the ball was lost track of.
+  max_flight_s: 3.0
 pipeline:
   # Process 1 frame in N. Tracking gets worse as N grows, because players move further.
   frame_stride: 2

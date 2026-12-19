@@ -30,8 +30,7 @@ class DetectionSettings(_Strict):
     confidence: float = Field(ge=0, le=1)
     tile_width: PositiveInt
     tile_overlap: PositiveInt
-    roi_top: int = Field(ge=0)
-    roi_bottom: PositiveInt
+    roi_margin: int = Field(ge=0)  # pixels above and below the pitch's marked points
     duplicate_overlap: float = Field(gt=0, le=1)
 
 
@@ -46,6 +45,34 @@ class TrackingSettings(_Strict):
     match_threshold: float = Field(ge=0, le=1)
 
 
+class BallSettings(_Strict):
+    start_score: float = Field(ge=0, le=1)  # confidence needed to pick up a ball afresh
+    gate_widths: PositiveFloat  # how far, in ball widths per frame, the ball may stray
+    max_gap: int = Field(ge=0)  # processed frames a lost ball is still searched for and filled
+
+
+class EventSettings(_Strict):
+    control_radius_m: PositiveFloat
+    min_hold_frames: PositiveInt
+    max_flight_s: PositiveFloat
+
+
+class TeamSettings(_Strict):
+    method: Literal["colour", "embedding"]
+    seed: int
+    # Shirt area, as fractions of the box: rows from the top, columns from the left.
+    shirt_rows: tuple[float, float]
+    shirt_columns: tuple[float, float]
+    grass_hue: tuple[int, int]  # OpenCV hue runs 0-179; green grass sits around 35-85
+    grass_saturation: int = Field(ge=0, le=255)
+    min_shirt_pixels: PositiveInt
+    embedding_model: str
+    embedding_batch: PositiveInt
+    learn_frames: PositiveInt  # processed frames of players collected before teams are fixed
+    samples_per_track: PositiveInt  # times each track is described; its team is their majority
+    crop_size: tuple[PositiveInt, PositiveInt]  # width, height each player is resized to
+
+
 class PipelineSettings(_Strict):
     frame_stride: PositiveInt
     pitch_margin_m: NonNegativeFloat
@@ -58,6 +85,9 @@ class Settings(_Strict):
     pitch: PitchSettings
     detection: DetectionSettings
     tracking: TrackingSettings
+    ball: BallSettings
+    teams: TeamSettings
+    events: EventSettings
     pipeline: PipelineSettings
 
 
@@ -67,6 +97,20 @@ class TuningGrid(_Strict):
     match_threshold: list[float]
 
 
+class BallGrid(_Strict):
+    stride: PositiveInt
+    start_score: list[float]
+    gate_widths: list[PositiveFloat]
+    max_gap: list[int]
+    max_delay_s: PositiveFloat
+    fps: PositiveFloat
+
+
+class BallEvalSettings(_Strict):
+    hit_radius_widths: PositiveFloat
+    tune: BallGrid
+
+
 class TrackingEvalSettings(_Strict):
     """configs/tracking_eval.yaml: how trackers are scored on SoccerNet."""
 
@@ -74,10 +118,87 @@ class TrackingEvalSettings(_Strict):
     batch: PositiveInt
     strides: list[PositiveInt]
     tune: TuningGrid
+    ball: BallEvalSettings
+
+
+class AlignSettings(_Strict):
+    sample_every: PositiveInt
+    coarse_step: PositiveInt
+    cap_m: PositiveFloat
+    max_timing_spread_m: PositiveFloat
+
+
+class TeamEvalSettings(_Strict):
+    """configs/team_eval.yaml: how team assignment is scored on SoccerNet."""
+
+    every_n_frames: PositiveInt
+    crop_width: PositiveInt
+    crop_height: PositiveInt
+    learn_frames: PositiveInt
+    align: AlignSettings
+
+
+def load_team_eval(path: Path = Path("configs/team_eval.yaml")) -> TeamEvalSettings:
+    return TeamEvalSettings.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
 
 
 def load_tracking_eval(path: Path = Path("configs/tracking_eval.yaml")) -> TrackingEvalSettings:
     return TrackingEvalSettings.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+
+
+class KeypointLabelSettings(_Strict):
+    person_weight: NonNegativeFloat
+    robust_scale_m: PositiveFloat
+    max_line_error_m: PositiveFloat
+    min_line_points: PositiveInt
+
+
+class KeypointUseSettings(_Strict):
+    min_confidence: float = Field(ge=0, le=1)
+    ransac_threshold_m: PositiveFloat
+    min_keypoints: int = Field(ge=4)
+    max_centre_outside_m: NonNegativeFloat
+
+
+class CutSettings(_Strict):
+    truth_jump_m: PositiveFloat
+    tolerance_frames: int = Field(ge=0)
+    thresholds: list[PositiveFloat]
+
+
+class KeypointSettings(_Strict):
+    """configs/keypoints.yaml. ``train`` goes straight to Ultralytics, so it is not checked."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    keep_one_frame_in: dict[str, PositiveInt]
+    labels: KeypointLabelSettings
+    train: dict[str, object]
+    use: KeypointUseSettings
+    cuts: CutSettings
+
+
+class EventGrid(_Strict):
+    control_radius_m: list[PositiveFloat]
+    min_hold_frames: list[PositiveInt]
+    max_flight_s: list[PositiveFloat]
+
+
+class EventEvalSettings(_Strict):
+    """configs/events_eval.yaml: how passes and interceptions are scored on SoccerTrack."""
+
+    tolerance_s: PositiveFloat
+    pass_labels: list[str]
+    touch_labels: list[str]
+    stoppage_labels: list[str]
+    grid: EventGrid
+
+
+def load_events_eval(path: Path = Path("configs/events_eval.yaml")) -> EventEvalSettings:
+    return EventEvalSettings.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+
+
+def load_keypoints(path: Path = Path("configs/keypoints.yaml")) -> KeypointSettings:
+    return KeypointSettings.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
 
 
 def load_settings(path: Path = Path("configs/default.yaml")) -> Settings:

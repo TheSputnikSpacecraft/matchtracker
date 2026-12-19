@@ -10,7 +10,10 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+import cv2
+import numpy as np
 from huggingface_hub import HfFileSystem, hf_hub_download
+from numpy.typing import NDArray
 
 _MEMBER = re.compile(r"^(SNGS-\d{3})/(Labels-GameState\.json|img1/\d{6}\.jpg)$")
 _BLOCK_BYTES = 2**20
@@ -42,3 +45,11 @@ def download_split(repo: str, split: str, folder: Path) -> Iterator[zipfile.ZipF
             yield archive
     finally:
         path.unlink(missing_ok=True)
+
+
+def decode_jpeg(data: bytes) -> NDArray[np.uint8]:
+    """A colour image (blue, green, red) from JPEG bytes; raises if they are not one."""
+    image = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+    if image is None:
+        raise ValueError("could not decode a frame")
+    return np.asarray(image, np.uint8)

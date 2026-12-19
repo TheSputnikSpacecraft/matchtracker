@@ -1,0 +1,252 @@
+{
+  "split": "test",
+  "clips": 49,
+  "settings": {
+    "start_score": 0.15,
+    "gate_widths": 5.0,
+    "max_gap": 11
+  },
+  "hit_radius_widths": 2.0,
+  "runs": {
+    "best_per_frame/stride_1": {
+      "overall": {
+        "precision": 0.9369,
+        "recall": 0.5966,
+        "f1": 0.729,
+        "frames": 36750,
+        "labelled": 33804,
+        "reported": 21525,
+        "correct": 20167
+      },
+      "by_match": {
+        "11": {
+          "precision": 0.8911,
+          "recall": 0.5598,
+          "f1": 0.6876,
+          "frames": 10500,
+          "labelled": 9852,
+          "reported": 6189,
+          "correct": 5515
+        },
+        "7": {
+          "precision": 0.9585,
+          "recall": 0.6501,
+          "f1": 0.7747,
+          "frames": 12000,
+          "labelled": 10472,
+          "reported": 7103,
+          "correct": 6808
+        },
+        "8": {
+          "precision": 0.9528,
+          "recall": 0.5819,
+          "f1": 0.7225,
+          "frames": 14250,
+          "labelled": 13480,
+          "reported": 8233,
+          "correct": 7844
+        }
+      }
+    },
+    "best_per_frame/stride_2": {
+      "overall": {
+        "precision": 0.9369,
+        "recall": 0.5969,
+        "f1": 0.7292,
+        "frames": 18375,
+        "labelled": 16910,
+        "reported": 10773,
+        "correct": 10093
+      },
+      "by_match": {
+        "11": {
+          "precision": 0.8908,
+          "recall": 0.5597,
+          "f1": 0.6874,
+          "frames": 5250,
+          "labelled": 4926,
+          "reported": 3095,
+          "correct": 2757
+        },
+        "7": {
+          "precision": 0.9591,
+          "recall": 0.6497,
+          "f1": 0.7747,
+          "frames": 6000,
+          "labelled": 5239,
+          "reported": 3549,
+          "correct": 3404
+        },
+        "8": {
+          "precision": 0.9523,
+          "recall": 0.583,
+          "f1": 0.7232,
+          "frames": 7125,
+          "labelled": 6745,
+          "reported": 4129,
+          "correct": 3932
+        }
+      }
+    },
+    "track/stride_1": {
+      "overall": {
+        "precision": 0.9523,
+        "recall": 0.581,
+        "f1": 0.7217,
+        "frames": 36750,
+        "labelled": 33804,
+        "reported": 20623,
+        "correct": 19639
+      },
+      "by_match": {
+        "11": {
+          "precision": 0.8911,
+          "recall": 0.5231,
+          "f1": 0.6592,
+          "frames": 10500,
+          "labelled": 9852,
+          "reported": 5784,
+          "correct": 5154
+        },
+        "7": {
+          "precision": 0.9786,
+          "recall": 0.6466,
+          "f1": 0.7787,
+          "frames": 12000,
+          "labelled": 10472,
+          "reported": 6919,
+          "correct": 6771
+        },
+        "8": {
+          "precision": 0.974,
+          "recall": 0.5723,
+          "f1": 0.7209,
+          "frames": 14250,
+          "labelled": 13480,
+          "reported": 7920,
+          "correct": 7714
+        }
+      }
+    },
+    "track/stride_2": {
+      "overall": {
+        "precision": 0.9527,
+        "recall": 0.5782,
+        "f1": 0.7196,
+        "frames": 18375,
+        "labelled": 16910,
+        "reported": 10262,
+        "correct": 9777
+      },
+      "by_match": {
+        "11": {
+          "precision": 0.8978,
+          "recall": 0.5205,
+          "f1": 0.659,
+          "frames": 5250,
+          "labelled": 4926,
+          "reported": 2856,
+          "correct": 2564
+        },
+        "7": {
+          "precision": 0.9727,
+          "recall": 0.6391,
+          "f1": 0.7713,
+          "frames": 6000,
+          "labelled": 5239,
+          "reported": 3442,
+          "correct": 3348
+        },
+        "8": {
+          "precision": 0.975,
+          "recall": 0.573,
+          "f1": 0.7218,
+          "frames": 7125,
+          "labelled": 6745,
+          "reported": 3964,
+          "correct": 3865
+        }
+      }
+    },
+    "track_and_fill/stride_1": {
+      "overall": {
+        "precision": 0.9081,
+        "recall": 0.683,
+        "f1": 0.7796,
+        "frames": 36750,
+        "labelled": 33804,
+        "reported": 25427,
+        "correct": 23089
+      },
+      "by_match": {
+        "11": {
+          "precision": 0.8326,
+          "recall": 0.6293,
+          "f1": 0.7168,
+          "frames": 10500,
+          "labelled": 9852,
+          "reported": 7447,
+          "correct": 6200
+        },
+        "7": {
+          "precision": 0.9493,
+          "recall": 0.7467,
+          "f1": 0.8359,
+          "frames": 12000,
+          "labelled": 10472,
+          "reported": 8237,
+          "correct": 7819
+        },
+        "8": {
+          "precision": 0.9309,
+          "recall": 0.6728,
+          "f1": 0.7811,
+          "frames": 14250,
+          "labelled": 13480,
+          "reported": 9743,
+          "correct": 9070
+        }
+      }
+    },
+    "track_and_fill/stride_2": {
+      "overall": {
+        "precision": 0.8714,
+        "recall": 0.7002,
+        "f1": 0.7765,
+        "frames": 18375,
+        "labelled": 16910,
+        "reported": 13589,
+        "correct": 11841
+      },
+      "by_match": {
+        "11": {
+          "precision": 0.8038,
+          "recall": 0.6488,
+          "f1": 0.718,
+          "frames": 5250,
+          "labelled": 4926,
+          "reported": 3976,
+          "correct": 3196
+        },
+        "7": {
+          "precision": 0.9134,
+          "recall": 0.7593,
+          "f1": 0.8293,
+          "frames": 6000,
+          "labelled": 5239,
+          "reported": 4355,
+          "correct": 3978
+        },
+        "8": {
+          "precision": 0.8876,
+          "recall": 0.6919,
+          "f1": 0.7776,
+          "frames": 7125,
+          "labelled": 6745,
+          "reported": 5258,
+          "correct": 4667
+        }
+      }
+    }
+  }
+}

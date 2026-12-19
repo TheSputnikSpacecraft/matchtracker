@@ -17,13 +17,10 @@ from multiprocessing.pool import Pool as WorkerPool
 from pathlib import Path
 from typing import Any
 
-import numpy as np
-
 from matchtracker.config import TrackingSettings, load_settings, load_tracking_eval
 from matchtracker.data.tracking_cache import CachedClip
-from matchtracker.detection.detector import Detections
-from matchtracker.evaluation.tracking import IdBoxes, Raw, combine, score_sequence, summary
-from matchtracker.tracking.tracker import PlayerTracker
+from matchtracker.evaluation.replay import track_clip
+from matchtracker.evaluation.tracking import Raw, combine, summary
 
 DATA = Path("data/tracking")
 TUNING = Path("eval/results/tracking_tuning.json")
@@ -42,26 +39,7 @@ def run_clip(job: Job) -> tuple[str, Raw]:
     path, options, stride, boxes = job
     clip = CachedClip.load(path)
     settings = TrackingSettings.model_validate(options)
-    tracker = PlayerTracker(settings)
-    use_motion = settings.method == "botsort" and settings.camera_motion != "none"
-    truth, found = [], []
-    for t in range(0, clip.frames, stride):
-        people = clip.people_at(t)
-        if boxes == "labels":
-            ones = np.ones(len(people.cls))
-            given = Detections(people.xyxy.astype(np.float64), ones, people.cls.astype(np.float64))
-        else:
-            given = clip.found_at(t).people()
-        motion = clip.motion[stride][t] if use_motion else None
-        tracks = tracker.update(given, (clip.height, clip.width), motion)
-        truth.append(IdBoxes(people.track_id.astype(np.int64), people.xyxy.astype(np.float64)))
-        found.append(
-            IdBoxes(
-                np.array([k.id for k in tracks], np.int64),
-                np.array([k.xyxy for k in tracks], np.float64).reshape(-1, 4),
-            )
-        )
-    return clip.game_id, score_sequence(truth, found)
+    return clip.game_id, track_clip(clip, settings, stride, use_labels=boxes == "labels")
 
 
 def score(

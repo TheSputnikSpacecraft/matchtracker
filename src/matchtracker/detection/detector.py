@@ -38,10 +38,13 @@ class TiledDetector:
         self._classes = class_map(self._model.names)
         self._settings = settings
 
-    def __call__(self, image: NDArray[np.uint8]) -> Detections:
+    def __call__(
+        self, image: NDArray[np.uint8], pitch_rows: tuple[int, int] | None = None
+    ) -> Detections:
+        """``pitch_rows`` (top, bottom) limits the search to the pitch; see tiles.rows_around."""
         s = self._settings
         height, width = image.shape[:2]
-        top, bottom = min(s.roi_top, height - 1), min(s.roi_bottom, height)
+        top, bottom = pitch_rows if pitch_rows is not None else (0, height)
         starts = tile_starts(width, s.tile_width, s.tile_overlap)
         results = self._model.predict(
             [image[top:bottom, x : x + s.tile_width] for x in starts],

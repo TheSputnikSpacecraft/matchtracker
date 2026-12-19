@@ -1,14 +1,15 @@
 import { useState } from "react";
+import { clock, Events } from "./Events";
 import { Pitch } from "./Pitch";
 import { useMatch } from "./useMatch";
 
 const MATCH = "117093";
 
-const clock = (seconds: number) =>
-  `${Math.floor(seconds / 60)}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
+// SoccerTrack clips run at 25 frames a second; events carry frame numbers.
+const FPS = 25;
 
 export function App() {
-  const { connected, outdated, hello, status, frame } = useMatch();
+  const { connected, outdated, hello, status, frame, events, possessionFrames } = useMatch();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const running = status?.state === "running";
@@ -66,7 +67,16 @@ export function App() {
       <div className="video">
         {running ? <img src="/api/video" alt="Match video with tracked people outlined" /> : "Press Start"}
       </div>
-      <Pitch hello={hello} frame={frame} />
+      <Pitch hello={hello} frame={frame} events={events} fps={FPS} />
+      <ul className="key" aria-label="Colour key">
+        <li><span className="dot team-0" /> Team A</li>
+        <li><span className="dot team-1" /> Team B</li>
+        <li><span className="dot goalkeeper team-0" /> Goalkeeper (ringed)</li>
+        <li><span className="dot referee" /> Referee</li>
+        <li><span className="dot" /> Team not known yet</li>
+        <li><span className="arrow" /> Pass (dashed: intercepted)</li>
+      </ul>
+      <Events events={events} frames={possessionFrames} fps={FPS} />
       <dl>
         <div>
           <dt>Match clip time</dt>

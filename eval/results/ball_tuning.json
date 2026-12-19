@@ -1,0 +1,2713 @@
+{
+  "split": "valid",
+  "clips": 58,
+  "stride": 2,
+  "chosen_by": "highest F1, ball delay at most 1.0 s",
+  "best": {
+    "start_score": 0.15,
+    "gate_widths": 5.0,
+    "max_gap": 11
+  },
+  "tried": [
+    {
+      "settings": {
+        "start_score": 0.1,
+        "gate_widths": 3.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.9103,
+        "recall": 0.4815,
+        "f1": 0.6299,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10693,
+        "correct": 9734
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8886,
+          "recall": 0.5712,
+          "f1": 0.6954,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3914,
+          "correct": 3478
+        },
+        "3": {
+          "precision": 0.9223,
+          "recall": 0.2927,
+          "f1": 0.4444,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2369,
+          "correct": 2185
+        },
+        "5": {
+          "precision": 0.9231,
+          "recall": 0.6111,
+          "f1": 0.7354,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4410,
+          "correct": 4071
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.1,
+        "gate_widths": 3.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.8962,
+        "recall": 0.4979,
+        "f1": 0.6402,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 11232,
+        "correct": 10066
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8675,
+          "recall": 0.5815,
+          "f1": 0.6963,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4082,
+          "correct": 3541
+        },
+        "3": {
+          "precision": 0.9053,
+          "recall": 0.3151,
+          "f1": 0.4675,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2598,
+          "correct": 2352
+        },
+        "5": {
+          "precision": 0.9167,
+          "recall": 0.6264,
+          "f1": 0.7442,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4552,
+          "correct": 4173
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.1,
+        "gate_widths": 3.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.8668,
+        "recall": 0.5188,
+        "f1": 0.6491,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 12099,
+        "correct": 10488
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.846,
+          "recall": 0.5989,
+          "f1": 0.7013,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4311,
+          "correct": 3647
+        },
+        "3": {
+          "precision": 0.84,
+          "recall": 0.3396,
+          "f1": 0.4837,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 3018,
+          "correct": 2535
+        },
+        "5": {
+          "precision": 0.9027,
+          "recall": 0.6464,
+          "f1": 0.7533,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4770,
+          "correct": 4306
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.1,
+        "gate_widths": 3.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.8327,
+        "recall": 0.5279,
+        "f1": 0.6461,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 12815,
+        "correct": 10671
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8271,
+          "recall": 0.6072,
+          "f1": 0.7003,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4470,
+          "correct": 3697
+        },
+        "3": {
+          "precision": 0.78,
+          "recall": 0.351,
+          "f1": 0.4842,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 3359,
+          "correct": 2620
+        },
+        "5": {
+          "precision": 0.8732,
+          "recall": 0.6536,
+          "f1": 0.7476,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4986,
+          "correct": 4354
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.1,
+        "gate_widths": 5.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.9082,
+        "recall": 0.4849,
+        "f1": 0.6323,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10794,
+        "correct": 9803
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8888,
+          "recall": 0.575,
+          "f1": 0.6982,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3939,
+          "correct": 3501
+        },
+        "3": {
+          "precision": 0.9158,
+          "recall": 0.293,
+          "f1": 0.444,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2388,
+          "correct": 2187
+        },
+        "5": {
+          "precision": 0.9212,
+          "recall": 0.6177,
+          "f1": 0.7395,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4467,
+          "correct": 4115
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.1,
+        "gate_widths": 5.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.8912,
+        "recall": 0.5059,
+        "f1": 0.6454,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 11475,
+        "correct": 10226
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8694,
+          "recall": 0.5939,
+          "f1": 0.7057,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4159,
+          "correct": 3616
+        },
+        "3": {
+          "precision": 0.893,
+          "recall": 0.314,
+          "f1": 0.4647,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2625,
+          "correct": 2344
+        },
+        "5": {
+          "precision": 0.9094,
+          "recall": 0.6403,
+          "f1": 0.7515,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4691,
+          "correct": 4266
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.1,
+        "gate_widths": 5.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.8558,
+        "recall": 0.5325,
+        "f1": 0.6565,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 12577,
+        "correct": 10764
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8344,
+          "recall": 0.6034,
+          "f1": 0.7003,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4403,
+          "correct": 3674
+        },
+        "3": {
+          "precision": 0.8245,
+          "recall": 0.3524,
+          "f1": 0.4937,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 3190,
+          "correct": 2630
+        },
+        "5": {
+          "precision": 0.8949,
+          "recall": 0.6695,
+          "f1": 0.7659,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4984,
+          "correct": 4460
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.1,
+        "gate_widths": 5.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.8223,
+        "recall": 0.5451,
+        "f1": 0.6556,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 13400,
+        "correct": 11019
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8203,
+          "recall": 0.617,
+          "f1": 0.7043,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4580,
+          "correct": 3757
+        },
+        "3": {
+          "precision": 0.7675,
+          "recall": 0.3648,
+          "f1": 0.4946,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 3548,
+          "correct": 2723
+        },
+        "5": {
+          "precision": 0.861,
+          "recall": 0.6813,
+          "f1": 0.7607,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 5272,
+          "correct": 4539
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.1,
+        "gate_widths": 8.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.9072,
+        "recall": 0.4863,
+        "f1": 0.6332,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10835,
+        "correct": 9830
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8903,
+          "recall": 0.5771,
+          "f1": 0.7003,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3947,
+          "correct": 3514
+        },
+        "3": {
+          "precision": 0.9137,
+          "recall": 0.2935,
+          "f1": 0.4443,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2398,
+          "correct": 2191
+        },
+        "5": {
+          "precision": 0.9187,
+          "recall": 0.6192,
+          "f1": 0.7398,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4490,
+          "correct": 4125
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.1,
+        "gate_widths": 8.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.8875,
+        "recall": 0.5083,
+        "f1": 0.6464,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 11579,
+        "correct": 10276
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8729,
+          "recall": 0.6022,
+          "f1": 0.7127,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4201,
+          "correct": 3667
+        },
+        "3": {
+          "precision": 0.8769,
+          "recall": 0.3148,
+          "f1": 0.4633,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2680,
+          "correct": 2350
+        },
+        "5": {
+          "precision": 0.9066,
+          "recall": 0.6393,
+          "f1": 0.7498,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4698,
+          "correct": 4259
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.1,
+        "gate_widths": 8.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.8506,
+        "recall": 0.5347,
+        "f1": 0.6566,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 12706,
+        "correct": 10808
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8456,
+          "recall": 0.617,
+          "f1": 0.7134,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4443,
+          "correct": 3757
+        },
+        "3": {
+          "precision": 0.8026,
+          "recall": 0.3534,
+          "f1": 0.4907,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 3287,
+          "correct": 2638
+        },
+        "5": {
+          "precision": 0.8869,
+          "recall": 0.6624,
+          "f1": 0.7584,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4976,
+          "correct": 4413
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.1,
+        "gate_widths": 8.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.8121,
+        "recall": 0.5449,
+        "f1": 0.6522,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 13564,
+        "correct": 11016
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8321,
+          "recall": 0.6298,
+          "f1": 0.717,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4609,
+          "correct": 3835
+        },
+        "3": {
+          "precision": 0.7401,
+          "recall": 0.3674,
+          "f1": 0.491,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 3705,
+          "correct": 2742
+        },
+        "5": {
+          "precision": 0.8455,
+          "recall": 0.6663,
+          "f1": 0.7453,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 5250,
+          "correct": 4439
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.15,
+        "gate_widths": 3.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.9352,
+        "recall": 0.4664,
+        "f1": 0.6224,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10082,
+        "correct": 9429
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9164,
+          "recall": 0.5689,
+          "f1": 0.702,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3780,
+          "correct": 3464
+        },
+        "3": {
+          "precision": 0.9441,
+          "recall": 0.2649,
+          "f1": 0.4137,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2094,
+          "correct": 1977
+        },
+        "5": {
+          "precision": 0.9477,
+          "recall": 0.5986,
+          "f1": 0.7338,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4208,
+          "correct": 3988
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.15,
+        "gate_widths": 3.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.9194,
+        "recall": 0.4868,
+        "f1": 0.6365,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10703,
+        "correct": 9840
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8905,
+          "recall": 0.5822,
+          "f1": 0.7041,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3981,
+          "correct": 3545
+        },
+        "3": {
+          "precision": 0.9331,
+          "recall": 0.2876,
+          "f1": 0.4397,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2301,
+          "correct": 2147
+        },
+        "5": {
+          "precision": 0.9382,
+          "recall": 0.6226,
+          "f1": 0.7485,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4421,
+          "correct": 4148
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.15,
+        "gate_widths": 3.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.8905,
+        "recall": 0.5088,
+        "f1": 0.6476,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 11551,
+        "correct": 10286
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8665,
+          "recall": 0.596,
+          "f1": 0.7062,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4188,
+          "correct": 3629
+        },
+        "3": {
+          "precision": 0.8846,
+          "recall": 0.3193,
+          "f1": 0.4692,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2694,
+          "correct": 2383
+        },
+        "5": {
+          "precision": 0.9154,
+          "recall": 0.6415,
+          "f1": 0.7544,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4669,
+          "correct": 4274
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.15,
+        "gate_widths": 3.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.8554,
+        "recall": 0.5196,
+        "f1": 0.6465,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 12280,
+        "correct": 10504
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8489,
+          "recall": 0.6032,
+          "f1": 0.7053,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4327,
+          "correct": 3673
+        },
+        "3": {
+          "precision": 0.8092,
+          "recall": 0.3382,
+          "f1": 0.477,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 3119,
+          "correct": 2524
+        },
+        "5": {
+          "precision": 0.891,
+          "recall": 0.6465,
+          "f1": 0.7493,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4834,
+          "correct": 4307
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.15,
+        "gate_widths": 5.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.9342,
+        "recall": 0.4703,
+        "f1": 0.6257,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10178,
+        "correct": 9508
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9157,
+          "recall": 0.5723,
+          "f1": 0.7044,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3806,
+          "correct": 3485
+        },
+        "3": {
+          "precision": 0.9423,
+          "recall": 0.2649,
+          "f1": 0.4135,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2098,
+          "correct": 1977
+        },
+        "5": {
+          "precision": 0.9467,
+          "recall": 0.6073,
+          "f1": 0.7399,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4274,
+          "correct": 4046
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.15,
+        "gate_widths": 5.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.9149,
+        "recall": 0.4948,
+        "f1": 0.6422,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10932,
+        "correct": 10002
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8918,
+          "recall": 0.5927,
+          "f1": 0.7121,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4047,
+          "correct": 3609
+        },
+        "3": {
+          "precision": 0.9238,
+          "recall": 0.2876,
+          "f1": 0.4387,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2324,
+          "correct": 2147
+        },
+        "5": {
+          "precision": 0.9309,
+          "recall": 0.6373,
+          "f1": 0.7567,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4561,
+          "correct": 4246
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.15,
+        "gate_widths": 5.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.8814,
+        "recall": 0.5245,
+        "f1": 0.6577,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 12030,
+        "correct": 10603
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8557,
+          "recall": 0.6021,
+          "f1": 0.7068,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4284,
+          "correct": 3666
+        },
+        "3": {
+          "precision": 0.859,
+          "recall": 0.3315,
+          "f1": 0.4783,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2880,
+          "correct": 2474
+        },
+        "5": {
+          "precision": 0.9172,
+          "recall": 0.6699,
+          "f1": 0.7743,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4866,
+          "correct": 4463
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.15,
+        "gate_widths": 5.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.8493,
+        "recall": 0.5384,
+        "f1": 0.659,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 12814,
+        "correct": 10883
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8414,
+          "recall": 0.6144,
+          "f1": 0.7102,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4446,
+          "correct": 3741
+        },
+        "3": {
+          "precision": 0.806,
+          "recall": 0.3501,
+          "f1": 0.4881,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 3242,
+          "correct": 2613
+        },
+        "5": {
+          "precision": 0.8835,
+          "recall": 0.6798,
+          "f1": 0.7684,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 5126,
+          "correct": 4529
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.15,
+        "gate_widths": 8.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.9337,
+        "recall": 0.4714,
+        "f1": 0.6265,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10207,
+        "correct": 9530
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9158,
+          "recall": 0.5737,
+          "f1": 0.7054,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3814,
+          "correct": 3493
+        },
+        "3": {
+          "precision": 0.9406,
+          "recall": 0.265,
+          "f1": 0.4135,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2103,
+          "correct": 1978
+        },
+        "5": {
+          "precision": 0.9462,
+          "recall": 0.6093,
+          "f1": 0.7412,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4290,
+          "correct": 4059
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.15,
+        "gate_widths": 8.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.9109,
+        "recall": 0.4963,
+        "f1": 0.6425,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 11014,
+        "correct": 10033
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8931,
+          "recall": 0.5983,
+          "f1": 0.7166,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4079,
+          "correct": 3643
+        },
+        "3": {
+          "precision": 0.9047,
+          "recall": 0.2874,
+          "f1": 0.4362,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2371,
+          "correct": 2145
+        },
+        "5": {
+          "precision": 0.9301,
+          "recall": 0.6372,
+          "f1": 0.7563,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4564,
+          "correct": 4245
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.15,
+        "gate_widths": 8.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.8732,
+        "recall": 0.5241,
+        "f1": 0.6551,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 12133,
+        "correct": 10595
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8643,
+          "recall": 0.6131,
+          "f1": 0.7173,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4319,
+          "correct": 3733
+        },
+        "3": {
+          "precision": 0.8328,
+          "recall": 0.3276,
+          "f1": 0.4702,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2936,
+          "correct": 2445
+        },
+        "5": {
+          "precision": 0.9055,
+          "recall": 0.663,
+          "f1": 0.7655,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4878,
+          "correct": 4417
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.15,
+        "gate_widths": 8.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.8387,
+        "recall": 0.5364,
+        "f1": 0.6544,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 12929,
+        "correct": 10844
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8522,
+          "recall": 0.626,
+          "f1": 0.7218,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4473,
+          "correct": 3812
+        },
+        "3": {
+          "precision": 0.7721,
+          "recall": 0.3458,
+          "f1": 0.4777,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 3343,
+          "correct": 2581
+        },
+        "5": {
+          "precision": 0.8705,
+          "recall": 0.6681,
+          "f1": 0.756,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 5113,
+          "correct": 4451
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.2,
+        "gate_widths": 3.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.9479,
+        "recall": 0.4442,
+        "f1": 0.6049,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 9473,
+        "correct": 8979
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9312,
+          "recall": 0.5605,
+          "f1": 0.6998,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3665,
+          "correct": 3413
+        },
+        "3": {
+          "precision": 0.959,
+          "recall": 0.2253,
+          "f1": 0.3649,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1754,
+          "correct": 1682
+        },
+        "5": {
+          "precision": 0.9581,
+          "recall": 0.583,
+          "f1": 0.7249,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4054,
+          "correct": 3884
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.2,
+        "gate_widths": 3.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.9316,
+        "recall": 0.4667,
+        "f1": 0.6218,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10127,
+        "correct": 9434
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9141,
+          "recall": 0.5786,
+          "f1": 0.7086,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3854,
+          "correct": 3523
+        },
+        "3": {
+          "precision": 0.9463,
+          "recall": 0.2477,
+          "f1": 0.3927,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1954,
+          "correct": 1849
+        },
+        "5": {
+          "precision": 0.9405,
+          "recall": 0.6097,
+          "f1": 0.7398,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4319,
+          "correct": 4062
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.2,
+        "gate_widths": 3.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.9036,
+        "recall": 0.493,
+        "f1": 0.638,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 11030,
+        "correct": 9967
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8893,
+          "recall": 0.595,
+          "f1": 0.713,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4074,
+          "correct": 3623
+        },
+        "3": {
+          "precision": 0.8921,
+          "recall": 0.2835,
+          "f1": 0.4303,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2372,
+          "correct": 2116
+        },
+        "5": {
+          "precision": 0.9223,
+          "recall": 0.6346,
+          "f1": 0.7519,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4584,
+          "correct": 4228
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.2,
+        "gate_widths": 3.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.8689,
+        "recall": 0.5041,
+        "f1": 0.638,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 11728,
+        "correct": 10190
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8705,
+          "recall": 0.604,
+          "f1": 0.7132,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4225,
+          "correct": 3678
+        },
+        "3": {
+          "precision": 0.8159,
+          "recall": 0.3035,
+          "f1": 0.4424,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2776,
+          "correct": 2265
+        },
+        "5": {
+          "precision": 0.8985,
+          "recall": 0.6375,
+          "f1": 0.7458,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4727,
+          "correct": 4247
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.2,
+        "gate_widths": 5.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.947,
+        "recall": 0.448,
+        "f1": 0.6082,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 9563,
+        "correct": 9056
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9309,
+          "recall": 0.5638,
+          "f1": 0.7023,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3688,
+          "correct": 3433
+        },
+        "3": {
+          "precision": 0.9584,
+          "recall": 0.2253,
+          "f1": 0.3649,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1755,
+          "correct": 1682
+        },
+        "5": {
+          "precision": 0.9566,
+          "recall": 0.5916,
+          "f1": 0.731,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4120,
+          "correct": 3941
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.2,
+        "gate_widths": 5.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.9271,
+        "recall": 0.4749,
+        "f1": 0.6281,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10355,
+        "correct": 9600
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9129,
+          "recall": 0.5889,
+          "f1": 0.716,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3928,
+          "correct": 3586
+        },
+        "3": {
+          "precision": 0.9445,
+          "recall": 0.2487,
+          "f1": 0.3937,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1965,
+          "correct": 1856
+        },
+        "5": {
+          "precision": 0.9319,
+          "recall": 0.6241,
+          "f1": 0.7476,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4462,
+          "correct": 4158
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.2,
+        "gate_widths": 5.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.8977,
+        "recall": 0.5094,
+        "f1": 0.65,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 11470,
+        "correct": 10297
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8773,
+          "recall": 0.6014,
+          "f1": 0.7136,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4174,
+          "correct": 3662
+        },
+        "3": {
+          "precision": 0.8721,
+          "recall": 0.295,
+          "f1": 0.4409,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2525,
+          "correct": 2202
+        },
+        "5": {
+          "precision": 0.9292,
+          "recall": 0.6654,
+          "f1": 0.7755,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4771,
+          "correct": 4433
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.2,
+        "gate_widths": 5.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.8621,
+        "recall": 0.5218,
+        "f1": 0.6501,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 12237,
+        "correct": 10549
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8619,
+          "recall": 0.6149,
+          "f1": 0.7177,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4344,
+          "correct": 3744
+        },
+        "3": {
+          "precision": 0.8201,
+          "recall": 0.3152,
+          "f1": 0.4554,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2869,
+          "correct": 2353
+        },
+        "5": {
+          "precision": 0.8861,
+          "recall": 0.6683,
+          "f1": 0.7619,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 5024,
+          "correct": 4452
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.2,
+        "gate_widths": 8.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.9457,
+        "recall": 0.4489,
+        "f1": 0.6088,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 9595,
+        "correct": 9074
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9303,
+          "recall": 0.5651,
+          "f1": 0.7031,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3699,
+          "correct": 3441
+        },
+        "3": {
+          "precision": 0.9579,
+          "recall": 0.2255,
+          "f1": 0.365,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1757,
+          "correct": 1683
+        },
+        "5": {
+          "precision": 0.9543,
+          "recall": 0.5929,
+          "f1": 0.7314,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4139,
+          "correct": 3950
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.2,
+        "gate_widths": 8.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.9287,
+        "recall": 0.4783,
+        "f1": 0.6314,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10410,
+        "correct": 9668
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9135,
+          "recall": 0.5947,
+          "f1": 0.7204,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3964,
+          "correct": 3621
+        },
+        "3": {
+          "precision": 0.9283,
+          "recall": 0.2481,
+          "f1": 0.3916,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1995,
+          "correct": 1852
+        },
+        "5": {
+          "precision": 0.9425,
+          "recall": 0.6297,
+          "f1": 0.755,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4451,
+          "correct": 4195
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.2,
+        "gate_widths": 8.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.8896,
+        "recall": 0.5082,
+        "f1": 0.6469,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 11549,
+        "correct": 10274
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8815,
+          "recall": 0.6121,
+          "f1": 0.7225,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4228,
+          "correct": 3727
+        },
+        "3": {
+          "precision": 0.8493,
+          "recall": 0.2906,
+          "f1": 0.433,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2554,
+          "correct": 2169
+        },
+        "5": {
+          "precision": 0.9184,
+          "recall": 0.6572,
+          "f1": 0.7661,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4767,
+          "correct": 4378
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.2,
+        "gate_widths": 8.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.8508,
+        "recall": 0.5202,
+        "f1": 0.6456,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 12359,
+        "correct": 10515
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8674,
+          "recall": 0.6264,
+          "f1": 0.7274,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4397,
+          "correct": 3814
+        },
+        "3": {
+          "precision": 0.7835,
+          "recall": 0.3118,
+          "f1": 0.446,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 2970,
+          "correct": 2327
+        },
+        "5": {
+          "precision": 0.8762,
+          "recall": 0.6566,
+          "f1": 0.7506,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4992,
+          "correct": 4374
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.3,
+        "gate_widths": 3.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.9684,
+        "recall": 0.4037,
+        "f1": 0.5698,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 8426,
+        "correct": 8160
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9618,
+          "recall": 0.5377,
+          "f1": 0.6898,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3404,
+          "correct": 3274
+        },
+        "3": {
+          "precision": 0.9815,
+          "recall": 0.1568,
+          "f1": 0.2703,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1192,
+          "correct": 1170
+        },
+        "5": {
+          "precision": 0.9702,
+          "recall": 0.5578,
+          "f1": 0.7083,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 3830,
+          "correct": 3716
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.3,
+        "gate_widths": 3.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.9639,
+        "recall": 0.4296,
+        "f1": 0.5944,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 9010,
+        "correct": 8685
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9519,
+          "recall": 0.5659,
+          "f1": 0.7099,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3620,
+          "correct": 3446
+        },
+        "3": {
+          "precision": 0.976,
+          "recall": 0.1742,
+          "f1": 0.2956,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1332,
+          "correct": 1300
+        },
+        "5": {
+          "precision": 0.9707,
+          "recall": 0.5913,
+          "f1": 0.7349,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4058,
+          "correct": 3939
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.3,
+        "gate_widths": 3.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.9338,
+        "recall": 0.4523,
+        "f1": 0.6094,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 9791,
+        "correct": 9143
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9242,
+          "recall": 0.5825,
+          "f1": 0.7146,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3838,
+          "correct": 3547
+        },
+        "3": {
+          "precision": 0.9227,
+          "recall": 0.2015,
+          "f1": 0.3308,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1630,
+          "correct": 1504
+        },
+        "5": {
+          "precision": 0.9466,
+          "recall": 0.6142,
+          "f1": 0.745,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4323,
+          "correct": 4092
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.3,
+        "gate_widths": 3.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.9058,
+        "recall": 0.4665,
+        "f1": 0.6158,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10411,
+        "correct": 9430
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9046,
+          "recall": 0.5965,
+          "f1": 0.7189,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4015,
+          "correct": 3632
+        },
+        "3": {
+          "precision": 0.8747,
+          "recall": 0.2161,
+          "f1": 0.3466,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1844,
+          "correct": 1613
+        },
+        "5": {
+          "precision": 0.9194,
+          "recall": 0.6282,
+          "f1": 0.7464,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4552,
+          "correct": 4185
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.3,
+        "gate_widths": 5.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.9675,
+        "recall": 0.4075,
+        "f1": 0.5734,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 8514,
+        "correct": 8237
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9612,
+          "recall": 0.5413,
+          "f1": 0.6926,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3429,
+          "correct": 3296
+        },
+        "3": {
+          "precision": 0.9815,
+          "recall": 0.1568,
+          "f1": 0.2703,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1192,
+          "correct": 1170
+        },
+        "5": {
+          "precision": 0.9687,
+          "recall": 0.566,
+          "f1": 0.7145,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 3893,
+          "correct": 3771
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.3,
+        "gate_widths": 5.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.9583,
+        "recall": 0.437,
+        "f1": 0.6002,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 9217,
+        "correct": 8833
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9465,
+          "recall": 0.5725,
+          "f1": 0.7135,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3683,
+          "correct": 3486
+        },
+        "3": {
+          "precision": 0.9733,
+          "recall": 0.1755,
+          "f1": 0.2974,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1346,
+          "correct": 1310
+        },
+        "5": {
+          "precision": 0.9639,
+          "recall": 0.606,
+          "f1": 0.7441,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4188,
+          "correct": 4037
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.3,
+        "gate_widths": 5.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.9216,
+        "recall": 0.4692,
+        "f1": 0.6218,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10292,
+        "correct": 9485
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9027,
+          "recall": 0.5899,
+          "f1": 0.7135,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3979,
+          "correct": 3592
+        },
+        "3": {
+          "precision": 0.8945,
+          "recall": 0.2148,
+          "f1": 0.3464,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1792,
+          "correct": 1603
+        },
+        "5": {
+          "precision": 0.9489,
+          "recall": 0.644,
+          "f1": 0.7672,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4521,
+          "correct": 4290
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.3,
+        "gate_widths": 5.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.8941,
+        "recall": 0.4798,
+        "f1": 0.6245,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10848,
+        "correct": 9699
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.8906,
+          "recall": 0.6072,
+          "f1": 0.7221,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4151,
+          "correct": 3697
+        },
+        "3": {
+          "precision": 0.8656,
+          "recall": 0.2227,
+          "f1": 0.3542,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1920,
+          "correct": 1662
+        },
+        "5": {
+          "precision": 0.9085,
+          "recall": 0.6515,
+          "f1": 0.7588,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4777,
+          "correct": 4340
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.3,
+        "gate_widths": 8.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.9661,
+        "recall": 0.4082,
+        "f1": 0.5739,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 8542,
+        "correct": 8252
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.961,
+          "recall": 0.542,
+          "f1": 0.6931,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3434,
+          "correct": 3300
+        },
+        "3": {
+          "precision": 0.9791,
+          "recall": 0.1568,
+          "f1": 0.2702,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1195,
+          "correct": 1170
+        },
+        "5": {
+          "precision": 0.9665,
+          "recall": 0.5677,
+          "f1": 0.7153,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 3913,
+          "correct": 3782
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.3,
+        "gate_widths": 8.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.9549,
+        "recall": 0.4379,
+        "f1": 0.6004,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 9270,
+        "correct": 8852
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9451,
+          "recall": 0.5771,
+          "f1": 0.7166,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3718,
+          "correct": 3514
+        },
+        "3": {
+          "precision": 0.9562,
+          "recall": 0.1756,
+          "f1": 0.2968,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1371,
+          "correct": 1311
+        },
+        "5": {
+          "precision": 0.9632,
+          "recall": 0.6045,
+          "f1": 0.7428,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4181,
+          "correct": 4027
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.3,
+        "gate_widths": 8.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.9172,
+        "recall": 0.4676,
+        "f1": 0.6194,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10306,
+        "correct": 9453
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9085,
+          "recall": 0.6031,
+          "f1": 0.7249,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4042,
+          "correct": 3672
+        },
+        "3": {
+          "precision": 0.8793,
+          "recall": 0.207,
+          "f1": 0.3351,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1757,
+          "correct": 1545
+        },
+        "5": {
+          "precision": 0.9399,
+          "recall": 0.6358,
+          "f1": 0.7585,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4507,
+          "correct": 4236
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.3,
+        "gate_widths": 8.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.8864,
+        "recall": 0.4777,
+        "f1": 0.6208,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 10894,
+        "correct": 9656
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.895,
+          "recall": 0.6175,
+          "f1": 0.7308,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 4201,
+          "correct": 3760
+        },
+        "3": {
+          "precision": 0.8358,
+          "recall": 0.2176,
+          "f1": 0.3453,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 1943,
+          "correct": 1624
+        },
+        "5": {
+          "precision": 0.8994,
+          "recall": 0.6412,
+          "f1": 0.7487,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 4750,
+          "correct": 4272
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.5,
+        "gate_widths": 3.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.9927,
+        "recall": 0.2561,
+        "f1": 0.4072,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 5215,
+        "correct": 5177
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9964,
+          "recall": 0.4066,
+          "f1": 0.5776,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 2485,
+          "correct": 2476
+        },
+        "3": {
+          "precision": 1.0,
+          "recall": 0.0308,
+          "f1": 0.0598,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 230,
+          "correct": 230
+        },
+        "5": {
+          "precision": 0.9884,
+          "recall": 0.3709,
+          "f1": 0.5394,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 2500,
+          "correct": 2471
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.5,
+        "gate_widths": 3.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.9857,
+        "recall": 0.283,
+        "f1": 0.4398,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 5804,
+        "correct": 5721
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9886,
+          "recall": 0.4567,
+          "f1": 0.6248,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 2813,
+          "correct": 2781
+        },
+        "3": {
+          "precision": 1.0,
+          "recall": 0.0332,
+          "f1": 0.0643,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 248,
+          "correct": 248
+        },
+        "5": {
+          "precision": 0.9814,
+          "recall": 0.4041,
+          "f1": 0.5725,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 2743,
+          "correct": 2692
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.5,
+        "gate_widths": 3.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.9655,
+        "recall": 0.3169,
+        "f1": 0.4772,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 6635,
+        "correct": 6406
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9663,
+          "recall": 0.4848,
+          "f1": 0.6457,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3055,
+          "correct": 2952
+        },
+        "3": {
+          "precision": 0.9497,
+          "recall": 0.0481,
+          "f1": 0.0916,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 378,
+          "correct": 359
+        },
+        "5": {
+          "precision": 0.9666,
+          "recall": 0.4646,
+          "f1": 0.6275,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 3202,
+          "correct": 3095
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.5,
+        "gate_widths": 3.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.9422,
+        "recall": 0.3284,
+        "f1": 0.4871,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 7046,
+        "correct": 6639
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9464,
+          "recall": 0.4932,
+          "f1": 0.6485,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3173,
+          "correct": 3003
+        },
+        "3": {
+          "precision": 0.88,
+          "recall": 0.056,
+          "f1": 0.1053,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 475,
+          "correct": 418
+        },
+        "5": {
+          "precision": 0.947,
+          "recall": 0.483,
+          "f1": 0.6398,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 3398,
+          "correct": 3218
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.5,
+        "gate_widths": 5.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.9912,
+        "recall": 0.2612,
+        "f1": 0.4135,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 5328,
+        "correct": 5281
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9952,
+          "recall": 0.4127,
+          "f1": 0.5835,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 2525,
+          "correct": 2513
+        },
+        "3": {
+          "precision": 1.0,
+          "recall": 0.0308,
+          "f1": 0.0598,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 230,
+          "correct": 230
+        },
+        "5": {
+          "precision": 0.9864,
+          "recall": 0.381,
+          "f1": 0.5496,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 2573,
+          "correct": 2538
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.5,
+        "gate_widths": 5.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.9778,
+        "recall": 0.2923,
+        "f1": 0.4501,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 6043,
+        "correct": 5909
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.981,
+          "recall": 0.4659,
+          "f1": 0.6318,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 2892,
+          "correct": 2837
+        },
+        "3": {
+          "precision": 0.9966,
+          "recall": 0.0387,
+          "f1": 0.0745,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 290,
+          "correct": 289
+        },
+        "5": {
+          "precision": 0.9727,
+          "recall": 0.4177,
+          "f1": 0.5845,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 2861,
+          "correct": 2783
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.5,
+        "gate_widths": 5.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.9455,
+        "recall": 0.331,
+        "f1": 0.4904,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 7078,
+        "correct": 6692
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9405,
+          "recall": 0.4958,
+          "f1": 0.6493,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3210,
+          "correct": 3019
+        },
+        "3": {
+          "precision": 0.8884,
+          "recall": 0.0533,
+          "f1": 0.1006,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 448,
+          "correct": 398
+        },
+        "5": {
+          "precision": 0.9576,
+          "recall": 0.4916,
+          "f1": 0.6497,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 3420,
+          "correct": 3275
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.5,
+        "gate_widths": 5.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.9268,
+        "recall": 0.3424,
+        "f1": 0.5001,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 7469,
+        "correct": 6922
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9286,
+          "recall": 0.5106,
+          "f1": 0.6589,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3348,
+          "correct": 3109
+        },
+        "3": {
+          "precision": 0.829,
+          "recall": 0.0559,
+          "f1": 0.1047,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 503,
+          "correct": 417
+        },
+        "5": {
+          "precision": 0.9386,
+          "recall": 0.5098,
+          "f1": 0.6607,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 3618,
+          "correct": 3396
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.5,
+        "gate_widths": 8.0,
+        "max_gap": 2
+      },
+      "overall": {
+        "precision": 0.9874,
+        "recall": 0.2607,
+        "f1": 0.4125,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 5337,
+        "correct": 5270
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9933,
+          "recall": 0.4127,
+          "f1": 0.5831,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 2530,
+          "correct": 2513
+        },
+        "3": {
+          "precision": 1.0,
+          "recall": 0.0308,
+          "f1": 0.0598,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 230,
+          "correct": 230
+        },
+        "5": {
+          "precision": 0.9806,
+          "recall": 0.3793,
+          "f1": 0.547,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 2577,
+          "correct": 2527
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.5,
+        "gate_widths": 8.0,
+        "max_gap": 4
+      },
+      "overall": {
+        "precision": 0.9769,
+        "recall": 0.2914,
+        "f1": 0.4489,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 6030,
+        "correct": 5891
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9793,
+          "recall": 0.4667,
+          "f1": 0.6322,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 2902,
+          "correct": 2842
+        },
+        "3": {
+          "precision": 0.9966,
+          "recall": 0.0387,
+          "f1": 0.0745,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 290,
+          "correct": 289
+        },
+        "5": {
+          "precision": 0.9725,
+          "recall": 0.4143,
+          "f1": 0.5811,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 2838,
+          "correct": 2760
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.5,
+        "gate_widths": 8.0,
+        "max_gap": 8
+      },
+      "overall": {
+        "precision": 0.9441,
+        "recall": 0.3352,
+        "f1": 0.4947,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 7177,
+        "correct": 6776
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9443,
+          "recall": 0.5098,
+          "f1": 0.6621,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3287,
+          "correct": 3104
+        },
+        "3": {
+          "precision": 0.8865,
+          "recall": 0.0596,
+          "f1": 0.1117,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 502,
+          "correct": 445
+        },
+        "5": {
+          "precision": 0.9525,
+          "recall": 0.4844,
+          "f1": 0.6422,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 3388,
+          "correct": 3227
+        }
+      }
+    },
+    {
+      "settings": {
+        "start_score": 0.5,
+        "gate_widths": 8.0,
+        "max_gap": 11
+      },
+      "overall": {
+        "precision": 0.9188,
+        "recall": 0.3477,
+        "f1": 0.5045,
+        "frames": 21750,
+        "labelled": 20215,
+        "reported": 7649,
+        "correct": 7028
+      },
+      "by_match": {
+        "2": {
+          "precision": 0.9278,
+          "recall": 0.5254,
+          "f1": 0.6709,
+          "frames": 6750,
+          "labelled": 6089,
+          "reported": 3448,
+          "correct": 3199
+        },
+        "3": {
+          "precision": 0.8259,
+          "recall": 0.0623,
+          "f1": 0.1159,
+          "frames": 7875,
+          "labelled": 7464,
+          "reported": 563,
+          "correct": 465
+        },
+        "5": {
+          "precision": 0.9247,
+          "recall": 0.505,
+          "f1": 0.6532,
+          "frames": 7125,
+          "labelled": 6662,
+          "reported": 3638,
+          "correct": 3364
+        }
+      }
+    }
+  ]
+}

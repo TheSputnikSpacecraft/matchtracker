@@ -1,7 +1,8 @@
 """Run every stage over one SoccerTrack clip. Single process; M6 splits it up."""
 
 import json
-from collections.abc import Iterator
+from collections import deque
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from time import perf_counter
@@ -13,17 +14,25 @@ from numpy.typing import NDArray
 from matchtracker.config import Settings
 from matchtracker.data.soccertrack import parse_keypoints
 from matchtracker.detection.detector import Detections, TiledDetector
-from matchtracker.engine.messages import ROLES, FrameMessage, Person, Point, StageTimes
+from matchtracker.detection.tiles import rows_around
+from matchtracker.engine.messages import ROLES, TEAMS, FrameMessage, Person, Point, StageTimes
+from matchtracker.events.possession import PossessionTracker
 from matchtracker.pitch.panorama import PanoramaMapper, on_pitch
+from matchtracker.teams.colour import shirt_colours
+from matchtracker.teams.live import Describe, LiveTeams
+from matchtracker.tracking.ball import BallFrame, BallTrack
 from matchtracker.tracking.tracker import CameraMotion, PlayerTracker, Track
 
 Image = NDArray[np.uint8]
+# Finds objects in one frame, searching only the given band of rows (top, bottom).
+Detect = Callable[[Image, tuple[int, int]], Detections]
 
 
 @dataclass(frozen=True)
 class Update:
     message: FrameMessage
-    preview_jpeg: bytes
+    preview_jpeg: bytes  # empty when previews are off
+    boxes: dict[int, tuple[float, float, float, float]]  # each person's box in the image
 
 
 class ClipNotFoundError(Exception):
@@ -60,19 +69,40 @@ def _draw_preview(image: Image, tracks: list[Track], width: int, quality: int) -
     return jpeg.tobytes()
 
 
-def _best_ball(balls: Detections, mapper: PanoramaMapper, settings: Settings) -> Point | None:
-    """Most confident ball on the pitch. No margin: spare balls lie just outside the lines."""
+def _on_pitch_balls(balls: Detections, mapper: PanoramaMapper, settings: Settings) -> Detections:
+    """Ball candidates on the pitch. No margin: spare balls lie just outside the lines."""
+    if len(balls.scores) == 0:
+        return balls
     left, _, right, bottom = balls.xyxy.T
     points = mapper.to_pitch(np.column_stack([(left + right) / 2, bottom]))
     inside = on_pitch(points, settings.pitch.length_m, settings.pitch.width_m, 0)
-    if not inside.any():
+    return Detections(balls.xyxy[inside], balls.scores[inside], balls.classes[inside])
+
+
+def _ball_point(ball: BallFrame, mapper: PanoramaMapper) -> Point | None:
+    if ball.position is None:
         return None
-    x, y = points[int(np.argmax(np.where(inside, balls.scores, -1)))]
+    x, y = mapper.to_pitch([ball.position])[0]
     return Point(x=round(float(x), 2), y=round(float(y), 2))
 
 
-def run_clip(settings: Settings, match: str) -> Iterator[Update]:
-    """Yield one update per processed frame."""
+def _team_describer(settings: Settings) -> Describe:
+    if settings.teams.method == "embedding":
+        from matchtracker.teams.embedding import SiglipEmbedder
+
+        return SiglipEmbedder(settings.teams)
+    return lambda crops: shirt_colours(crops, settings.teams)
+
+
+def run_clip(
+    settings: Settings, match: str, detect: Detect | None = None, previews: bool = True
+) -> Iterator[Update]:
+    """Yield one update per processed frame.
+
+    Updates come out ``max_gap + 1`` processed frames late (settings.ball): a missed ball can
+    only be filled in once it is seen again. ``detect`` replaces the detector (evaluation
+    passes saved detections); ``previews=False`` skips drawing the video picture.
+    """
     video_path, keypoint_path = clip_paths(settings, match)
     pitch, options = settings.pitch, settings.pipeline
 
@@ -88,23 +118,44 @@ def run_clip(settings: Settings, match: str) -> Iterator[Update]:
         pairs = parse_keypoints(raw, pitch.length_m, pitch.width_m)
         pixels, metres = [p for p, _ in pairs], [m for _, m in pairs]
         mapper = PanoramaMapper.fit(pixels, metres, (width, height))
-        detector = TiledDetector(settings.detection)
+        pitch_rows = rows_around([y for _, y in pixels], settings.detection.roi_margin, height)
+        detector: Detect = detect or TiledDetector(settings.detection)
         tracker = PlayerTracker(settings.tracking)
         moving_camera = settings.tracking.method == "botsort" and (
             settings.tracking.camera_motion != "none"
         )
         camera_motion = CameraMotion() if moving_camera else None
+        ball_track = BallTrack(settings.ball)
+        live_teams = LiveTeams(
+            settings.teams,
+            _team_describer(settings),
+            settings.teams.crop_size,
+            settings.teams.samples_per_track,
+        )
+        possession = PossessionTracker(settings.events, fps)
+        waiting: deque[Update] = deque()  # finished except for the ball, oldest first
+
+        def release(balls: list[BallFrame]) -> Iterator[Update]:
+            for ball in balls:
+                update = waiting.popleft()
+                message = update.message.model_copy(update={"ball": _ball_point(ball, mapper)})
+                events = possession.update(message)
+                message = message.model_copy(
+                    update={"events": events, "possession": possession.team}
+                )
+                yield Update(message, update.preview_jpeg, update.boxes)
 
         index = 0
         while True:
             start = perf_counter()
             ok, frame = video.read()
             if not ok:
+                yield from release(ball_track.flush())
                 return
             image = np.asarray(frame, np.uint8)
             read = perf_counter()
 
-            found = detector(image)
+            found = detector(image, pitch_rows)
             detected = perf_counter()
 
             motion = camera_motion(image) if camera_motion else None
@@ -114,14 +165,26 @@ def run_clip(settings: Settings, match: str) -> Iterator[Update]:
             positions = mapper.to_pitch([t.foot for t in tracks])
             inside = on_pitch(positions, pitch.length_m, pitch.width_m, options.pitch_margin_m)
             visible = [t for t, keep in zip(tracks, inside, strict=True) if keep]
+            on_pitch_xy = positions[inside]
+            teams = live_teams.update(image, visible, on_pitch_xy[:, 0].tolist())
             people = [
-                Person(id=t.id, role=ROLES[t.role], x=round(float(x), 2), y=round(float(y), 2))
-                for t, (x, y) in zip(visible, positions[inside], strict=True)
+                Person(
+                    id=t.id,
+                    role=ROLES[t.role],
+                    team=None if team is None else TEAMS[team],
+                    x=round(float(x), 2),
+                    y=round(float(y), 2),
+                )
+                for t, (x, y), team in zip(visible, on_pitch_xy, teams, strict=True)
             ]
-            ball = _best_ball(found.balls(), mapper, settings)
+            balls = ball_track.push(_on_pitch_balls(found.balls(), mapper, settings))
             mapped = perf_counter()
 
-            preview = _draw_preview(image, visible, options.preview_width, options.preview_quality)
+            preview = (
+                _draw_preview(image, visible, options.preview_width, options.preview_quality)
+                if previews
+                else b""
+            )
             # Skip ahead. grab() advances without converting the image, which is cheaper.
             for _ in range(options.frame_stride - 1):
                 video.grab()
@@ -135,16 +198,16 @@ def run_clip(settings: Settings, match: str) -> Iterator[Update]:
                 preview=_ms(mapped, end),
                 total=_ms(start, end),
             )
-            yield Update(
-                FrameMessage(
-                    frame=index,
-                    video_time_s=round(index / fps, 3),
-                    people=people,
-                    ball=ball,
-                    times_ms=times,
-                ),
-                preview,
+            message = FrameMessage(
+                frame=index,
+                video_time_s=round(index / fps, 3),
+                people=people,
+                ball=None,  # set when the ball track releases this frame
+                times_ms=times,
             )
+            boxes = {t.id: t.xyxy for t in visible}
+            waiting.append(Update(message, preview, boxes))
+            yield from release(balls)
             index += options.frame_stride
     finally:
         video.release()

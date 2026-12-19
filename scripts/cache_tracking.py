@@ -16,12 +16,10 @@ import zipfile
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-import cv2
 import numpy as np
-from numpy.typing import NDArray
 
 from matchtracker.config import load_settings, load_tracking_eval
-from matchtracker.data.remote import clip_of, download_split, open_split
+from matchtracker.data.remote import clip_of, decode_jpeg, download_split, open_split
 from matchtracker.data.soccernet import parse_clip
 from matchtracker.data.tracking_cache import CachedClip, Truth
 from matchtracker.detection.classes import class_map
@@ -30,13 +28,6 @@ from matchtracker.tracking.tracker import NO_MOTION, CameraMotion
 
 if TYPE_CHECKING:
     from ultralytics import YOLO
-
-
-def _decode(jpeg: bytes) -> NDArray[np.uint8]:
-    image = cv2.imdecode(np.frombuffer(jpeg, np.uint8), cv2.IMREAD_COLOR)
-    if image is None:
-        raise ValueError("could not decode a frame")
-    return np.asarray(image, np.uint8)
 
 
 def cache_clip(
@@ -55,7 +46,7 @@ def cache_clip(
     found: list[Detections] = []
     for start in range(0, len(clip.frames), options.batch):
         batch = clip.frames[start : start + options.batch]
-        images = [_decode(archive.read(f"{name}/img1/{f.file_name}")) for f in batch]
+        images = [decode_jpeg(archive.read(f"{name}/img1/{f.file_name}")) for f in batch]
         results = model.predict(
             images,
             imgsz=options.image_size,

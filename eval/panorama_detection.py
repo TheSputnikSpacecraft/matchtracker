@@ -17,8 +17,9 @@ from numpy.typing import NDArray
 from scipy.optimize import linear_sum_assignment
 
 from matchtracker.config import load_settings
-from matchtracker.data.soccertrack import parse_boxes
+from matchtracker.data.soccertrack import parse_boxes, parse_keypoints
 from matchtracker.detection.detector import TiledDetector
+from matchtracker.detection.tiles import rows_around
 from matchtracker.engine.pipeline import clip_paths
 
 OUTPUT = Path("eval/results/panorama_detection.json")
@@ -42,7 +43,12 @@ def main() -> None:
     args = parser.parse_args()
 
     settings = load_settings()
-    video_path, _ = clip_paths(settings, args.match)
+    video_path, keypoint_path = clip_paths(settings, args.match)
+    raw = json.loads(keypoint_path.read_text(encoding="utf-8"))
+    pitch_ys = [
+        pixel[1]
+        for pixel, _ in parse_keypoints(raw, settings.pitch.length_m, settings.pitch.width_m)
+    ]
     label_path = settings.data.root / "soccertrack" / "mot" / f"{args.match}.txt"
     with label_path.open(encoding="utf-8") as rows:
         labels = parse_boxes(rows)
@@ -65,7 +71,8 @@ def main() -> None:
             ok, image = video.read()
             if not ok:
                 break
-            found = detector(np.asarray(image, np.uint8))
+            pitch_rows = rows_around(pitch_ys, settings.detection.roi_margin, image.shape[0])
+            found = detector(np.asarray(image, np.uint8), pitch_rows)
             people = found.people().xyxy[found.people().scores >= threshold]
             balls += int((found.balls().scores >= threshold).sum())
             truth = np.array([o.xywh for o in labels[index]])

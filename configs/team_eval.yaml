@@ -1,0 +1,20 @@
+# Validated by matchtracker.config.TeamEvalSettings. Used by scripts/cache_team_crops.py and
+# eval/teams.py.
+
+# 1 frame in 75 is one every 3 s: 10 frames per 30 s clip. Players move between samples.
+every_n_frames: 75
+crop_width: 64
+crop_height: 128
+# The team colours are learnt from the first frames of each clip, then the rest are scored,
+# as the live demo learns them in its first seconds.
+learn_frames: 5
+
+# Lining up SoccerTrack clips with the full-match tracking (scripts/align_soccertrack.py).
+align:
+  sample_every: 500   # clip frames compared: one every 20 s
+  coarse_step: 25     # offsets tried 1 s apart first, then every frame near the best
+  cap_m: 10.0         # a pair further apart than this counts as 10 m
+  # The label clock is fixed from the file's ball only if, at the best shift, it sits this
+  # close to the labelled player (median). Where it is label-derived this is about 1 m;
+  # elsewhere no shift gets under 25 m.
+  max_timing_spread_m: 3.0

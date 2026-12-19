@@ -6,6 +6,7 @@ at least one of them.
 """
 
 import math
+from collections.abc import Sequence
 from typing import Any
 
 import numpy as np
@@ -48,3 +49,14 @@ def merge_tiles(
         else:
             kept.append(int(i))
     return np.array(kept, dtype=np.intp)
+
+
+def rows_around(ys: Sequence[float], margin: int, height: int) -> tuple[int, int]:
+    """Image rows from ``margin`` above the highest point to ``margin`` below the lowest.
+
+    Each camera frames the pitch differently, so the rows to search come from that match's
+    own calibration points, not from fixed numbers.
+    """
+    top = max(0, int(min(ys)) - margin)
+    bottom = min(height, int(max(ys)) + margin + 1)
+    return top, bottom

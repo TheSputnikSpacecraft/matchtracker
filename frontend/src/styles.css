@@ -32,14 +32,43 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-
 .lines { fill: none; stroke: var(--line); stroke-width: 0.25; }
 .lines .spot { fill: var(--line); stroke: none; }
 .person { transition: transform 250ms linear; }
-.person circle { fill: var(--text); }
-.person.goalkeeper circle { fill: #7fd4ff; }
-.person.referee circle { fill: #ff9d5c; }
+/* Team colours differ in brightness as well as hue, so they also work for colour blindness. */
+.person circle, .key .dot { fill: var(--muted); background: var(--muted); }
+.person.team-0 circle, .key .team-0 { fill: #5aa9ff; background: #5aa9ff; }
+.person.team-1 circle, .key .team-1 { fill: #ffd0d8; background: #ffd0d8; }
+.person.referee circle, .key .referee { fill: #ff9d5c; background: #ff9d5c; }
+.person.goalkeeper circle { stroke: var(--text); stroke-width: 0.45; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none;
+  color: var(--muted); font-size: 0.875rem; }
+.key li { display: flex; align-items: center; gap: 6px; }
+.key .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.key .goalkeeper { outline: 2px solid var(--text); outline-offset: -2px; }
 .person text { font-size: 1.5px; font-weight: 700; text-anchor: middle; fill: #11161a; }
 .ball { fill: var(--accent); stroke: #11161a; stroke-width: 0.2; }
+.event { stroke-width: 0.5; stroke-linecap: round; stroke: #5aa9ff; }
+.event.team-1 { stroke: #ffd0d8; }
+.event.interception { stroke-dasharray: 1.2 1; }
+marker path { fill: var(--text); }
+.key .arrow { width: 18px; height: 0; border-top: 2px solid var(--text); display: inline-block; }
+.muted { color: var(--muted); }
+.events { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; align-items: start; }
+.possession { grid-column: 1 / -1; }
+.possession .labels { display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--muted); }
+.possession .bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--panel); }
+.possession .bar span { transition: width 500ms linear; }
+.possession .team-0, .feed .team-0 { background: #5aa9ff; }
+.possession .team-1, .feed .team-1 { background: #ffd0d8; }
+.events table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.events th, .events td { text-align: left; padding: 2px 12px 2px 0; font-weight: normal; }
+.events thead th, .events tbody th { color: var(--muted); font-size: 0.875rem; }
+.feed { margin: 0; padding: 0; list-style: none; font-size: 0.875rem; }
+.feed li { display: flex; align-items: center; gap: 8px; }
+.feed .time { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 3ch; }
+.feed .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+@media (max-width: 640px) { .events { grid-template-columns: 1fr; } }
 dl { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 0; }
 dt { color: var(--muted); font-size: 0.875rem; }
 dd { margin: 0; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 footer { color: var(--muted); font-size: 0.875rem; }
 a { color: inherit; }
-@media (prefers-reduced-motion: reduce) { .person { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .person, .possession .bar span { transition: none; } }

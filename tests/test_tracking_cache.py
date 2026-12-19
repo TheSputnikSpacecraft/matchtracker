@@ -44,6 +44,8 @@ def test_rows_are_found_by_frame():
     assert len(clip.people_at(1).track_id) == 0
     assert clip.found_at(1).scores.tolist() == []
     assert clip.found_at(2).scores.tolist() == [0.4]
+    assert clip.balls_at(0).tolist() == [[1, 1, 3, 3]]
+    assert len(clip.balls_at(2)) == 0
 
 
 def test_save_and_load_give_the_same_clip(tmp_path):
