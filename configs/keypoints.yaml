@@ -1,0 +1,41 @@
+# Pitch keypoint model (M4). Read by scripts/prepare_keypoints.py, scripts/train_detector.py
+# (--config) and eval/pitch_tv.py.
+
+keep_one_frame_in: { train: 15, valid: 30 }
+
+# Fitting each labelled frame's homography (matchtracker.pitch.calibrate).
+labels:
+  person_weight: 0.5     # people's feet are rougher than line points, so they count half
+  robust_scale_m: 0.5    # errors beyond this count less: one bad label cannot drag the fit
+  max_line_error_m: 0.5  # frames whose fit misses their own lines by more are left out
+  min_line_points: 8
+
+# Passed straight to Ultralytics. Anything not listed is its default.
+train:
+  imgsz: 960
+  epochs: 40
+  patience: 10
+  batch: 16
+  workers: 2
+  seed: 0
+  deterministic: true
+  plots: false  # plots contain SoccerNet frames, which must not be published
+  fliplr: 0.5   # mirrored pictures are mirrored pitches; flip_idx in data.yaml swaps sides
+  mosaic: 0.0   # a pitch cut into four is not one pitch
+
+# Using the model (matchtracker.pitch.keypoints).
+use:
+  min_confidence: 0.5     # keypoints below this are ignored
+  ransac_threshold_m: 1.0 # a keypoint this far from where the others put it is an outlier
+  min_keypoints: 4        # a homography needs at least 4 points
+  # A TV camera always films the pitch, so a homography that puts the middle of the picture
+  # this far beyond the touchlines is wrong, however well its keypoints agree.
+  max_centre_outside_m: 10.0
+
+# Camera cuts (matchtracker.pitch.cuts), scored by eval/pitch_tv.py.
+cuts:
+  # A true cut: where the image centre lands on the pitch jumps this far between two frames
+  # (by the label-fitted homographies). A panning camera moves it under 1 m a frame.
+  truth_jump_m: 5.0
+  tolerance_frames: 1          # a detection one frame off still counts
+  thresholds: [0.2, 0.3, 0.4, 0.5, 0.6]  # colour-change thresholds tried on valid
