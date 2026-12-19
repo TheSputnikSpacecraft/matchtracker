@@ -1,0 +1,16 @@
+# eval/events.py: passes and interceptions on SoccerTrack v2.
+# A found event matches a labelled one of the same kind within this many seconds, one to one.
+tolerance_s: 1.0
+# Labels that move the ball to someone else on purpose. Each is a pass if the next labelled
+# touch is by the same team, and an interception if it is by the other team.
+pass_labels: ["PASS", "HIGH PASS", "CROSS"]
+# Labels where the named player has the ball at the labelled frame. Used only to check, or
+# where the files cannot, fix which frame numbering the labels use (eval/events.py).
+touch_labels: ["PASS", "HIGH PASS", "CROSS", "DRIVE", "SHOT"]
+# Labels after which the next touch is a restart, not a receiver: those passes are not scored.
+stoppage_labels: ["OUT", "GOAL"]
+# Tried on the validation matches; the best by mean F1 of passes and interceptions is used.
+grid:
+  control_radius_m: [1.0, 1.5, 2.0, 3.0, 4.0]
+  min_hold_frames: [1, 2, 3, 4]
+  max_flight_s: [2.0, 3.0, 5.0]
