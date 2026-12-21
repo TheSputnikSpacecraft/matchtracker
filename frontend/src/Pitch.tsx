@@ -9,6 +9,8 @@ const SPOT = 11;
 const ARC_Y = Math.sqrt(CIRCLE_R ** 2 - (BOX.depth - SPOT) ** 2);
 // Passes stay drawn for this long after they happen.
 const ARROW_SECONDS = 4;
+// Mown stripes across the pitch, as on a real one: decoration only.
+const STRIPES = 12;
 
 /** The markings at one end. `side` is -1 for left, 1 for right. */
 function End({ side, half }: { side: -1 | 1; half: number }) {
@@ -41,6 +43,18 @@ export function Pitch({ hello, frame, events, fps }: PitchProps) {
   const recent = frame ? events.filter((e) => frame.frame - e.frame <= ARROW_SECONDS * fps).slice(-4) : [];
   return (
     <svg className="pitch" viewBox={viewBox.join(" ")} role="img" aria-label="Player positions">
+      <g className="stripes" aria-hidden="true">
+        {Array.from({ length: STRIPES }, (_, i) => (
+          <rect
+            key={i}
+            className={i % 2 ? "mown" : undefined}
+            x={-half + i * (length / STRIPES)}
+            y={-width / 2}
+            width={length / STRIPES}
+            height={width}
+          />
+        ))}
+      </g>
       <g className="lines">
         <rect x={-half} y={-width / 2} width={length} height={width} />
         <line x1={0} y1={-width / 2} x2={0} y2={width / 2} />
@@ -72,11 +86,16 @@ export function Pitch({ hello, frame, events, fps }: PitchProps) {
           className={`person ${p.role} team-${p.team ?? "none"}`}
           style={{ transform: `translate(${p.x}px, ${p.y}px)` }}
         >
-          <circle r={1.5} />
+          <circle r={1.6} />
           <text y={0.55}>{p.id}</text>
         </g>
       ))}
-      {frame?.ball && <circle className="ball" cx={frame.ball.x} cy={frame.ball.y} r={0.8} />}
+      {frame?.ball && (
+        <g className="ball" style={{ transform: `translate(${frame.ball.x}px, ${frame.ball.y}px)` }}>
+          <circle className="halo" r={2} />
+          <circle r={0.8} />
+        </g>
+      )}
     </svg>
   );
 }

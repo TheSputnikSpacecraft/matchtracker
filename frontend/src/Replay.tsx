@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { clock } from "./Events";
 import { type MatchState, EMPTY_MATCH, replayUntil } from "./match";
-import { Credit, MatchView } from "./MatchView";
+import { Credit, MatchView, Stat } from "./MatchView";
 import type { Frame, Hello } from "./types";
 
 export interface ReplayFile {
@@ -44,31 +44,58 @@ export function Replay({ match }: { match: string }) {
     return () => cancelAnimationFrame(request);
   }, [replay]);
 
+  const status = failed ? "Could not load the replay" : replay ? `Match ${replay.match}` : "Loading…";
   return (
     <main>
-      <header>
-        <h1>Match tracker: replay</h1>
-        <span className="state" role="status">
-          {failed ? "Could not load the replay" : replay ? `Match ${replay.match}` : "Loading…"}
+      <header className="topbar">
+        <div className="brand">
+          <span className="logo" aria-hidden="true" />
+          <div>
+            <h1>Match tracker</h1>
+            <p className="small muted">
+              A recording of the tracker on a 4-minute SoccerTrack clip. Press play: the map, possession
+              and passes follow the video.
+            </p>
+          </div>
+        </div>
+        <span className="pill" role="status">
+          {status}
         </span>
       </header>
-      <p className="muted intro">
-        A recording of the tracker's output on a 4-minute SoccerTrack clip. Press play: the pitch
-        map, possession and passes follow the video. Positions come from our detector and tracker, not
-        from labels.
+      <MatchView
+        state={state}
+        video={
+          <video
+            ref={video}
+            className="video"
+            src={`${base}.mp4`}
+            controls
+            muted
+            playsInline
+            preload="auto"
+            onLoadedMetadata={(e) => {
+              // A link ending in #t=95 opens the replay at 1:35, to point someone at a moment.
+              const start = Number(new URLSearchParams(window.location.hash.slice(1)).get("t"));
+              if (start > 0) e.currentTarget.currentTime = start;
+            }}
+          />
+        }
+        stats={
+          <>
+            <Stat label="Clip time" value={state.frame ? clock(state.frame.video_time_s) : "–"} />
+            <Stat label="People tracked" value={state.frame ? state.frame.people.length : "–"} />
+            <Stat label="Passes found" value={state.events.filter((e) => e.kind === "pass").length} />
+            <Stat
+              label="Interceptions found"
+              value={state.events.filter((e) => e.kind === "interception").length}
+            />
+          </>
+        }
+      />
+      <p className="small muted note">
+        Positions, teams and passes come from our detector, tracker and rules, not from labels. How often
+        they are right is measured in the project's README.
       </p>
-      <video ref={video} className="video" src={`${base}.mp4`} controls muted playsInline preload="auto" />
-      <MatchView state={state} />
-      <dl>
-        <div>
-          <dt>Match clip time</dt>
-          <dd>{state.frame ? clock(state.frame.video_time_s) : "–"}</dd>
-        </div>
-        <div>
-          <dt>People tracked</dt>
-          <dd>{state.frame ? state.frame.people.length : "–"}</dd>
-        </div>
-      </dl>
       <Credit />
     </main>
   );

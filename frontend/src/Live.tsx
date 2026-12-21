@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { clock } from "./Events";
-import { Credit, MatchView } from "./MatchView";
+import { Credit, MatchView, Stat } from "./MatchView";
 import { useMatch } from "./useMatch";
 
 const MATCH = "117093";
@@ -51,9 +51,15 @@ export function Live() {
 
   return (
     <main>
-      <header>
-        <h1>Match tracker</h1>
-        <span className={running ? "state live" : "state"} role="status">
+      <header className="topbar">
+        <div className="brand">
+          <span className="logo" aria-hidden="true" />
+          <div>
+            <h1>Match tracker</h1>
+            <p className="small muted">Live: detection, tracking, teams and passes as the video plays</p>
+          </div>
+        </div>
+        <span className={running ? "pill live" : "pill"} role="status">
           {state}
         </span>
         <button onClick={toggle} disabled={!connected || busy}>
@@ -65,28 +71,33 @@ export function Live() {
           {problem}
         </p>
       )}
-      <div className="video">
-        {running ? <img src="/api/video" alt="Match video with tracked people outlined" /> : "Press Start"}
-      </div>
-      <MatchView state={match} />
-      <dl>
-        <div>
-          <dt>Match clip time</dt>
-          <dd>{frame ? clock(frame.video_time_s) : "–"}</dd>
-        </div>
-        <div>
-          <dt>People tracked</dt>
-          <dd>{frame ? frame.people.length : "–"}</dd>
-        </div>
-        <div>
-          <dt>Delay behind the video</dt>
-          <dd>{frame?.latency_ms !== undefined ? `${(frame.latency_ms / 1000 + BALL_DELAY_S).toFixed(1)} s` : "–"}</dd>
-        </div>
-        <div>
-          <dt>Frames dropped to keep up</dt>
-          <dd>{frame?.dropped_frames ?? "–"}</dd>
-        </div>
-      </dl>
+      <MatchView
+        state={match}
+        video={
+          <div className="video">
+            {running ? (
+              <img src="/api/video" alt="Match video with tracked people outlined" />
+            ) : (
+              <span className="muted">Press Start to run the tracker on match {MATCH}</span>
+            )}
+          </div>
+        }
+        stats={
+          <>
+            <Stat label="Clip time" value={frame ? clock(frame.video_time_s) : "–"} />
+            <Stat label="People tracked" value={frame ? frame.people.length : "–"} />
+            <Stat
+              label="Delay behind the video"
+              value={
+                frame?.latency_ms !== undefined
+                  ? `${(frame.latency_ms / 1000 + BALL_DELAY_S).toFixed(1)} s`
+                  : "–"
+              }
+            />
+            <Stat label="Frames dropped to keep up" value={frame?.dropped_frames ?? "–"} />
+          </>
+        }
+      />
       <Credit />
     </main>
   );
