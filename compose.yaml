@@ -1,0 +1,13 @@
+# One command runs the demo on the CPU: docker compose up --build, then open http://localhost:8000
+# First download a match and the weights on the host (README, "Run it"); they are mounted here.
+services:
+  matchtracker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"   # this computer only: there is no login
+    volumes:
+      - ./data:/app/data:ro
+      - ./weights:/app/weights
+    restart: unless-stopped

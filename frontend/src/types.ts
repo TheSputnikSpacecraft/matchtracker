@@ -1,7 +1,7 @@
 // Mirrors src/matchtracker/engine/messages.py.
 // Positions are metres from the centre spot: x to the right, y towards the camera.
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 export type Team = 0 | 1;
 
@@ -45,7 +45,12 @@ export interface Frame {
   ball: Point | null;
   possession: Team | null;
   events: MatchEvent[];
-  times_ms: { read: number; detect: number; track: number; map: number; preview: number; total: number };
+  // The rest are sent live and left out of recordings.
+  times_ms?: { read: number; detect: number; track: number; map: number; preview: number; total: number };
+  /** From reading the frame to this message being ready, before the ball delay. */
+  latency_ms?: number;
+  /** Frames skipped so far because vision fell behind the video. */
+  dropped_frames?: number;
 }
 
 export interface Status {

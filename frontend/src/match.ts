@@ -44,3 +44,26 @@ export function apply(state: MatchState, message: Message): MatchState {
 export function possessionShare([a, b]: [number, number]): [number, number] | null {
   return a + b === 0 ? null : [a / (a + b), b / (a + b)];
 }
+
+/** The state once every frame up to ``time`` (seconds of video) has been applied.
+ * Moving forward applies only the new frames; seeking back starts again from the beginning. */
+export function replayUntil(
+  hello: Hello,
+  frames: Frame[],
+  time: number,
+  previous: MatchState,
+  previousCount: number,
+): { state: MatchState; count: number } {
+  let count = 0; // frames with video_time_s <= time, found by binary search
+  let high = frames.length;
+  while (count < high) {
+    const middle = (count + high) >> 1;
+    if ((frames[middle]?.video_time_s ?? Infinity) <= time) count = middle + 1;
+    else high = middle;
+  }
+  if (count === previousCount) return { state: previous, count };
+  const start = previousCount >= 0 && count > previousCount ? previousCount : 0;
+  let state = start === 0 ? apply(EMPTY_MATCH, hello) : previous;
+  for (const next of frames.slice(start, count)) state = apply(state, next);
+  return { state, count };
+}
