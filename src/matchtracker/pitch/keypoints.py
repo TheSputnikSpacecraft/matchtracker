@@ -65,3 +65,26 @@ def homography_from_keypoints(
     if not np.all(np.abs(centre) <= limit):
         return None
     return h
+
+
+class HomographyHold:
+    """Keeps the last homography through a few frames that get none.
+
+    A frame can lose its keypoints for a moment (a player in front of a line, motion blur)
+    while the camera barely moves. Holding the last fit covers that gap; holding it longer
+    is worse than nothing, because the camera keeps panning. A camera cut ends the hold.
+    """
+
+    def __init__(self, max_frames: int) -> None:
+        self._max_frames = max_frames
+        self._last: Homography | None = None
+        self._age = 0
+
+    def update(self, h: Homography | None, cut: bool = False) -> Homography | None:
+        if cut:
+            self._last = None
+        if h is not None:
+            self._last, self._age = h, 0
+            return h
+        self._age += 1
+        return self._last if self._age <= self._max_frames else None

@@ -32,17 +32,30 @@ class TeamModel:
         return np.asarray(np.argmin(distance, axis=1), np.int64)
 
 
-def goalkeeper_team(
-    keeper_x: float, players_x: Sequence[float], players_team: Sequence[int]
-) -> int | None:
-    """A goalkeeper's kit matches neither team, so use position: a keeper stands in their
-    own half, so they belong to the team whose players are, on average, nearer to them
-    along the pitch. ``x`` is metres along the touchline."""
-    xs, teams = np.asarray(players_x, np.float64), np.asarray(players_team)
-    means = [xs[teams == team].mean() if (teams == team).any() else np.nan for team in (0, 1)]
-    if np.isnan(means).any() or np.isnan(keeper_x):
-        return None
-    return int(np.argmin([abs(keeper_x - m) for m in means]))
+class TeamSides:
+    """Which goal each team defends, learnt from where its players have been so far.
+
+    A goalkeeper's kit matches neither team, so keepers go by position: a keeper in the left
+    half defends the left goal. Which team defends it cannot be read from one frame (when a
+    team attacks, both crowd into one half), but over time the defending-left team's players
+    stand further left on average. ``x`` is metres along the touchline, negative on the left.
+    """
+
+    def __init__(self) -> None:
+        self._sum = np.zeros(2)
+        self._count = np.zeros(2)
+
+    def add(self, players_x: Sequence[float], players_team: Sequence[int]) -> None:
+        for x, team in zip(players_x, players_team, strict=True):
+            if not np.isnan(x):
+                self._sum[team] += x
+                self._count[team] += 1
+
+    def keeper_team(self, keeper_x: float) -> int | None:
+        if np.isnan(keeper_x) or (self._count == 0).any():
+            return None
+        left = int(np.argmin(self._sum / self._count))
+        return left if keeper_x < 0 else 1 - left
 
 
 def agreement(predicted: Sequence[int], truth: Sequence[int]) -> float:

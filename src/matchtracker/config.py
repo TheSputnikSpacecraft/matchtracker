@@ -27,6 +27,9 @@ class PitchSettings(_Strict):
 
 class DetectionSettings(_Strict):
     weights: Path
+    # cpu for PyTorch weights (.pt). An OpenVINO export (a *_openvino_model folder) can also
+    # run on xpu (the Intel GPU) or npu.
+    device: Literal["cpu", "xpu", "npu"]
     confidence: float = Field(ge=0, le=1)
     tile_width: PositiveInt
     tile_overlap: PositiveInt
@@ -69,7 +72,8 @@ class TeamSettings(_Strict):
     embedding_model: str
     embedding_batch: PositiveInt
     learn_frames: PositiveInt  # processed frames of players collected before teams are fixed
-    samples_per_track: PositiveInt  # times each track is described; its team is their majority
+    vote_window: PositiveInt  # a track's team is the majority of its last this-many descriptions
+    describe_every: PositiveInt  # describe each track every this-many processed frames
     crop_size: tuple[PositiveInt, PositiveInt]  # width, height each player is resized to
 
 
@@ -78,6 +82,9 @@ class PipelineSettings(_Strict):
     pitch_margin_m: NonNegativeFloat
     preview_width: PositiveInt
     preview_quality: int = Field(ge=1, le=100)
+    reader: Literal["inline", "process"]
+    detect_ahead: bool
+    live: bool
 
 
 class Settings(_Strict):
@@ -155,13 +162,29 @@ class KeypointLabelSettings(_Strict):
 
 class KeypointUseSettings(_Strict):
     min_confidence: float = Field(ge=0, le=1)
-    ransac_threshold_m: PositiveFloat
     min_keypoints: int = Field(ge=4)
+    max_hold_frames: int = Field(ge=0)
+    ransac_threshold_m: PositiveFloat
     max_centre_outside_m: NonNegativeFloat
 
 
+class KeypointChoice(_Strict):
+    """The settings eval/pitch_tv.py tunes; the rest of KeypointUseSettings stays fixed."""
+
+    min_confidence: float = Field(ge=0, le=1)
+    min_keypoints: int = Field(ge=4)
+    max_hold_frames: int = Field(ge=0)
+
+
+class KeypointTuning(_Strict):
+    baseline: KeypointChoice
+    min_confidence: list[float]
+    min_keypoints: list[int]
+    max_hold_frames: list[int]
+    max_unsolved_share: float = Field(ge=0, le=1)
+
+
 class CutSettings(_Strict):
-    truth_jump_m: PositiveFloat
     tolerance_frames: int = Field(ge=0)
     thresholds: list[PositiveFloat]
 
@@ -174,6 +197,7 @@ class KeypointSettings(_Strict):
     labels: KeypointLabelSettings
     train: dict[str, object]
     use: KeypointUseSettings
+    tuning: KeypointTuning
     cuts: CutSettings
 
 
@@ -203,3 +227,10 @@ def load_keypoints(path: Path = Path("configs/keypoints.yaml")) -> KeypointSetti
 
 def load_settings(path: Path = Path("configs/default.yaml")) -> Settings:
     return Settings.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+
+
+def offline(settings: Settings) -> Settings:
+    """The same settings with live mode off, so no frame is ever dropped: for evaluation."""
+    return settings.model_copy(
+        update={"pipeline": settings.pipeline.model_copy(update={"live": False})}
+    )

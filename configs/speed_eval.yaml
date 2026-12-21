@@ -1,0 +1,65 @@
+# Speed comparison run by eval/speed_matrix.py (M6). Each round runs every configuration
+# once, in this order, so heat and background load fall on all of them alike; the report gives
+# the median over rounds.
+rounds: 3
+match: "117093"
+frames: 100
+warmup: 5
+
+# serial: frames read on the main thread, detection on the main thread (the baseline design).
+# pipelined: frames read by another process, next frame detected while this one is tracked.
+# live: plays at the video's pace and drops stale frames, to measure latency. It always reads
+#   in another process (only that reader keeps the pace); serial then means no detect-ahead.
+configs:
+  - name: pytorch_cpu_serial  # the baseline
+    weights: weights/football_n.pt
+    device: cpu
+    pipelined: false
+  - name: pytorch_cpu_pipelined
+    weights: weights/football_n.pt
+    device: cpu
+    pipelined: true
+  - name: openvino_fp32_cpu_serial
+    weights: weights/football_n_openvino_model
+    device: cpu
+    pipelined: false
+  - name: openvino_int8_cpu_serial
+    weights: weights/football_n_int8_openvino_model
+    device: cpu
+    pipelined: false
+  - name: openvino_int8_cpu_pipelined
+    weights: weights/football_n_int8_openvino_model
+    device: cpu
+    pipelined: true
+  - name: openvino_fp32_gpu_serial
+    weights: weights/football_n_openvino_model
+    device: xpu
+    pipelined: false
+  - name: openvino_fp32_gpu_pipelined
+    weights: weights/football_n_openvino_model
+    device: xpu
+    pipelined: true
+  - name: openvino_int8_gpu_pipelined
+    weights: weights/football_n_int8_openvino_model
+    device: xpu
+    pipelined: true
+  - name: live_pytorch_cpu_pipelined
+    weights: weights/football_n.pt
+    device: cpu
+    pipelined: true
+    live: true
+  - name: live_openvino_int8_cpu_pipelined
+    weights: weights/football_n_int8_openvino_model
+    device: cpu
+    pipelined: true
+    live: true
+  - name: live_openvino_fp32_gpu_serial
+    weights: weights/football_n_openvino_model
+    device: xpu
+    pipelined: false
+    live: true
+  - name: live_openvino_fp32_gpu_pipelined
+    weights: weights/football_n_openvino_model
+    device: xpu
+    pipelined: true
+    live: true

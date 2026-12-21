@@ -21,10 +21,15 @@ dependencies = [
 # Kept separate so CI does not install PyTorch. lap is what Ultralytics' ByteTrack uses.
 vision = [
     "lap>=0.5.12",
+    "nncf>=2.14",
+    "openvino>=2025.0",
     "torch>=2.4",
     "torchvision>=0.19",
     "transformers>=4.50",
     "ultralytics>=8.4",
+]
+replay = [
+    "imageio-ffmpeg>=0.5",
 ]
 
 [dependency-groups]
@@ -69,7 +74,7 @@ ignore_missing_imports = true
 
 # Skipped so mypy gives the same answer with the vision extra (locally) and without it (CI).
 [[tool.mypy.overrides]]
-module = ["ultralytics.*", "transformers.*", "torch.*"]
+module = ["ultralytics.*", "transformers.*", "torch.*", "psutil.*", "imageio_ffmpeg.*"]
 follow_imports = "skip"
 ignore_missing_imports = true
 

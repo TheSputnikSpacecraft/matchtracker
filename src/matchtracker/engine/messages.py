@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 
 Role = Literal["player", "goalkeeper", "referee"]
 ROLES: tuple[Role, ...] = ("player", "goalkeeper", "referee")  # indexed by detector class
@@ -42,13 +42,14 @@ class Event(BaseModel):
 
 
 class StageTimes(BaseModel):
-    """Milliseconds spent on this frame."""
+    """Milliseconds spent on this frame, by stage. With detection running ahead on its own
+    thread, stages overlap, so frames finish faster than ``total`` suggests."""
 
-    read: float
+    read: float  # includes skipping to the next processed frame
     detect: float
     track: float
-    map: float
-    preview: float  # includes skipping to the next frame
+    map: float  # pitch positions, teams and ball
+    preview: float
     total: float
 
 
@@ -68,6 +69,9 @@ class FrameMessage(BaseModel):
     possession: Team | None = None  # the team with the ball, as of this frame
     events: list[Event] = []  # confirmed now; each says which earlier frame it happened in
     times_ms: StageTimes
+    # From reading the frame to this message being ready, before the ball delay is added.
+    latency_ms: float = 0.0
+    dropped_frames: int = 0  # live mode: frames skipped so far because vision fell behind
 
 
 class StatusMessage(BaseModel):

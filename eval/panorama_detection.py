@@ -1,6 +1,8 @@
 """How many labelled players does a detector find in the SoccerTrack panorama?
 
     python eval/panorama_detection.py pretrained=weights/yolo26n.pt
+    python eval/panorama_detection.py --match 128057 --output eval/results/export_accuracy.json \
+        pytorch=weights/football_n.pt int8=weights/football_n_int8_openvino_model
 
 The detector trains on SoccerNet's TV-style footage, but the demo runs on a panorama. This
 checks it still works there. Only players are labelled, so false alarms cannot be scored.
@@ -40,6 +42,8 @@ def main() -> None:
     parser.add_argument("models", nargs="+", metavar="NAME=WEIGHTS")
     parser.add_argument("--match", default="117093")
     parser.add_argument("--every", type=int, default=100, help="use 1 frame in N")
+    parser.add_argument("--device", choices=["cpu", "xpu", "npu"], default=None)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
 
     settings = load_settings()
@@ -62,7 +66,10 @@ def main() -> None:
     }
     for spec in args.models:
         name, _, weights = spec.partition("=")
-        options = settings.detection.model_copy(update={"weights": Path(weights)})
+        update: dict[str, Any] = {"weights": Path(weights)}
+        if args.device:
+            update["device"] = args.device
+        options = settings.detection.model_copy(update=update)
         detector = TiledDetector(options)
         matched = total = frames = balls = 0
         video = cv2.VideoCapture(str(video_path))
@@ -84,6 +91,7 @@ def main() -> None:
             frames += 1
         video.release()
         report["models"][name] = {
+            "device": options.device,
             "frames": frames,
             "players_found": matched,
             "players_labelled": total,
@@ -91,7 +99,7 @@ def main() -> None:
             "ball_detections_per_frame": round(balls / frames, 2),
         }
         print(name, report["models"][name], flush=True)
-    OUTPUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
+    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

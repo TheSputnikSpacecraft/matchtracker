@@ -34,7 +34,7 @@ import cv2
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
-from matchtracker.config import EventSettings, Settings, load_events_eval, load_settings
+from matchtracker.config import EventSettings, Settings, load_events_eval, load_settings, offline
 from matchtracker.data.soccertrack import parse_boxes, parse_keypoints
 from matchtracker.data.tracking_cache import CachedClip
 from matchtracker.detection.detector import Detections
@@ -57,7 +57,11 @@ NEAREST_PLAYER = EventSettings(control_radius_m=1e9, min_hold_frames=1, max_flig
 
 
 def record(match: str) -> str:
-    settings = load_settings()
+    settings = offline(load_settings())
+    # Detections are already saved, so read video in this worker and skip the detect thread
+    # (pool workers may not start processes of their own).
+    pipeline = settings.pipeline.model_copy(update={"reader": "inline", "detect_ahead": False})
+    settings = settings.model_copy(update={"pipeline": pipeline})
     clip = CachedClip.load(DETECTIONS / f"{match}.npz")
     frames = iter(range(0, clip.frames, settings.pipeline.frame_stride))
 

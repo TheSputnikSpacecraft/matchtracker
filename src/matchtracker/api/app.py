@@ -4,10 +4,12 @@ import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from functools import partial
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from matchtracker.api.session import PipelineFactory, Session, SessionBusyError
@@ -21,8 +23,11 @@ class StartRequest(BaseModel):
     match: Annotated[str, Field(pattern=r"^\d{1,12}$")]
 
 
-def create_app(settings: Settings, pipeline: PipelineFactory | None = None) -> FastAPI:
-    """``pipeline`` is replaceable so tests run without video files or PyTorch."""
+def create_app(
+    settings: Settings, pipeline: PipelineFactory | None = None, site: Path | None = None
+) -> FastAPI:
+    """``pipeline`` is replaceable so tests run without video files or PyTorch. ``site`` is
+    the built frontend (frontend/dist), served at / so one server and one port do everything."""
     session = Session(pipeline or partial(run_clip, settings))
 
     @asynccontextmanager
@@ -95,4 +100,6 @@ def create_app(settings: Settings, pipeline: PipelineFactory | None = None) -> F
 
         return StreamingResponse(frames(), media_type="multipart/x-mixed-replace; boundary=frame")
 
+    if site is not None:  # last, so the /api routes above take precedence
+        app.mount("/", StaticFiles(directory=site, html=True), name="site")
     return app

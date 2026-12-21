@@ -22,11 +22,12 @@ from numpy.typing import NDArray
 
 from matchtracker.config import load_settings, load_team_eval
 from matchtracker.detection.classes import GOALKEEPER, PLAYER
-from matchtracker.teams.assign import TeamModel, goalkeeper_team
+from matchtracker.teams.assign import TeamModel, TeamSides
 from matchtracker.teams.colour import shirt_colours
 
 DATA = Path("data/teams")
 RESULTS = Path("eval/results/teams.json")
+TIMING_CROPS = 256
 Describe = Callable[[list[NDArray[np.uint8]]], NDArray[np.float64]]
 
 
@@ -54,14 +55,29 @@ def score_clip(
         counts["tracks"] += 1
         counts["tracks_correct"] += int(vote == truth[mine][0])
 
-    # Goalkeepers: by position, against the outfield players' teams in the same frame.
-    keepers = ~learning & (clip["cls"] == GOALKEEPER)
-    for i in np.flatnonzero(keepers):
-        same_frame = players & (clip["frame"] == clip["frame"][i])
-        team = goalkeeper_team(clip["pitch_x"][i], clip["pitch_x"][same_frame], named[same_frame])
-        counts["keepers"] += 1
-        counts["keepers_correct"] += int(team == truth[i])
+    # Goalkeepers: by which goal they stand at, with each team's side learnt from where its
+    # players have been in the frames so far (as the live demo learns it).
+    sides = TeamSides()
+    for frame in frames:
+        now = clip["frame"] == frame
+        sides.add(clip["pitch_x"][now & players].tolist(), named[now & players].tolist())
+        if frame not in frames[:learn_frames]:
+            for i in np.flatnonzero(now & (clip["cls"] == GOALKEEPER)):
+                counts["keepers"] += 1
+                counts["keepers_correct"] += int(sides.keeper_team(clip["pitch_x"][i]) == truth[i])
     return counts
+
+
+def ms_per_crop(describe: Describe, crops: list[NDArray[np.uint8]], repeats: int = 3) -> float:
+    """Median time over a few passes, after one warm-up pass. Timed apart from the scoring run
+    so a long run cannot be skewed by the laptop sleeping or other work."""
+    describe(crops)
+    times = []
+    for _ in range(repeats):
+        start = perf_counter()
+        describe(crops)
+        times.append(perf_counter() - start)
+    return round(1000 * float(np.median(times)) / len(crops), 2)
 
 
 def rates(counts: Counter[str]) -> dict[str, float | int]:
@@ -100,21 +116,19 @@ def main() -> None:
         for method in args.methods:
             total: Counter[str] = Counter()
             by_match: defaultdict[str, Counter[str]] = defaultdict(Counter)
-            seconds = crops_seen = 0.0
+            timing_crops: list[NDArray[np.uint8]] = []
             for path in paths:
                 with np.load(path, allow_pickle=False) as raw:
                     clip = {key: raw[key] for key in raw.files}
                 crops = list(clip["crops"])
-                start = perf_counter()
                 features = describers[method](crops)
-                seconds += perf_counter() - start
-                crops_seen += len(crops)
+                timing_crops += crops[: TIMING_CROPS - len(timing_crops)]
                 counts = score_clip(clip, features, options.learn_frames, settings.seed)
                 total += counts
                 by_match[str(clip["game_id"])] += counts
             report[f"{split}/{method}"] = {
                 "clips": len(paths),
-                "ms_per_crop": round(1000 * seconds / crops_seen, 2),
+                "ms_per_crop": ms_per_crop(describers[method], timing_crops),
                 "overall": rates(total),
                 "by_match": {game: rates(c) for game, c in sorted(by_match.items())},
             }

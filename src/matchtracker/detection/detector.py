@@ -49,6 +49,7 @@ class TiledDetector:
         results = self._model.predict(
             [image[top:bottom, x : x + s.tile_width] for x in starts],
             imgsz=s.tile_width,
+            device=s.device,
             conf=s.confidence,
             classes=list(self._classes),
             agnostic_nms=True,  # one class per object, not "player" and "referee" both

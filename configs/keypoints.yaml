@@ -25,17 +25,27 @@ train:
 
 # Using the model (matchtracker.pitch.keypoints).
 use:
-  min_confidence: 0.5     # keypoints below this are ignored
+  # These three were chosen on valid by eval/pitch_tv.py from the grid below (D27).
+  min_confidence: 0.3     # keypoints below this are ignored
+  min_keypoints: 6        # 4 points always fit some homography exactly, so ask for more
+  max_hold_frames: 12     # a frame with no fit keeps the last one this long (0.5 s), then none
   ransac_threshold_m: 1.0 # a keypoint this far from where the others put it is an outlier
-  min_keypoints: 4        # a homography needs at least 4 points
   # A TV camera always films the pitch, so a homography that puts the middle of the picture
   # this far beyond the touchlines is wrong, however well its keypoints agree.
   max_centre_outside_m: 10.0
 
-# Camera cuts (matchtracker.pitch.cuts), scored by eval/pitch_tv.py.
+# Tried on valid by eval/pitch_tv.py. Chosen: the lowest 95th-percentile error among the
+# settings that leave at most max_unsolved_share of frames without a homography.
+tuning:
+  baseline: { min_confidence: 0.5, min_keypoints: 4, max_hold_frames: 0 }  # first guess, by hand
+  min_confidence: [0.3, 0.5, 0.7]
+  min_keypoints: [4, 5, 6, 8]
+  max_hold_frames: [0, 12, 25]
+  max_unsolved_share: 0.10
+
+# Camera cuts (matchtracker.pitch.cuts), scored by eval/pitch_tv.py. SoccerNet's clips are
+# single shots (no colour change between frames exceeds 0.19), so the test joins each split's
+# clips end to end: every join is a true cut, and any other detection is a false alarm.
 cuts:
-  # A true cut: where the image centre lands on the pitch jumps this far between two frames
-  # (by the label-fitted homographies). A panning camera moves it under 1 m a frame.
-  truth_jump_m: 5.0
   tolerance_frames: 1          # a detection one frame off still counts
-  thresholds: [0.2, 0.3, 0.4, 0.5, 0.6]  # colour-change thresholds tried on valid
+  thresholds: [0.1, 0.15, 0.2, 0.3, 0.4, 0.5]  # colour-change thresholds tried on valid

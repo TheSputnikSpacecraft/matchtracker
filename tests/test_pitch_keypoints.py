@@ -5,7 +5,13 @@ from matchtracker.config import load_keypoints
 from matchtracker.data.soccernet import LabelledFrame, LabelledObject
 from matchtracker.pitch.calibrate import apply, calibrate, project
 from matchtracker.pitch.geometry import flip_index, landmarks, marks
-from matchtracker.pitch.keypoints import MISSING, VISIBLE, homography_from_keypoints, keypoint_label
+from matchtracker.pitch.keypoints import (
+    MISSING,
+    VISIBLE,
+    HomographyHold,
+    homography_from_keypoints,
+    keypoint_label,
+)
 
 LANDMARKS = landmarks(105, 68)
 USE = load_keypoints().use
@@ -106,3 +112,15 @@ def test_calibration_recovers_a_camera_from_line_points():
     assert fitted.line_error_m < 0.01
     probe = np.array([[1000.0, 800.0]])
     assert apply(fitted.homography, probe) == pytest.approx(apply(TRUE_H, probe), abs=0.05)
+
+
+def test_hold_keeps_the_last_fit_only_briefly_and_never_across_a_cut() -> None:
+    fit = np.eye(3)
+    hold = HomographyHold(max_frames=2)
+    assert hold.update(None) is None  # nothing to hold yet
+    assert hold.update(fit) is fit
+    assert hold.update(None) is fit
+    assert hold.update(None) is fit
+    assert hold.update(None) is None  # held 2 frames, then dropped
+    assert hold.update(fit) is fit
+    assert hold.update(None, cut=True) is None  # a new shot: the old view means nothing

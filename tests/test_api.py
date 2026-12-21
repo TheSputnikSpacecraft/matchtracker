@@ -119,3 +119,10 @@ def test_bad_match_id_is_rejected(client, match):
 def test_match_that_is_not_downloaded_is_404():
     with TestClient(create_app(SETTINGS)) as client:
         assert client.post("/api/session", json={"match": "999"}).status_code == 404
+
+
+def test_site_is_served_beside_the_api(tmp_path):
+    (tmp_path / "index.html").write_text("<h1>site</h1>", encoding="utf-8")
+    with TestClient(create_app(SETTINGS, FakePipeline(), site=tmp_path)) as client:
+        assert client.get("/").text == "<h1>site</h1>"
+        assert client.get("/api/session").json()["state"] == "idle"  # the API still wins

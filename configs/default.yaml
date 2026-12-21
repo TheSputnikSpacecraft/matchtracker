@@ -13,6 +13,7 @@ detection:
   # Fine-tuned nano model (docs/DECISIONS.md D14). Without it, start the server with
   # --weights weights/yolo26n.pt to use the pretrained model, which downloads by itself.
   weights: weights/football_n.pt
+  device: cpu
   # Low on purpose: ByteTrack uses weak boxes to keep an existing track alive.
   confidence: 0.1
   tile_width: 768
@@ -23,16 +24,18 @@ detection:
   # Boxes from neighbouring tiles that overlap this much are one object seen twice.
   duplicate_overlap: 0.7
 tracking:
-  # bytetrack or botsort. BoT-SORT adds camera-motion correction (eval/tracking.py compares them).
-  method: bytetrack
+  # Chosen on SoccerTrack's validation matches by eval/panorama_tracking.py (docs/DECISIONS.md
+  # D16): BoT-SORT with the settings tuned on SoccerNet, highest HOTA of the four candidates.
+  method: botsort
   # The SoccerTrack panorama never moves, so there is no camera motion to correct.
   camera_motion: none
-  # Ultralytics' ByteTrack defaults; M3 tunes them.
   high_threshold: 0.25
   low_threshold: 0.1
   new_track_threshold: 0.25
-  lost_frames: 30
-  match_threshold: 0.8
+  # Keep a lost player's ID for 60 processed frames (4.8 s): players hide behind each other.
+  lost_frames: 60
+  # Accept nearly any overlap as a match: between processed frames, players move far.
+  match_threshold: 0.99
 ball:
   # Chosen on SoccerNet's valid split by eval/ball.py (eval/results/ball_tuning.json).
   start_score: 0.15
@@ -54,16 +57,21 @@ teams:
   embedding_model: google/siglip-base-patch16-224
   embedding_batch: 32
   learn_frames: 25  # 2 s at 1 frame in 2: enough players seen to place the two kits
-  samples_per_track: 10
+  # A track's team is the majority of its last 10 descriptions (0.8 s), so a track the
+  # tracker moves onto another player changes team within a second.
+  vote_window: 10
+  describe_every: 1  # colour costs under 0.1 ms a crop; raise this for SigLIP
   crop_size: [64, 128]  # the size eval/teams.py scores at (configs/team_eval.yaml)
 events:
-  # A player controls the ball when it is this close to their feet and nobody is closer.
-  control_radius_m: 2.0
-  # Processed frames in a row of control before it counts as possession, so a ball rolling
-  # past someone's feet is not a touch.
-  min_hold_frames: 2
+  # Chosen on SoccerTrack's validation matches by eval/events.py (eval/results/events_tuning.json).
+  # A player controls the ball when it is this close to their feet and nobody is closer. Wide,
+  # because a ball in the air maps to the pitch beyond the player.
+  control_radius_m: 4.0
+  # Processed frames in a row of control before it counts as possession (0.32 s at 1 in 2), so
+  # a ball rolling past someone's feet is not a touch.
+  min_hold_frames: 4
   # Longer than this between two players' touches is not one pass: the ball was lost track of.
-  max_flight_s: 3.0
+  max_flight_s: 2.0
 pipeline:
   # Process 1 frame in N. Tracking gets worse as N grows, because players move further.
   frame_stride: 2
@@ -71,3 +79,11 @@ pipeline:
   pitch_margin_m: 2.0
   preview_width: 1600
   preview_quality: 70
+  # M6 (eval/speed.py compares these). "process" decodes video in its own process and passes
+  # frames through shared memory; "inline" decodes in the vision thread.
+  reader: process
+  # Detect the next frame on a worker thread while this one is tracked.
+  detect_ahead: true
+  # Keep the video's own pace, dropping frames when vision falls behind (docs/DECISIONS.md D6).
+  # Evaluation scripts turn this off so every frame is processed.
+  live: true
