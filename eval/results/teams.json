@@ -1,0 +1,204 @@
+{
+  "learn_frames": 5,
+  "every_n_frames": 75,
+  "valid/colour": {
+    "clips": 58,
+    "ms_per_crop": 0.32,
+    "overall": {
+      "player_accuracy": 0.8749,
+      "per_player_vote_accuracy": 0.8908,
+      "goalkeeper_accuracy": 0.8595,
+      "keepers": 185,
+      "keepers_correct": 159,
+      "players": 3998,
+      "players_correct": 3498,
+      "tracks": 1071,
+      "tracks_correct": 954
+    },
+    "by_match": {
+      "2": {
+        "player_accuracy": 0.9473,
+        "per_player_vote_accuracy": 0.9646,
+        "goalkeeper_accuracy": 0.8286,
+        "keepers": 70,
+        "keepers_correct": 58,
+        "players": 1119,
+        "players_correct": 1060,
+        "tracks": 311,
+        "tracks_correct": 300
+      },
+      "3": {
+        "player_accuracy": 0.8064,
+        "per_player_vote_accuracy": 0.8279,
+        "goalkeeper_accuracy": 0.8182,
+        "keepers": 55,
+        "keepers_correct": 45,
+        "players": 1591,
+        "players_correct": 1283,
+        "tracks": 401,
+        "tracks_correct": 332
+      },
+      "5": {
+        "player_accuracy": 0.8967,
+        "per_player_vote_accuracy": 0.8969,
+        "goalkeeper_accuracy": 0.9333,
+        "keepers": 60,
+        "keepers_correct": 56,
+        "players": 1288,
+        "players_correct": 1155,
+        "tracks": 359,
+        "tracks_correct": 322
+      }
+    }
+  },
+  "valid/embedding": {
+    "clips": 58,
+    "ms_per_crop": 350.12,
+    "overall": {
+      "player_accuracy": 0.6806,
+      "per_player_vote_accuracy": 0.6993,
+      "goalkeeper_accuracy": 0.6973,
+      "keepers": 185,
+      "keepers_correct": 129,
+      "players": 3998,
+      "players_correct": 2721,
+      "tracks": 1071,
+      "tracks_correct": 749
+    },
+    "by_match": {
+      "2": {
+        "player_accuracy": 0.7078,
+        "per_player_vote_accuracy": 0.7363,
+        "goalkeeper_accuracy": 0.7714,
+        "keepers": 70,
+        "keepers_correct": 54,
+        "players": 1119,
+        "players_correct": 792,
+        "tracks": 311,
+        "tracks_correct": 229
+      },
+      "3": {
+        "player_accuracy": 0.6669,
+        "per_player_vote_accuracy": 0.6683,
+        "goalkeeper_accuracy": 0.6727,
+        "keepers": 55,
+        "keepers_correct": 37,
+        "players": 1591,
+        "players_correct": 1061,
+        "tracks": 401,
+        "tracks_correct": 268
+      },
+      "5": {
+        "player_accuracy": 0.6739,
+        "per_player_vote_accuracy": 0.7019,
+        "goalkeeper_accuracy": 0.6333,
+        "keepers": 60,
+        "keepers_correct": 38,
+        "players": 1288,
+        "players_correct": 868,
+        "tracks": 359,
+        "tracks_correct": 252
+      }
+    }
+  },
+  "test/colour": {
+    "clips": 49,
+    "ms_per_crop": 0.22,
+    "overall": {
+      "player_accuracy": 0.9666,
+      "per_player_vote_accuracy": 0.9811,
+      "goalkeeper_accuracy": 0.8686,
+      "keepers": 137,
+      "keepers_correct": 119,
+      "players": 2934,
+      "players_correct": 2836,
+      "tracks": 848,
+      "tracks_correct": 832
+    },
+    "by_match": {
+      "11": {
+        "player_accuracy": 0.9736,
+        "per_player_vote_accuracy": 0.996,
+        "goalkeeper_accuracy": 0.8,
+        "keepers": 40,
+        "keepers_correct": 32,
+        "players": 986,
+        "players_correct": 960,
+        "tracks": 248,
+        "tracks_correct": 247
+      },
+      "7": {
+        "player_accuracy": 0.9772,
+        "per_player_vote_accuracy": 0.989,
+        "goalkeeper_accuracy": 0.7959,
+        "keepers": 49,
+        "keepers_correct": 39,
+        "players": 963,
+        "players_correct": 941,
+        "tracks": 273,
+        "tracks_correct": 270
+      },
+      "8": {
+        "player_accuracy": 0.9492,
+        "per_player_vote_accuracy": 0.9633,
+        "goalkeeper_accuracy": 1.0,
+        "keepers": 48,
+        "keepers_correct": 48,
+        "players": 985,
+        "players_correct": 935,
+        "tracks": 327,
+        "tracks_correct": 315
+      }
+    }
+  },
+  "test/embedding": {
+    "clips": 49,
+    "ms_per_crop": 119.68,
+    "overall": {
+      "player_accuracy": 0.6745,
+      "per_player_vote_accuracy": 0.6769,
+      "goalkeeper_accuracy": 0.6569,
+      "keepers": 137,
+      "keepers_correct": 90,
+      "players": 2934,
+      "players_correct": 1979,
+      "tracks": 848,
+      "tracks_correct": 574
+    },
+    "by_match": {
+      "11": {
+        "player_accuracy": 0.6815,
+        "per_player_vote_accuracy": 0.6935,
+        "goalkeeper_accuracy": 0.625,
+        "keepers": 40,
+        "keepers_correct": 25,
+        "players": 986,
+        "players_correct": 672,
+        "tracks": 248,
+        "tracks_correct": 172
+      },
+      "7": {
+        "player_accuracy": 0.702,
+        "per_player_vote_accuracy": 0.7033,
+        "goalkeeper_accuracy": 0.6939,
+        "keepers": 49,
+        "keepers_correct": 34,
+        "players": 963,
+        "players_correct": 676,
+        "tracks": 273,
+        "tracks_correct": 192
+      },
+      "8": {
+        "player_accuracy": 0.6406,
+        "per_player_vote_accuracy": 0.6422,
+        "goalkeeper_accuracy": 0.6458,
+        "keepers": 48,
+        "keepers_correct": 31,
+        "players": 985,
+        "players_correct": 631,
+        "tracks": 327,
+        "tracks_correct": 210
+      }
+    }
+  }
+}

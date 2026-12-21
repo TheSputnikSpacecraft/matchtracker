@@ -4,25 +4,28 @@
   "min_confidence": 0.25,
   "models": {
     "pretrained": {
+      "device": "cpu",
       "frames": 60,
-      "players_found": 1198,
+      "players_found": 1183,
       "players_labelled": 1320,
-      "recall": 0.9076,
-      "ball_detections_per_frame": 7.67
+      "recall": 0.8962,
+      "ball_detections_per_frame": 8.93
     },
     "tuned_n": {
+      "device": "cpu",
       "frames": 60,
-      "players_found": 1197,
+      "players_found": 1220,
       "players_labelled": 1320,
-      "recall": 0.9068,
-      "ball_detections_per_frame": 1.78
+      "recall": 0.9242,
+      "ball_detections_per_frame": 2.68
     },
     "tuned_s": {
+      "device": "cpu",
       "frames": 60,
-      "players_found": 1266,
+      "players_found": 1252,
       "players_labelled": 1320,
-      "recall": 0.9591,
-      "ball_detections_per_frame": 3.42
+      "recall": 0.9485,
+      "ball_detections_per_frame": 2.65
     }
   }
 }

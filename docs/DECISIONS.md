@@ -78,6 +78,115 @@ scores 0.5356. Between processed frames a TV camera moves far enough to break bo
 So the demo keeps `camera_motion: none`, and its tracker settings are unchanged until tracking is
 measured on the panorama itself (SoccerTrack labels player IDs).
 
+## D16. BoT-SORT with SoccerNet-tuned settings on the panorama, without camera motion
+**Why:** on SoccerTrack's validation matches it has the highest HOTA of four candidates (0.5012,
+against 0.3658 for the previous ByteTrack defaults; `eval/results/panorama_tracking.json`). The
+tuned settings matter more than the tracker: a long memory (60 processed frames) and accepting
+weak overlaps, because players move far between processed frames. The panorama never moves, so
+camera motion stays off and costs nothing.
+**Caveat:** test match 132831 scores far lower than the rest for every candidate, so the tracker
+is not the main cause there.
+
+## D17. Search rows from each match's pitch points, not fixed rows
+**Why:** fixed rows 120 to 824 were set on one match. In 132831, 2.88% of labelled players fall
+outside them. The rows are now the hand-marked pitch points' range plus a 120 px margin, so they
+follow each match's framing.
+
+## D18. Ball: track in ball widths, fill short gaps, accept a delay
+**Why:** a tiny ball is easily confused with heads, socks and spare balls. Requiring each new ball
+to lie near where the ball was heading, measured in ball widths so near and far balls are judged
+alike, keeps precision up. Filling gaps once the ball is seen again raises recall most (test F1
+0.7765 against 0.7292 for the most confident candidate per frame; `eval/results/ball.json`).
+**Cost:** filling needs the frames after a gap, so everything is shown (max_gap + 1) processed
+frames late: 0.96 s. Longer gaps were capped at 1 s of delay during tuning.
+
+## D19. Pitch keypoint labels from line fits, not a labelling tool
+**Why:** SoccerNet labels pitch line points in every frame but not the camera. Fitting a
+homography to those points (plus the labelled players' pitch positions) gives landmark labels for
+thousands of frames for free. Frames whose fit misses their own lines by over 0.5 m are dropped.
+**Risk:** fit errors become label noise; `keypoint_labels.json` reports how large they are.
+
+## D20. Find passes from the frame messages, not inside the vision code
+**Why:** the possession rules read only what the browser also gets (positions, teams, ball). So
+the live demo, saved replays and the evaluation run the same code, and the rules can be tuned in
+seconds on recorded messages instead of rerunning detection.
+
+## D21. Fix SoccerTrack's label clock from the data, never assume it
+**Why:** the labels and the tracking file count frames differently, and two numbering schemes
+exist across matches. Assuming one put events 11 s off. Where the file's ball was rebuilt from the
+labels, it pins the clock exactly. Elsewhere our detected ball fixes it (one number per match);
+where both exist they agree within 3 frames (0.12 s).
+**Risk:** using our ball to set the clock could flatter our scores slightly on those two matches,
+so `events.json` says which source each match used.
+
+## D22. Team votes over a recent window, not a track's whole life
+**Why:** on the panorama, the live team labels were right for only 64% of tracked boxes, though
+the kit model alone scored 87% per frame on the same boxes (match 117093, validation). Each
+track used to be described 10 times and keep those votes forever; when the tracker moved an ID
+onto another player, the old team stayed. Voting over the last 10 descriptions (0.8 s) raised
+panorama team accuracy to 0.88 and 0.96 on the validation matches (`eval/results/events.json`).
+**Cost:** each track is described every frame. For shirt colour that is under 0.1 ms a crop;
+`describe_every` lets a slow describer run less often.
+
+## D23. Shirt colour in proper Lab units
+**Why:** OpenCV's 8-bit Lab stores lightness as 0-255 but colour as about 0-255 around 128, so
+lightness counted 2.55 times too much and white shirts in shadow joined the blue team. Lab in
+its own units (L 0-100) is what makes distances match how different colours look.
+
+## D24. Goalkeepers by the goal they defend
+**Why:** SoccerNet labels a team "left" or "right" by the goal it defends, and a keeper's half
+matches it 98% of the time on the valid split. Giving a keeper the team whose players stood
+nearer in the same frame was right only 58% of the time: when one team attacks, both crowd
+into one half. Which team defends which goal is now learnt from where each team's players have
+been over all frames so far. With this rule, keeper accuracy on the valid split rose from
+0.58 to 0.86 (`eval/results/teams.json`).
+
+## D25. Shirt colour, not SigLIP embeddings, for teams
+**Why:** on SoccerNet, colour clustering labelled 0.87 of players correctly on the valid split
+and 0.97 on test. SigLIP embeddings with the same k-means scored 0.68 and 0.67, and they cost
+120-350 ms a crop on the laptop CPU, against under 0.5 ms for colour (`eval/results/teams.json`).
+A likely reason, not measured: general image embeddings encode pose and background as much as
+kit, so two clusters need not split by team.
+**Rejected:** embeddings. A model fine-tuned to tell kits apart might beat colour, but it would
+need team labels for every new match.
+
+## D26. Live mode hands over the newest frame, not the oldest
+**Why:** the first live reader dropped a new frame when its 3 slots were full, so the frames
+processed were the ones waiting longest: in a test, each frame was 0.58 s old when processing
+began. Now the consumer takes the newest frame waiting and drops the older ones, which keeps
+that under 0.15 s (`tests/test_frames.py`). Evaluation mode still processes every frame.
+**Cost:** none for the picture; dropped frames are counted in each message.
+
+## D27. Keypoint homographies need 6 points, and are held for at most 0.5 s
+**Why:** with the first settings (4 keypoints of confidence 0.5 or more), the median error on
+SoccerNet test was 0.67 m but the 95th percentile was 23.3 m. Four points always fit some
+homography exactly, so a wrong one cannot be told from a right one. A grid of settings was
+tried on valid, choosing the lowest 95th percentile among those leaving at most 10% of frames
+unsolved: at least 6 keypoints of confidence 0.3 or more, and a frame without a fit keeps the
+last one for up to 12 frames. On test this cut the 95th percentile to 6.5 m at the same median
+(`eval/results/pitch_tv.json`).
+**Cost:** 25% of test frames still get no homography, against 9% on valid: the 10% limit did not
+carry over to the test matches.
+**Cut detection:** SoccerNet's clips are single shots, so cuts are tested by joining each split's
+clips end to end. The colour-change threshold chosen on valid (0.15) found 40 of 48 joins on test
+with 3 false alarms. The first test, which took sudden jumps in the label fits as cuts, measured
+glitches in the fits, not cuts.
+
+## D28. The demo runs OpenVINO on the Intel GPU, pipelined
+**Why:** measured on the laptop, plugged in, 3 interleaved rounds (`eval/results/speed_matrix.json`):
+the PyTorch CPU baseline processes 2.7 frames a second; OpenVINO FP32 on the Arc GPU with the
+reader process and detect-ahead processes 12.9. Live, the video offers 12.5 frames a second (25 fps,
+1 in 2), and that setup kept up: 3% dropped, median latency 185 ms.
+**What each step gave:** INT8 helps most on the CPU (FP32 3.5 to INT8 5.8 frames a second); on
+the GPU it gained 12% (12.9 to 14.5, pipelined). FP32 already keeps up live, so the demo keeps it
+and avoids INT8's small change in ball detections (0.37 to 0.30 a frame on test match 128057,
+`export_accuracy.json`; players found did not drop). Pipelining helps most when detection runs on the GPU, because the CPU is then
+free for reading and tracking (8.0 to 12.9); on the CPU both compete for the same cores.
+**Cost:** pipelining adds latency: each frame waits for the previous one's detection, so the
+GPU's serial setup has the lower latency (156 ms against 185 ms) but drops 26% of frames.
+**Docker** cannot reach the Intel GPU on Windows, so it runs on the CPU, where INT8 is the fastest
+measured setup (7.6 frames a second, pipelined).
+
 ## Known issues to handle
 - **Cut-off players (M4):** when the frame edge hides a player's feet, the bottom of the box is not
   the foot point, so the pitch position is wrong. Seen in SNGS-147 frame 1.

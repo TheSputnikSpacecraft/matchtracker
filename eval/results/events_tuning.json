@@ -1,0 +1,6401 @@
+{
+ "chosen_by": "mean F1 on the validation matches",
+ "best": {
+  "rules": {
+   "control_radius_m": 4.0,
+   "min_hold_frames": 4,
+   "max_flight_s": 2.0
+  },
+  "mean_f1": 0.3995,
+  "overall": {
+   "pass": {
+    "found": 60,
+    "labelled": 102,
+    "correct": 50,
+    "precision": 0.8333,
+    "recall": 0.4902,
+    "f1": 0.6173
+   },
+   "interception": {
+    "found": 23,
+    "labelled": 21,
+    "correct": 4,
+    "precision": 0.1739,
+    "recall": 0.1905,
+    "f1": 0.1818
+   }
+  }
+ },
+ "tried": [
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.0978,
+   "overall": {
+    "pass": {
+     "found": 10,
+     "labelled": 102,
+     "correct": 8,
+     "precision": 0.8,
+     "recall": 0.0784,
+     "f1": 0.1429
+    },
+    "interception": {
+     "found": 17,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0588,
+     "recall": 0.0476,
+     "f1": 0.0526
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.1549,
+   "overall": {
+    "pass": {
+     "found": 20,
+     "labelled": 102,
+     "correct": 16,
+     "precision": 0.8,
+     "recall": 0.1569,
+     "f1": 0.2623
+    },
+    "interception": {
+     "found": 21,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0476,
+     "recall": 0.0476,
+     "f1": 0.0476
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.1644,
+   "overall": {
+    "pass": {
+     "found": 26,
+     "labelled": 102,
+     "correct": 18,
+     "precision": 0.6923,
+     "recall": 0.1765,
+     "f1": 0.2812
+    },
+    "interception": {
+     "found": 21,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0476,
+     "recall": 0.0476,
+     "f1": 0.0476
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.201,
+   "overall": {
+    "pass": {
+     "found": 33,
+     "labelled": 102,
+     "correct": 21,
+     "precision": 0.6364,
+     "recall": 0.2059,
+     "f1": 0.3111
+    },
+    "interception": {
+     "found": 23,
+     "labelled": 21,
+     "correct": 2,
+     "precision": 0.087,
+     "recall": 0.0952,
+     "f1": 0.0909
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.2527,
+   "overall": {
+    "pass": {
+     "found": 42,
+     "labelled": 102,
+     "correct": 27,
+     "precision": 0.6429,
+     "recall": 0.2647,
+     "f1": 0.375
+    },
+    "interception": {
+     "found": 25,
+     "labelled": 21,
+     "correct": 3,
+     "precision": 0.12,
+     "recall": 0.1429,
+     "f1": 0.1304
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.0993,
+   "overall": {
+    "pass": {
+     "found": 8,
+     "labelled": 102,
+     "correct": 7,
+     "precision": 0.875,
+     "recall": 0.0686,
+     "f1": 0.1273
+    },
+    "interception": {
+     "found": 7,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.1429,
+     "recall": 0.0476,
+     "f1": 0.0714
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.1383,
+   "overall": {
+    "pass": {
+     "found": 15,
+     "labelled": 102,
+     "correct": 12,
+     "precision": 0.8,
+     "recall": 0.1176,
+     "f1": 0.2051
+    },
+    "interception": {
+     "found": 7,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.1429,
+     "recall": 0.0476,
+     "f1": 0.0714
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.1459,
+   "overall": {
+    "pass": {
+     "found": 16,
+     "labelled": 102,
+     "correct": 13,
+     "precision": 0.8125,
+     "recall": 0.1275,
+     "f1": 0.2203
+    },
+    "interception": {
+     "found": 7,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.1429,
+     "recall": 0.0476,
+     "f1": 0.0714
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.149,
+   "overall": {
+    "pass": {
+     "found": 19,
+     "labelled": 102,
+     "correct": 14,
+     "precision": 0.7368,
+     "recall": 0.1373,
+     "f1": 0.2314
+    },
+    "interception": {
+     "found": 9,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.1111,
+     "recall": 0.0476,
+     "f1": 0.0667
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.1613,
+   "overall": {
+    "pass": {
+     "found": 21,
+     "labelled": 102,
+     "correct": 16,
+     "precision": 0.7619,
+     "recall": 0.1569,
+     "f1": 0.2602
+    },
+    "interception": {
+     "found": 11,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0909,
+     "recall": 0.0476,
+     "f1": 0.0625
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.0556,
+   "overall": {
+    "pass": {
+     "found": 6,
+     "labelled": 102,
+     "correct": 6,
+     "precision": 1.0,
+     "recall": 0.0588,
+     "f1": 0.1111
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.0965,
+   "overall": {
+    "pass": {
+     "found": 12,
+     "labelled": 102,
+     "correct": 11,
+     "precision": 0.9167,
+     "recall": 0.1078,
+     "f1": 0.193
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.0965,
+   "overall": {
+    "pass": {
+     "found": 12,
+     "labelled": 102,
+     "correct": 11,
+     "precision": 0.9167,
+     "recall": 0.1078,
+     "f1": 0.193
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.1111,
+   "overall": {
+    "pass": {
+     "found": 15,
+     "labelled": 102,
+     "correct": 13,
+     "precision": 0.8667,
+     "recall": 0.1275,
+     "f1": 0.2222
+    },
+    "interception": {
+     "found": 3,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.126,
+   "overall": {
+    "pass": {
+     "found": 17,
+     "labelled": 102,
+     "correct": 15,
+     "precision": 0.8824,
+     "recall": 0.1471,
+     "f1": 0.2521
+    },
+    "interception": {
+     "found": 3,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.0467,
+   "overall": {
+    "pass": {
+     "found": 5,
+     "labelled": 102,
+     "correct": 5,
+     "precision": 1.0,
+     "recall": 0.049,
+     "f1": 0.0935
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.0804,
+   "overall": {
+    "pass": {
+     "found": 10,
+     "labelled": 102,
+     "correct": 9,
+     "precision": 0.9,
+     "recall": 0.0882,
+     "f1": 0.1607
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.0804,
+   "overall": {
+    "pass": {
+     "found": 10,
+     "labelled": 102,
+     "correct": 9,
+     "precision": 0.9,
+     "recall": 0.0882,
+     "f1": 0.1607
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.1043,
+   "overall": {
+    "pass": {
+     "found": 13,
+     "labelled": 102,
+     "correct": 12,
+     "precision": 0.9231,
+     "recall": 0.1176,
+     "f1": 0.2087
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.1197,
+   "overall": {
+    "pass": {
+     "found": 15,
+     "labelled": 102,
+     "correct": 14,
+     "precision": 0.9333,
+     "recall": 0.1373,
+     "f1": 0.2393
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.0285,
+   "overall": {
+    "pass": {
+     "found": 3,
+     "labelled": 102,
+     "correct": 3,
+     "precision": 1.0,
+     "recall": 0.0294,
+     "f1": 0.0571
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.0285,
+   "overall": {
+    "pass": {
+     "found": 3,
+     "labelled": 102,
+     "correct": 3,
+     "precision": 1.0,
+     "recall": 0.0294,
+     "f1": 0.0571
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.0285,
+   "overall": {
+    "pass": {
+     "found": 3,
+     "labelled": 102,
+     "correct": 3,
+     "precision": 1.0,
+     "recall": 0.0294,
+     "f1": 0.0571
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.0642,
+   "overall": {
+    "pass": {
+     "found": 7,
+     "labelled": 102,
+     "correct": 7,
+     "precision": 1.0,
+     "recall": 0.0686,
+     "f1": 0.1284
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.0727,
+   "overall": {
+    "pass": {
+     "found": 8,
+     "labelled": 102,
+     "correct": 8,
+     "precision": 1.0,
+     "recall": 0.0784,
+     "f1": 0.1455
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.0285,
+   "overall": {
+    "pass": {
+     "found": 3,
+     "labelled": 102,
+     "correct": 3,
+     "precision": 1.0,
+     "recall": 0.0294,
+     "f1": 0.0571
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.0285,
+   "overall": {
+    "pass": {
+     "found": 3,
+     "labelled": 102,
+     "correct": 3,
+     "precision": 1.0,
+     "recall": 0.0294,
+     "f1": 0.0571
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.0285,
+   "overall": {
+    "pass": {
+     "found": 3,
+     "labelled": 102,
+     "correct": 3,
+     "precision": 1.0,
+     "recall": 0.0294,
+     "f1": 0.0571
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.0556,
+   "overall": {
+    "pass": {
+     "found": 6,
+     "labelled": 102,
+     "correct": 6,
+     "precision": 1.0,
+     "recall": 0.0588,
+     "f1": 0.1111
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.0556,
+   "overall": {
+    "pass": {
+     "found": 6,
+     "labelled": 102,
+     "correct": 6,
+     "precision": 1.0,
+     "recall": 0.0588,
+     "f1": 0.1111
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.0,
+   "overall": {
+    "pass": {
+     "found": 0,
+     "labelled": 102,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "interception": {
+     "found": 0,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.0,
+   "overall": {
+    "pass": {
+     "found": 0,
+     "labelled": 102,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "interception": {
+     "found": 0,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.0,
+   "overall": {
+    "pass": {
+     "found": 0,
+     "labelled": 102,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "interception": {
+     "found": 0,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.0097,
+   "overall": {
+    "pass": {
+     "found": 1,
+     "labelled": 102,
+     "correct": 1,
+     "precision": 1.0,
+     "recall": 0.0098,
+     "f1": 0.0194
+    },
+    "interception": {
+     "found": 0,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 1.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.0097,
+   "overall": {
+    "pass": {
+     "found": 1,
+     "labelled": 102,
+     "correct": 1,
+     "precision": 1.0,
+     "recall": 0.0098,
+     "f1": 0.0194
+    },
+    "interception": {
+     "found": 0,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.2592,
+   "overall": {
+    "pass": {
+     "found": 42,
+     "labelled": 102,
+     "correct": 30,
+     "precision": 0.7143,
+     "recall": 0.2941,
+     "f1": 0.4167
+    },
+    "interception": {
+     "found": 38,
+     "labelled": 21,
+     "correct": 3,
+     "precision": 0.0789,
+     "recall": 0.1429,
+     "f1": 0.1017
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3084,
+   "overall": {
+    "pass": {
+     "found": 62,
+     "labelled": 102,
+     "correct": 43,
+     "precision": 0.6935,
+     "recall": 0.4216,
+     "f1": 0.5244
+    },
+    "interception": {
+     "found": 44,
+     "labelled": 21,
+     "correct": 3,
+     "precision": 0.0682,
+     "recall": 0.1429,
+     "f1": 0.0923
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3336,
+   "overall": {
+    "pass": {
+     "found": 70,
+     "labelled": 102,
+     "correct": 50,
+     "precision": 0.7143,
+     "recall": 0.4902,
+     "f1": 0.5814
+    },
+    "interception": {
+     "found": 49,
+     "labelled": 21,
+     "correct": 3,
+     "precision": 0.0612,
+     "recall": 0.1429,
+     "f1": 0.0857
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3472,
+   "overall": {
+    "pass": {
+     "found": 78,
+     "labelled": 102,
+     "correct": 55,
+     "precision": 0.7051,
+     "recall": 0.5392,
+     "f1": 0.6111
+    },
+    "interception": {
+     "found": 51,
+     "labelled": 21,
+     "correct": 3,
+     "precision": 0.0588,
+     "recall": 0.1429,
+     "f1": 0.0833
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3573,
+   "overall": {
+    "pass": {
+     "found": 86,
+     "labelled": 102,
+     "correct": 57,
+     "precision": 0.6628,
+     "recall": 0.5588,
+     "f1": 0.6064
+    },
+    "interception": {
+     "found": 53,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.0755,
+     "recall": 0.1905,
+     "f1": 0.1081
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.2455,
+   "overall": {
+    "pass": {
+     "found": 33,
+     "labelled": 102,
+     "correct": 27,
+     "precision": 0.8182,
+     "recall": 0.2647,
+     "f1": 0.4
+    },
+    "interception": {
+     "found": 23,
+     "labelled": 21,
+     "correct": 2,
+     "precision": 0.087,
+     "recall": 0.0952,
+     "f1": 0.0909
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.2991,
+   "overall": {
+    "pass": {
+     "found": 50,
+     "labelled": 102,
+     "correct": 39,
+     "precision": 0.78,
+     "recall": 0.3824,
+     "f1": 0.5132
+    },
+    "interception": {
+     "found": 26,
+     "labelled": 21,
+     "correct": 2,
+     "precision": 0.0769,
+     "recall": 0.0952,
+     "f1": 0.0851
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3167,
+   "overall": {
+    "pass": {
+     "found": 57,
+     "labelled": 102,
+     "correct": 44,
+     "precision": 0.7719,
+     "recall": 0.4314,
+     "f1": 0.5535
+    },
+    "interception": {
+     "found": 29,
+     "labelled": 21,
+     "correct": 2,
+     "precision": 0.069,
+     "recall": 0.0952,
+     "f1": 0.08
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3268,
+   "overall": {
+    "pass": {
+     "found": 61,
+     "labelled": 102,
+     "correct": 47,
+     "precision": 0.7705,
+     "recall": 0.4608,
+     "f1": 0.5767
+    },
+    "interception": {
+     "found": 31,
+     "labelled": 21,
+     "correct": 2,
+     "precision": 0.0645,
+     "recall": 0.0952,
+     "f1": 0.0769
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3267,
+   "overall": {
+    "pass": {
+     "found": 71,
+     "labelled": 102,
+     "correct": 50,
+     "precision": 0.7042,
+     "recall": 0.4902,
+     "f1": 0.578
+    },
+    "interception": {
+     "found": 32,
+     "labelled": 21,
+     "correct": 2,
+     "precision": 0.0625,
+     "recall": 0.0952,
+     "f1": 0.0755
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.1864,
+   "overall": {
+    "pass": {
+     "found": 19,
+     "labelled": 102,
+     "correct": 19,
+     "precision": 1.0,
+     "recall": 0.1863,
+     "f1": 0.314
+    },
+    "interception": {
+     "found": 13,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0769,
+     "recall": 0.0476,
+     "f1": 0.0588
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.2695,
+   "overall": {
+    "pass": {
+     "found": 35,
+     "labelled": 102,
+     "correct": 33,
+     "precision": 0.9429,
+     "recall": 0.3235,
+     "f1": 0.4818
+    },
+    "interception": {
+     "found": 14,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0714,
+     "recall": 0.0476,
+     "f1": 0.0571
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.2928,
+   "overall": {
+    "pass": {
+     "found": 41,
+     "labelled": 102,
+     "correct": 38,
+     "precision": 0.9268,
+     "recall": 0.3725,
+     "f1": 0.5315
+    },
+    "interception": {
+     "found": 16,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0625,
+     "recall": 0.0476,
+     "f1": 0.0541
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3101,
+   "overall": {
+    "pass": {
+     "found": 46,
+     "labelled": 102,
+     "correct": 42,
+     "precision": 0.913,
+     "recall": 0.4118,
+     "f1": 0.5676
+    },
+    "interception": {
+     "found": 17,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0588,
+     "recall": 0.0476,
+     "f1": 0.0526
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3085,
+   "overall": {
+    "pass": {
+     "found": 50,
+     "labelled": 102,
+     "correct": 43,
+     "precision": 0.86,
+     "recall": 0.4216,
+     "f1": 0.5658
+    },
+    "interception": {
+     "found": 18,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0556,
+     "recall": 0.0476,
+     "f1": 0.0513
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.113,
+   "overall": {
+    "pass": {
+     "found": 13,
+     "labelled": 102,
+     "correct": 13,
+     "precision": 1.0,
+     "recall": 0.1275,
+     "f1": 0.2261
+    },
+    "interception": {
+     "found": 4,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.1953,
+   "overall": {
+    "pass": {
+     "found": 26,
+     "labelled": 102,
+     "correct": 25,
+     "precision": 0.9615,
+     "recall": 0.2451,
+     "f1": 0.3906
+    },
+    "interception": {
+     "found": 5,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.218,
+   "overall": {
+    "pass": {
+     "found": 31,
+     "labelled": 102,
+     "correct": 29,
+     "precision": 0.9355,
+     "recall": 0.2843,
+     "f1": 0.4361
+    },
+    "interception": {
+     "found": 9,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2336,
+   "overall": {
+    "pass": {
+     "found": 35,
+     "labelled": 102,
+     "correct": 32,
+     "precision": 0.9143,
+     "recall": 0.3137,
+     "f1": 0.4672
+    },
+    "interception": {
+     "found": 11,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.2302,
+   "overall": {
+    "pass": {
+     "found": 37,
+     "labelled": 102,
+     "correct": 32,
+     "precision": 0.8649,
+     "recall": 0.3137,
+     "f1": 0.4604
+    },
+    "interception": {
+     "found": 13,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.1052,
+   "overall": {
+    "pass": {
+     "found": 12,
+     "labelled": 102,
+     "correct": 12,
+     "precision": 1.0,
+     "recall": 0.1176,
+     "f1": 0.2105
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.176,
+   "overall": {
+    "pass": {
+     "found": 23,
+     "labelled": 102,
+     "correct": 22,
+     "precision": 0.9565,
+     "recall": 0.2157,
+     "f1": 0.352
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.1953,
+   "overall": {
+    "pass": {
+     "found": 26,
+     "labelled": 102,
+     "correct": 25,
+     "precision": 0.9615,
+     "recall": 0.2451,
+     "f1": 0.3906
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.218,
+   "overall": {
+    "pass": {
+     "found": 31,
+     "labelled": 102,
+     "correct": 29,
+     "precision": 0.9355,
+     "recall": 0.2843,
+     "f1": 0.4361
+    },
+    "interception": {
+     "found": 3,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.2296,
+   "overall": {
+    "pass": {
+     "found": 33,
+     "labelled": 102,
+     "correct": 31,
+     "precision": 0.9394,
+     "recall": 0.3039,
+     "f1": 0.4593
+    },
+    "interception": {
+     "found": 4,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.1052,
+   "overall": {
+    "pass": {
+     "found": 12,
+     "labelled": 102,
+     "correct": 12,
+     "precision": 1.0,
+     "recall": 0.1176,
+     "f1": 0.2105
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.1774,
+   "overall": {
+    "pass": {
+     "found": 22,
+     "labelled": 102,
+     "correct": 22,
+     "precision": 1.0,
+     "recall": 0.2157,
+     "f1": 0.3548
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.1968,
+   "overall": {
+    "pass": {
+     "found": 25,
+     "labelled": 102,
+     "correct": 25,
+     "precision": 1.0,
+     "recall": 0.2451,
+     "f1": 0.3937
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2137,
+   "overall": {
+    "pass": {
+     "found": 29,
+     "labelled": 102,
+     "correct": 28,
+     "precision": 0.9655,
+     "recall": 0.2745,
+     "f1": 0.4275
+    },
+    "interception": {
+     "found": 3,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.2256,
+   "overall": {
+    "pass": {
+     "found": 31,
+     "labelled": 102,
+     "correct": 30,
+     "precision": 0.9677,
+     "recall": 0.2941,
+     "f1": 0.4511
+    },
+    "interception": {
+     "found": 4,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.0556,
+   "overall": {
+    "pass": {
+     "found": 6,
+     "labelled": 102,
+     "correct": 6,
+     "precision": 1.0,
+     "recall": 0.0588,
+     "f1": 0.1111
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.0893,
+   "overall": {
+    "pass": {
+     "found": 10,
+     "labelled": 102,
+     "correct": 10,
+     "precision": 1.0,
+     "recall": 0.098,
+     "f1": 0.1786
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.1052,
+   "overall": {
+    "pass": {
+     "found": 12,
+     "labelled": 102,
+     "correct": 12,
+     "precision": 1.0,
+     "recall": 0.1176,
+     "f1": 0.2105
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.1416,
+   "overall": {
+    "pass": {
+     "found": 18,
+     "labelled": 102,
+     "correct": 17,
+     "precision": 0.9444,
+     "recall": 0.1667,
+     "f1": 0.2833
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 2.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.1626,
+   "overall": {
+    "pass": {
+     "found": 21,
+     "labelled": 102,
+     "correct": 20,
+     "precision": 0.9524,
+     "recall": 0.1961,
+     "f1": 0.3252
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.304,
+   "overall": {
+    "pass": {
+     "found": 59,
+     "labelled": 102,
+     "correct": 41,
+     "precision": 0.6949,
+     "recall": 0.402,
+     "f1": 0.5093
+    },
+    "interception": {
+     "found": 60,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.0667,
+     "recall": 0.1905,
+     "f1": 0.0988
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3245,
+   "overall": {
+    "pass": {
+     "found": 73,
+     "labelled": 102,
+     "correct": 49,
+     "precision": 0.6712,
+     "recall": 0.4804,
+     "f1": 0.56
+    },
+    "interception": {
+     "found": 69,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.058,
+     "recall": 0.1905,
+     "f1": 0.0889
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3384,
+   "overall": {
+    "pass": {
+     "found": 80,
+     "labelled": 102,
+     "correct": 54,
+     "precision": 0.675,
+     "recall": 0.5294,
+     "f1": 0.5934
+    },
+    "interception": {
+     "found": 75,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.0533,
+     "recall": 0.1905,
+     "f1": 0.0833
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3473,
+   "overall": {
+    "pass": {
+     "found": 84,
+     "labelled": 102,
+     "correct": 55,
+     "precision": 0.6548,
+     "recall": 0.5392,
+     "f1": 0.5914
+    },
+    "interception": {
+     "found": 76,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0658,
+     "recall": 0.2381,
+     "f1": 0.1031
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.344,
+   "overall": {
+    "pass": {
+     "found": 99,
+     "labelled": 102,
+     "correct": 59,
+     "precision": 0.596,
+     "recall": 0.5784,
+     "f1": 0.5871
+    },
+    "interception": {
+     "found": 78,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0641,
+     "recall": 0.2381,
+     "f1": 0.101
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.3305,
+   "overall": {
+    "pass": {
+     "found": 54,
+     "labelled": 102,
+     "correct": 40,
+     "precision": 0.7407,
+     "recall": 0.3922,
+     "f1": 0.5128
+    },
+    "interception": {
+     "found": 33,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.1212,
+     "recall": 0.1905,
+     "f1": 0.1481
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3481,
+   "overall": {
+    "pass": {
+     "found": 65,
+     "labelled": 102,
+     "correct": 47,
+     "precision": 0.7231,
+     "recall": 0.4608,
+     "f1": 0.5629
+    },
+    "interception": {
+     "found": 39,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.1026,
+     "recall": 0.1905,
+     "f1": 0.1333
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3583,
+   "overall": {
+    "pass": {
+     "found": 71,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.7183,
+     "recall": 0.5,
+     "f1": 0.5896
+    },
+    "interception": {
+     "found": 42,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.0952,
+     "recall": 0.1905,
+     "f1": 0.127
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3597,
+   "overall": {
+    "pass": {
+     "found": 73,
+     "labelled": 102,
+     "correct": 52,
+     "precision": 0.7123,
+     "recall": 0.5098,
+     "f1": 0.5943
+    },
+    "interception": {
+     "found": 43,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.093,
+     "recall": 0.1905,
+     "f1": 0.125
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3538,
+   "overall": {
+    "pass": {
+     "found": 85,
+     "labelled": 102,
+     "correct": 55,
+     "precision": 0.6471,
+     "recall": 0.5392,
+     "f1": 0.5882
+    },
+    "interception": {
+     "found": 46,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.087,
+     "recall": 0.1905,
+     "f1": 0.1194
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.3164,
+   "overall": {
+    "pass": {
+     "found": 40,
+     "labelled": 102,
+     "correct": 38,
+     "precision": 0.95,
+     "recall": 0.3725,
+     "f1": 0.5352
+    },
+    "interception": {
+     "found": 20,
+     "labelled": 21,
+     "correct": 2,
+     "precision": 0.1,
+     "recall": 0.0952,
+     "f1": 0.0976
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3432,
+   "overall": {
+    "pass": {
+     "found": 52,
+     "labelled": 102,
+     "correct": 46,
+     "precision": 0.8846,
+     "recall": 0.451,
+     "f1": 0.5974
+    },
+    "interception": {
+     "found": 24,
+     "labelled": 21,
+     "correct": 2,
+     "precision": 0.0833,
+     "recall": 0.0952,
+     "f1": 0.0889
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3593,
+   "overall": {
+    "pass": {
+     "found": 59,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.8644,
+     "recall": 0.5,
+     "f1": 0.6335
+    },
+    "interception": {
+     "found": 26,
+     "labelled": 21,
+     "correct": 2,
+     "precision": 0.0769,
+     "recall": 0.0952,
+     "f1": 0.0851
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3607,
+   "overall": {
+    "pass": {
+     "found": 61,
+     "labelled": 102,
+     "correct": 52,
+     "precision": 0.8525,
+     "recall": 0.5098,
+     "f1": 0.638
+    },
+    "interception": {
+     "found": 27,
+     "labelled": 21,
+     "correct": 2,
+     "precision": 0.0741,
+     "recall": 0.0952,
+     "f1": 0.0833
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3609,
+   "overall": {
+    "pass": {
+     "found": 69,
+     "labelled": 102,
+     "correct": 55,
+     "precision": 0.7971,
+     "recall": 0.5392,
+     "f1": 0.6433
+    },
+    "interception": {
+     "found": 30,
+     "labelled": 21,
+     "correct": 2,
+     "precision": 0.0667,
+     "recall": 0.0952,
+     "f1": 0.0784
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.273,
+   "overall": {
+    "pass": {
+     "found": 34,
+     "labelled": 102,
+     "correct": 33,
+     "precision": 0.9706,
+     "recall": 0.3235,
+     "f1": 0.4853
+    },
+    "interception": {
+     "found": 12,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0833,
+     "recall": 0.0476,
+     "f1": 0.0606
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3007,
+   "overall": {
+    "pass": {
+     "found": 45,
+     "labelled": 102,
+     "correct": 40,
+     "precision": 0.8889,
+     "recall": 0.3922,
+     "f1": 0.5442
+    },
+    "interception": {
+     "found": 14,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0714,
+     "recall": 0.0476,
+     "f1": 0.0571
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3118,
+   "overall": {
+    "pass": {
+     "found": 49,
+     "labelled": 102,
+     "correct": 43,
+     "precision": 0.8776,
+     "recall": 0.4216,
+     "f1": 0.5695
+    },
+    "interception": {
+     "found": 16,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0625,
+     "recall": 0.0476,
+     "f1": 0.0541
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3185,
+   "overall": {
+    "pass": {
+     "found": 52,
+     "labelled": 102,
+     "correct": 45,
+     "precision": 0.8654,
+     "recall": 0.4412,
+     "f1": 0.5844
+    },
+    "interception": {
+     "found": 17,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0588,
+     "recall": 0.0476,
+     "f1": 0.0526
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3232,
+   "overall": {
+    "pass": {
+     "found": 59,
+     "labelled": 102,
+     "correct": 48,
+     "precision": 0.8136,
+     "recall": 0.4706,
+     "f1": 0.5963
+    },
+    "interception": {
+     "found": 19,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0526,
+     "recall": 0.0476,
+     "f1": 0.05
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.1968,
+   "overall": {
+    "pass": {
+     "found": 25,
+     "labelled": 102,
+     "correct": 25,
+     "precision": 1.0,
+     "recall": 0.2451,
+     "f1": 0.3937
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.2409,
+   "overall": {
+    "pass": {
+     "found": 35,
+     "labelled": 102,
+     "correct": 33,
+     "precision": 0.9429,
+     "recall": 0.3235,
+     "f1": 0.4818
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.25,
+   "overall": {
+    "pass": {
+     "found": 38,
+     "labelled": 102,
+     "correct": 35,
+     "precision": 0.9211,
+     "recall": 0.3431,
+     "f1": 0.5
+    },
+    "interception": {
+     "found": 3,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2587,
+   "overall": {
+    "pass": {
+     "found": 41,
+     "labelled": 102,
+     "correct": 37,
+     "precision": 0.9024,
+     "recall": 0.3627,
+     "f1": 0.5175
+    },
+    "interception": {
+     "found": 5,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.2671,
+   "overall": {
+    "pass": {
+     "found": 44,
+     "labelled": 102,
+     "correct": 39,
+     "precision": 0.8864,
+     "recall": 0.3824,
+     "f1": 0.5342
+    },
+    "interception": {
+     "found": 6,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.157,
+   "overall": {
+    "pass": {
+     "found": 19,
+     "labelled": 102,
+     "correct": 19,
+     "precision": 1.0,
+     "recall": 0.1863,
+     "f1": 0.314
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.1953,
+   "overall": {
+    "pass": {
+     "found": 26,
+     "labelled": 102,
+     "correct": 25,
+     "precision": 0.9615,
+     "recall": 0.2451,
+     "f1": 0.3906
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.2137,
+   "overall": {
+    "pass": {
+     "found": 29,
+     "labelled": 102,
+     "correct": 28,
+     "precision": 0.9655,
+     "recall": 0.2745,
+     "f1": 0.4275
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2239,
+   "overall": {
+    "pass": {
+     "found": 32,
+     "labelled": 102,
+     "correct": 30,
+     "precision": 0.9375,
+     "recall": 0.2941,
+     "f1": 0.4478
+    },
+    "interception": {
+     "found": 4,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.2409,
+   "overall": {
+    "pass": {
+     "found": 35,
+     "labelled": 102,
+     "correct": 33,
+     "precision": 0.9429,
+     "recall": 0.3235,
+     "f1": 0.4818
+    },
+    "interception": {
+     "found": 5,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.157,
+   "overall": {
+    "pass": {
+     "found": 19,
+     "labelled": 102,
+     "correct": 19,
+     "precision": 1.0,
+     "recall": 0.1863,
+     "f1": 0.314
+    },
+    "interception": {
+     "found": 0,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.184,
+   "overall": {
+    "pass": {
+     "found": 23,
+     "labelled": 102,
+     "correct": 23,
+     "precision": 1.0,
+     "recall": 0.2255,
+     "f1": 0.368
+    },
+    "interception": {
+     "found": 0,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.1968,
+   "overall": {
+    "pass": {
+     "found": 25,
+     "labelled": 102,
+     "correct": 25,
+     "precision": 1.0,
+     "recall": 0.2451,
+     "f1": 0.3937
+    },
+    "interception": {
+     "found": 0,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2137,
+   "overall": {
+    "pass": {
+     "found": 29,
+     "labelled": 102,
+     "correct": 28,
+     "precision": 0.9655,
+     "recall": 0.2745,
+     "f1": 0.4275
+    },
+    "interception": {
+     "found": 0,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 3.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.2197,
+   "overall": {
+    "pass": {
+     "found": 30,
+     "labelled": 102,
+     "correct": 29,
+     "precision": 0.9667,
+     "recall": 0.2843,
+     "f1": 0.4394
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.316,
+   "overall": {
+    "pass": {
+     "found": 76,
+     "labelled": 102,
+     "correct": 48,
+     "precision": 0.6316,
+     "recall": 0.4706,
+     "f1": 0.5393
+    },
+    "interception": {
+     "found": 87,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0575,
+     "recall": 0.2381,
+     "f1": 0.0926
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.313,
+   "overall": {
+    "pass": {
+     "found": 83,
+     "labelled": 102,
+     "correct": 50,
+     "precision": 0.6024,
+     "recall": 0.4902,
+     "f1": 0.5405
+    },
+    "interception": {
+     "found": 96,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0521,
+     "recall": 0.2381,
+     "f1": 0.0855
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3182,
+   "overall": {
+    "pass": {
+     "found": 89,
+     "labelled": 102,
+     "correct": 53,
+     "precision": 0.5955,
+     "recall": 0.5196,
+     "f1": 0.555
+    },
+    "interception": {
+     "found": 102,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.049,
+     "recall": 0.2381,
+     "f1": 0.0813
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3235,
+   "overall": {
+    "pass": {
+     "found": 94,
+     "labelled": 102,
+     "correct": 54,
+     "precision": 0.5745,
+     "recall": 0.5294,
+     "f1": 0.551
+    },
+    "interception": {
+     "found": 104,
+     "labelled": 21,
+     "correct": 6,
+     "precision": 0.0577,
+     "recall": 0.2857,
+     "f1": 0.096
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3387,
+   "overall": {
+    "pass": {
+     "found": 106,
+     "labelled": 102,
+     "correct": 59,
+     "precision": 0.5566,
+     "recall": 0.5784,
+     "f1": 0.5673
+    },
+    "interception": {
+     "found": 106,
+     "labelled": 21,
+     "correct": 7,
+     "precision": 0.066,
+     "recall": 0.3333,
+     "f1": 0.1102
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.3217,
+   "overall": {
+    "pass": {
+     "found": 60,
+     "labelled": 102,
+     "correct": 42,
+     "precision": 0.7,
+     "recall": 0.4118,
+     "f1": 0.5185
+    },
+    "interception": {
+     "found": 59,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0847,
+     "recall": 0.2381,
+     "f1": 0.125
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3201,
+   "overall": {
+    "pass": {
+     "found": 66,
+     "labelled": 102,
+     "correct": 44,
+     "precision": 0.6667,
+     "recall": 0.4314,
+     "f1": 0.5238
+    },
+    "interception": {
+     "found": 65,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0769,
+     "recall": 0.2381,
+     "f1": 0.1163
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3215,
+   "overall": {
+    "pass": {
+     "found": 71,
+     "labelled": 102,
+     "correct": 46,
+     "precision": 0.6479,
+     "recall": 0.451,
+     "f1": 0.5318
+    },
+    "interception": {
+     "found": 69,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0725,
+     "recall": 0.2381,
+     "f1": 0.1111
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3163,
+   "overall": {
+    "pass": {
+     "found": 74,
+     "labelled": 102,
+     "correct": 46,
+     "precision": 0.6216,
+     "recall": 0.451,
+     "f1": 0.5227
+    },
+    "interception": {
+     "found": 70,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0714,
+     "recall": 0.2381,
+     "f1": 0.1099
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3212,
+   "overall": {
+    "pass": {
+     "found": 85,
+     "labelled": 102,
+     "correct": 50,
+     "precision": 0.5882,
+     "recall": 0.4902,
+     "f1": 0.5348
+    },
+    "interception": {
+     "found": 72,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0694,
+     "recall": 0.2381,
+     "f1": 0.1075
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.3709,
+   "overall": {
+    "pass": {
+     "found": 48,
+     "labelled": 102,
+     "correct": 42,
+     "precision": 0.875,
+     "recall": 0.4118,
+     "f1": 0.56
+    },
+    "interception": {
+     "found": 34,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.1471,
+     "recall": 0.2381,
+     "f1": 0.1818
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3822,
+   "overall": {
+    "pass": {
+     "found": 56,
+     "labelled": 102,
+     "correct": 47,
+     "precision": 0.8393,
+     "recall": 0.4608,
+     "f1": 0.5949
+    },
+    "interception": {
+     "found": 38,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.1316,
+     "recall": 0.2381,
+     "f1": 0.1695
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3874,
+   "overall": {
+    "pass": {
+     "found": 61,
+     "labelled": 102,
+     "correct": 50,
+     "precision": 0.8197,
+     "recall": 0.4902,
+     "f1": 0.6135
+    },
+    "interception": {
+     "found": 41,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.122,
+     "recall": 0.2381,
+     "f1": 0.1613
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3793,
+   "overall": {
+    "pass": {
+     "found": 64,
+     "labelled": 102,
+     "correct": 50,
+     "precision": 0.7812,
+     "recall": 0.4902,
+     "f1": 0.6024
+    },
+    "interception": {
+     "found": 43,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.1163,
+     "recall": 0.2381,
+     "f1": 0.1562
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.381,
+   "overall": {
+    "pass": {
+     "found": 71,
+     "labelled": 102,
+     "correct": 53,
+     "precision": 0.7465,
+     "recall": 0.5196,
+     "f1": 0.6127
+    },
+    "interception": {
+     "found": 46,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.1087,
+     "recall": 0.2381,
+     "f1": 0.1493
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.38,
+   "overall": {
+    "pass": {
+     "found": 48,
+     "labelled": 102,
+     "correct": 42,
+     "precision": 0.875,
+     "recall": 0.4118,
+     "f1": 0.56
+    },
+    "interception": {
+     "found": 19,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.2105,
+     "recall": 0.1905,
+     "f1": 0.2
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3946,
+   "overall": {
+    "pass": {
+     "found": 55,
+     "labelled": 102,
+     "correct": 47,
+     "precision": 0.8545,
+     "recall": 0.4608,
+     "f1": 0.5987
+    },
+    "interception": {
+     "found": 21,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.1905,
+     "recall": 0.1905,
+     "f1": 0.1905
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3995,
+   "overall": {
+    "pass": {
+     "found": 60,
+     "labelled": 102,
+     "correct": 50,
+     "precision": 0.8333,
+     "recall": 0.4902,
+     "f1": 0.6173
+    },
+    "interception": {
+     "found": 23,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.1739,
+     "recall": 0.1905,
+     "f1": 0.1818
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.39,
+   "overall": {
+    "pass": {
+     "found": 63,
+     "labelled": 102,
+     "correct": 50,
+     "precision": 0.7937,
+     "recall": 0.4902,
+     "f1": 0.6061
+    },
+    "interception": {
+     "found": 25,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.16,
+     "recall": 0.1905,
+     "f1": 0.1739
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3934,
+   "overall": {
+    "pass": {
+     "found": 68,
+     "labelled": 102,
+     "correct": 53,
+     "precision": 0.7794,
+     "recall": 0.5196,
+     "f1": 0.6235
+    },
+    "interception": {
+     "found": 28,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.1429,
+     "recall": 0.1905,
+     "f1": 0.1633
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.228,
+   "overall": {
+    "pass": {
+     "found": 34,
+     "labelled": 102,
+     "correct": 31,
+     "precision": 0.9118,
+     "recall": 0.3039,
+     "f1": 0.4559
+    },
+    "interception": {
+     "found": 7,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.2535,
+   "overall": {
+    "pass": {
+     "found": 40,
+     "labelled": 102,
+     "correct": 36,
+     "precision": 0.9,
+     "recall": 0.3529,
+     "f1": 0.507
+    },
+    "interception": {
+     "found": 7,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.2621,
+   "overall": {
+    "pass": {
+     "found": 43,
+     "labelled": 102,
+     "correct": 38,
+     "precision": 0.8837,
+     "recall": 0.3725,
+     "f1": 0.5241
+    },
+    "interception": {
+     "found": 8,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2733,
+   "overall": {
+    "pass": {
+     "found": 48,
+     "labelled": 102,
+     "correct": 41,
+     "precision": 0.8542,
+     "recall": 0.402,
+     "f1": 0.5467
+    },
+    "interception": {
+     "found": 10,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.2811,
+   "overall": {
+    "pass": {
+     "found": 51,
+     "labelled": 102,
+     "correct": 43,
+     "precision": 0.8431,
+     "recall": 0.4216,
+     "f1": 0.5621
+    },
+    "interception": {
+     "found": 11,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.2197,
+   "overall": {
+    "pass": {
+     "found": 30,
+     "labelled": 102,
+     "correct": 29,
+     "precision": 0.9667,
+     "recall": 0.2843,
+     "f1": 0.4394
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.2409,
+   "overall": {
+    "pass": {
+     "found": 35,
+     "labelled": 102,
+     "correct": 33,
+     "precision": 0.9429,
+     "recall": 0.3235,
+     "f1": 0.4818
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.2464,
+   "overall": {
+    "pass": {
+     "found": 36,
+     "labelled": 102,
+     "correct": 34,
+     "precision": 0.9444,
+     "recall": 0.3333,
+     "f1": 0.4928
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2587,
+   "overall": {
+    "pass": {
+     "found": 41,
+     "labelled": 102,
+     "correct": 37,
+     "precision": 0.9024,
+     "recall": 0.3627,
+     "f1": 0.5175
+    },
+    "interception": {
+     "found": 4,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.2721,
+   "overall": {
+    "pass": {
+     "found": 45,
+     "labelled": 102,
+     "correct": 40,
+     "precision": 0.8889,
+     "recall": 0.3922,
+     "f1": 0.5442
+    },
+    "interception": {
+     "found": 5,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.184,
+   "overall": {
+    "pass": {
+     "found": 23,
+     "labelled": 102,
+     "correct": 23,
+     "precision": 1.0,
+     "recall": 0.2255,
+     "f1": 0.368
+    },
+    "interception": {
+     "found": 0,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.2031,
+   "overall": {
+    "pass": {
+     "found": 26,
+     "labelled": 102,
+     "correct": 26,
+     "precision": 1.0,
+     "recall": 0.2549,
+     "f1": 0.4062
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.2093,
+   "overall": {
+    "pass": {
+     "found": 27,
+     "labelled": 102,
+     "correct": 27,
+     "precision": 1.0,
+     "recall": 0.2647,
+     "f1": 0.4186
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2314,
+   "overall": {
+    "pass": {
+     "found": 32,
+     "labelled": 102,
+     "correct": 31,
+     "precision": 0.9688,
+     "recall": 0.3039,
+     "f1": 0.4627
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.2371,
+   "overall": {
+    "pass": {
+     "found": 33,
+     "labelled": 102,
+     "correct": 32,
+     "precision": 0.9697,
+     "recall": 0.3137,
+     "f1": 0.4741
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.3191,
+   "overall": {
+    "pass": {
+     "found": 79,
+     "labelled": 102,
+     "correct": 49,
+     "precision": 0.6203,
+     "recall": 0.4804,
+     "f1": 0.5414
+    },
+    "interception": {
+     "found": 103,
+     "labelled": 21,
+     "correct": 6,
+     "precision": 0.0583,
+     "recall": 0.2857,
+     "f1": 0.0968
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.324,
+   "overall": {
+    "pass": {
+     "found": 88,
+     "labelled": 102,
+     "correct": 53,
+     "precision": 0.6023,
+     "recall": 0.5196,
+     "f1": 0.5579
+    },
+    "interception": {
+     "found": 112,
+     "labelled": 21,
+     "correct": 6,
+     "precision": 0.0536,
+     "recall": 0.2857,
+     "f1": 0.0902
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3233,
+   "overall": {
+    "pass": {
+     "found": 91,
+     "labelled": 102,
+     "correct": 54,
+     "precision": 0.5934,
+     "recall": 0.5294,
+     "f1": 0.5596
+    },
+    "interception": {
+     "found": 117,
+     "labelled": 21,
+     "correct": 6,
+     "precision": 0.0513,
+     "recall": 0.2857,
+     "f1": 0.087
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3286,
+   "overall": {
+    "pass": {
+     "found": 99,
+     "labelled": 102,
+     "correct": 56,
+     "precision": 0.5657,
+     "recall": 0.549,
+     "f1": 0.5572
+    },
+    "interception": {
+     "found": 119,
+     "labelled": 21,
+     "correct": 7,
+     "precision": 0.0588,
+     "recall": 0.3333,
+     "f1": 0.1
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3441,
+   "overall": {
+    "pass": {
+     "found": 110,
+     "labelled": 102,
+     "correct": 61,
+     "precision": 0.5545,
+     "recall": 0.598,
+     "f1": 0.5755
+    },
+    "interception": {
+     "found": 121,
+     "labelled": 21,
+     "correct": 8,
+     "precision": 0.0661,
+     "recall": 0.381,
+     "f1": 0.1127
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.3284,
+   "overall": {
+    "pass": {
+     "found": 67,
+     "labelled": 102,
+     "correct": 46,
+     "precision": 0.6866,
+     "recall": 0.451,
+     "f1": 0.5444
+    },
+    "interception": {
+     "found": 68,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0735,
+     "recall": 0.2381,
+     "f1": 0.1124
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.331,
+   "overall": {
+    "pass": {
+     "found": 74,
+     "labelled": 102,
+     "correct": 49,
+     "precision": 0.6622,
+     "recall": 0.4804,
+     "f1": 0.5568
+    },
+    "interception": {
+     "found": 74,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0676,
+     "recall": 0.2381,
+     "f1": 0.1053
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3247,
+   "overall": {
+    "pass": {
+     "found": 77,
+     "labelled": 102,
+     "correct": 49,
+     "precision": 0.6364,
+     "recall": 0.4804,
+     "f1": 0.5475
+    },
+    "interception": {
+     "found": 77,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0649,
+     "recall": 0.2381,
+     "f1": 0.102
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3158,
+   "overall": {
+    "pass": {
+     "found": 83,
+     "labelled": 102,
+     "correct": 49,
+     "precision": 0.5904,
+     "recall": 0.4804,
+     "f1": 0.5297
+    },
+    "interception": {
+     "found": 77,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0649,
+     "recall": 0.2381,
+     "f1": 0.102
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3148,
+   "overall": {
+    "pass": {
+     "found": 94,
+     "labelled": 102,
+     "correct": 52,
+     "precision": 0.5532,
+     "recall": 0.5098,
+     "f1": 0.5306
+    },
+    "interception": {
+     "found": 80,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0625,
+     "recall": 0.2381,
+     "f1": 0.099
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.3469,
+   "overall": {
+    "pass": {
+     "found": 48,
+     "labelled": 102,
+     "correct": 41,
+     "precision": 0.8542,
+     "recall": 0.402,
+     "f1": 0.5467
+    },
+    "interception": {
+     "found": 47,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.1064,
+     "recall": 0.2381,
+     "f1": 0.1471
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3606,
+   "overall": {
+    "pass": {
+     "found": 56,
+     "labelled": 102,
+     "correct": 46,
+     "precision": 0.8214,
+     "recall": 0.451,
+     "f1": 0.5823
+    },
+    "interception": {
+     "found": 51,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.098,
+     "recall": 0.2381,
+     "f1": 0.1389
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3595,
+   "overall": {
+    "pass": {
+     "found": 59,
+     "labelled": 102,
+     "correct": 47,
+     "precision": 0.7966,
+     "recall": 0.4608,
+     "f1": 0.5839
+    },
+    "interception": {
+     "found": 53,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0943,
+     "recall": 0.2381,
+     "f1": 0.1351
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3515,
+   "overall": {
+    "pass": {
+     "found": 63,
+     "labelled": 102,
+     "correct": 47,
+     "precision": 0.746,
+     "recall": 0.4608,
+     "f1": 0.5697
+    },
+    "interception": {
+     "found": 54,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0926,
+     "recall": 0.2381,
+     "f1": 0.1333
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3581,
+   "overall": {
+    "pass": {
+     "found": 72,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.7083,
+     "recall": 0.5,
+     "f1": 0.5862
+    },
+    "interception": {
+     "found": 56,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0893,
+     "recall": 0.2381,
+     "f1": 0.1299
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.3651,
+   "overall": {
+    "pass": {
+     "found": 48,
+     "labelled": 102,
+     "correct": 43,
+     "precision": 0.8958,
+     "recall": 0.4216,
+     "f1": 0.5733
+    },
+    "interception": {
+     "found": 30,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.1333,
+     "recall": 0.1905,
+     "f1": 0.1569
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3689,
+   "overall": {
+    "pass": {
+     "found": 54,
+     "labelled": 102,
+     "correct": 46,
+     "precision": 0.8519,
+     "recall": 0.451,
+     "f1": 0.5897
+    },
+    "interception": {
+     "found": 33,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.1212,
+     "recall": 0.1905,
+     "f1": 0.1481
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3639,
+   "overall": {
+    "pass": {
+     "found": 58,
+     "labelled": 102,
+     "correct": 47,
+     "precision": 0.8103,
+     "recall": 0.4608,
+     "f1": 0.5875
+    },
+    "interception": {
+     "found": 36,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.1111,
+     "recall": 0.1905,
+     "f1": 0.1404
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3561,
+   "overall": {
+    "pass": {
+     "found": 61,
+     "labelled": 102,
+     "correct": 47,
+     "precision": 0.7705,
+     "recall": 0.4608,
+     "f1": 0.5767
+    },
+    "interception": {
+     "found": 38,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.1053,
+     "recall": 0.1905,
+     "f1": 0.1356
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3544,
+   "overall": {
+    "pass": {
+     "found": 67,
+     "labelled": 102,
+     "correct": 49,
+     "precision": 0.7313,
+     "recall": 0.4804,
+     "f1": 0.5799
+    },
+    "interception": {
+     "found": 41,
+     "labelled": 21,
+     "correct": 4,
+     "precision": 0.0976,
+     "recall": 0.1905,
+     "f1": 0.129
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.296,
+   "overall": {
+    "pass": {
+     "found": 41,
+     "labelled": 102,
+     "correct": 38,
+     "precision": 0.9268,
+     "recall": 0.3725,
+     "f1": 0.5315
+    },
+    "interception": {
+     "found": 12,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0833,
+     "recall": 0.0476,
+     "f1": 0.0606
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3043,
+   "overall": {
+    "pass": {
+     "found": 44,
+     "labelled": 102,
+     "correct": 40,
+     "precision": 0.9091,
+     "recall": 0.3922,
+     "f1": 0.5479
+    },
+    "interception": {
+     "found": 12,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0833,
+     "recall": 0.0476,
+     "f1": 0.0606
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.2996,
+   "overall": {
+    "pass": {
+     "found": 46,
+     "labelled": 102,
+     "correct": 40,
+     "precision": 0.8696,
+     "recall": 0.3922,
+     "f1": 0.5405
+    },
+    "interception": {
+     "found": 13,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0769,
+     "recall": 0.0476,
+     "f1": 0.0588
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3034,
+   "overall": {
+    "pass": {
+     "found": 50,
+     "labelled": 102,
+     "correct": 42,
+     "precision": 0.84,
+     "recall": 0.4118,
+     "f1": 0.5526
+    },
+    "interception": {
+     "found": 16,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0625,
+     "recall": 0.0476,
+     "f1": 0.0541
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3084,
+   "overall": {
+    "pass": {
+     "found": 54,
+     "labelled": 102,
+     "correct": 44,
+     "precision": 0.8148,
+     "recall": 0.4314,
+     "f1": 0.5641
+    },
+    "interception": {
+     "found": 17,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0588,
+     "recall": 0.0476,
+     "f1": 0.0526
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.2953,
+   "overall": {
+    "pass": {
+     "found": 37,
+     "labelled": 102,
+     "correct": 35,
+     "precision": 0.9459,
+     "recall": 0.3431,
+     "f1": 0.5036
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.5,
+     "recall": 0.0476,
+     "f1": 0.087
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3143,
+   "overall": {
+    "pass": {
+     "found": 42,
+     "labelled": 102,
+     "correct": 39,
+     "precision": 0.9286,
+     "recall": 0.3824,
+     "f1": 0.5417
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.5,
+     "recall": 0.0476,
+     "f1": 0.087
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3106,
+   "overall": {
+    "pass": {
+     "found": 43,
+     "labelled": 102,
+     "correct": 39,
+     "precision": 0.907,
+     "recall": 0.3824,
+     "f1": 0.5379
+    },
+    "interception": {
+     "found": 3,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.3333,
+     "recall": 0.0476,
+     "f1": 0.0833
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3141,
+   "overall": {
+    "pass": {
+     "found": 46,
+     "labelled": 102,
+     "correct": 41,
+     "precision": 0.8913,
+     "recall": 0.402,
+     "f1": 0.5541
+    },
+    "interception": {
+     "found": 6,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.1667,
+     "recall": 0.0476,
+     "f1": 0.0741
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3186,
+   "overall": {
+    "pass": {
+     "found": 50,
+     "labelled": 102,
+     "correct": 43,
+     "precision": 0.86,
+     "recall": 0.4216,
+     "f1": 0.5658
+    },
+    "interception": {
+     "found": 7,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.1429,
+     "recall": 0.0476,
+     "f1": 0.0714
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.2016,
+   "overall": {
+    "pass": {
+     "found": 27,
+     "labelled": 102,
+     "correct": 26,
+     "precision": 0.963,
+     "recall": 0.2549,
+     "f1": 0.4031
+    },
+    "interception": {
+     "found": 0,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.2137,
+   "overall": {
+    "pass": {
+     "found": 29,
+     "labelled": 102,
+     "correct": 28,
+     "precision": 0.9655,
+     "recall": 0.2745,
+     "f1": 0.4275
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.2137,
+   "overall": {
+    "pass": {
+     "found": 29,
+     "labelled": 102,
+     "correct": 28,
+     "precision": 0.9655,
+     "recall": 0.2745,
+     "f1": 0.4275
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2296,
+   "overall": {
+    "pass": {
+     "found": 33,
+     "labelled": 102,
+     "correct": 31,
+     "precision": 0.9394,
+     "recall": 0.3039,
+     "f1": 0.4593
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 5.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.2336,
+   "overall": {
+    "pass": {
+     "found": 35,
+     "labelled": 102,
+     "correct": 32,
+     "precision": 0.9143,
+     "recall": 0.3137,
+     "f1": 0.4672
+    },
+    "interception": {
+     "found": 3,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.3097,
+   "overall": {
+    "pass": {
+     "found": 90,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.5667,
+     "recall": 0.5,
+     "f1": 0.5312
+    },
+    "interception": {
+     "found": 115,
+     "labelled": 21,
+     "correct": 6,
+     "precision": 0.0522,
+     "recall": 0.2857,
+     "f1": 0.0882
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3108,
+   "overall": {
+    "pass": {
+     "found": 98,
+     "labelled": 102,
+     "correct": 54,
+     "precision": 0.551,
+     "recall": 0.5294,
+     "f1": 0.54
+    },
+    "interception": {
+     "found": 126,
+     "labelled": 21,
+     "correct": 6,
+     "precision": 0.0476,
+     "recall": 0.2857,
+     "f1": 0.0816
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3104,
+   "overall": {
+    "pass": {
+     "found": 101,
+     "labelled": 102,
+     "correct": 55,
+     "precision": 0.5446,
+     "recall": 0.5392,
+     "f1": 0.5419
+    },
+    "interception": {
+     "found": 131,
+     "labelled": 21,
+     "correct": 6,
+     "precision": 0.0458,
+     "recall": 0.2857,
+     "f1": 0.0789
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3143,
+   "overall": {
+    "pass": {
+     "found": 110,
+     "labelled": 102,
+     "correct": 57,
+     "precision": 0.5182,
+     "recall": 0.5588,
+     "f1": 0.5377
+    },
+    "interception": {
+     "found": 133,
+     "labelled": 21,
+     "correct": 7,
+     "precision": 0.0526,
+     "recall": 0.3333,
+     "f1": 0.0909
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3228,
+   "overall": {
+    "pass": {
+     "found": 119,
+     "labelled": 102,
+     "correct": 60,
+     "precision": 0.5042,
+     "recall": 0.5882,
+     "f1": 0.543
+    },
+    "interception": {
+     "found": 135,
+     "labelled": 21,
+     "correct": 8,
+     "precision": 0.0593,
+     "recall": 0.381,
+     "f1": 0.1026
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.3331,
+   "overall": {
+    "pass": {
+     "found": 77,
+     "labelled": 102,
+     "correct": 50,
+     "precision": 0.6494,
+     "recall": 0.4902,
+     "f1": 0.5587
+    },
+    "interception": {
+     "found": 72,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0694,
+     "recall": 0.2381,
+     "f1": 0.1075
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3276,
+   "overall": {
+    "pass": {
+     "found": 82,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.622,
+     "recall": 0.5,
+     "f1": 0.5543
+    },
+    "interception": {
+     "found": 78,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0641,
+     "recall": 0.2381,
+     "f1": 0.101
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3232,
+   "overall": {
+    "pass": {
+     "found": 84,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.6071,
+     "recall": 0.5,
+     "f1": 0.5484
+    },
+    "interception": {
+     "found": 81,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0617,
+     "recall": 0.2381,
+     "f1": 0.098
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3141,
+   "overall": {
+    "pass": {
+     "found": 90,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.5667,
+     "recall": 0.5,
+     "f1": 0.5312
+    },
+    "interception": {
+     "found": 82,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.061,
+     "recall": 0.2381,
+     "f1": 0.0971
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3221,
+   "overall": {
+    "pass": {
+     "found": 101,
+     "labelled": 102,
+     "correct": 54,
+     "precision": 0.5347,
+     "recall": 0.5294,
+     "f1": 0.532
+    },
+    "interception": {
+     "found": 86,
+     "labelled": 21,
+     "correct": 6,
+     "precision": 0.0698,
+     "recall": 0.2857,
+     "f1": 0.1121
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.366,
+   "overall": {
+    "pass": {
+     "found": 57,
+     "labelled": 102,
+     "correct": 47,
+     "precision": 0.8246,
+     "recall": 0.4608,
+     "f1": 0.5912
+    },
+    "interception": {
+     "found": 50,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.1,
+     "recall": 0.2381,
+     "f1": 0.1408
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3697,
+   "overall": {
+    "pass": {
+     "found": 63,
+     "labelled": 102,
+     "correct": 50,
+     "precision": 0.7937,
+     "recall": 0.4902,
+     "f1": 0.6061
+    },
+    "interception": {
+     "found": 54,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0926,
+     "recall": 0.2381,
+     "f1": 0.1333
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3685,
+   "overall": {
+    "pass": {
+     "found": 66,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.7727,
+     "recall": 0.5,
+     "f1": 0.6071
+    },
+    "interception": {
+     "found": 56,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0893,
+     "recall": 0.2381,
+     "f1": 0.1299
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3572,
+   "overall": {
+    "pass": {
+     "found": 72,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.7083,
+     "recall": 0.5,
+     "f1": 0.5862
+    },
+    "interception": {
+     "found": 57,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0877,
+     "recall": 0.2381,
+     "f1": 0.1282
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3737,
+   "overall": {
+    "pass": {
+     "found": 81,
+     "labelled": 102,
+     "correct": 55,
+     "precision": 0.679,
+     "recall": 0.5392,
+     "f1": 0.6011
+    },
+    "interception": {
+     "found": 61,
+     "labelled": 21,
+     "correct": 6,
+     "precision": 0.0984,
+     "recall": 0.2857,
+     "f1": 0.1463
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.3771,
+   "overall": {
+    "pass": {
+     "found": 50,
+     "labelled": 102,
+     "correct": 44,
+     "precision": 0.88,
+     "recall": 0.4314,
+     "f1": 0.5789
+    },
+    "interception": {
+     "found": 36,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.1389,
+     "recall": 0.2381,
+     "f1": 0.1754
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3808,
+   "overall": {
+    "pass": {
+     "found": 56,
+     "labelled": 102,
+     "correct": 47,
+     "precision": 0.8393,
+     "recall": 0.4608,
+     "f1": 0.5949
+    },
+    "interception": {
+     "found": 39,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.1282,
+     "recall": 0.2381,
+     "f1": 0.1667
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3757,
+   "overall": {
+    "pass": {
+     "found": 60,
+     "labelled": 102,
+     "correct": 48,
+     "precision": 0.8,
+     "recall": 0.4706,
+     "f1": 0.5926
+    },
+    "interception": {
+     "found": 42,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.119,
+     "recall": 0.2381,
+     "f1": 0.1587
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3678,
+   "overall": {
+    "pass": {
+     "found": 63,
+     "labelled": 102,
+     "correct": 48,
+     "precision": 0.7619,
+     "recall": 0.4706,
+     "f1": 0.5818
+    },
+    "interception": {
+     "found": 44,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.1136,
+     "recall": 0.2381,
+     "f1": 0.1538
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3643,
+   "overall": {
+    "pass": {
+     "found": 70,
+     "labelled": 102,
+     "correct": 50,
+     "precision": 0.7143,
+     "recall": 0.4902,
+     "f1": 0.5814
+    },
+    "interception": {
+     "found": 47,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.1064,
+     "recall": 0.2381,
+     "f1": 0.1471
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.281,
+   "overall": {
+    "pass": {
+     "found": 39,
+     "labelled": 102,
+     "correct": 36,
+     "precision": 0.9231,
+     "recall": 0.3529,
+     "f1": 0.5106
+    },
+    "interception": {
+     "found": 18,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0556,
+     "recall": 0.0476,
+     "f1": 0.0513
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.2889,
+   "overall": {
+    "pass": {
+     "found": 42,
+     "labelled": 102,
+     "correct": 38,
+     "precision": 0.9048,
+     "recall": 0.3725,
+     "f1": 0.5278
+    },
+    "interception": {
+     "found": 19,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0526,
+     "recall": 0.0476,
+     "f1": 0.05
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.2897,
+   "overall": {
+    "pass": {
+     "found": 45,
+     "labelled": 102,
+     "correct": 39,
+     "precision": 0.8667,
+     "recall": 0.3824,
+     "f1": 0.5306
+    },
+    "interception": {
+     "found": 20,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.05,
+     "recall": 0.0476,
+     "f1": 0.0488
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2943,
+   "overall": {
+    "pass": {
+     "found": 49,
+     "labelled": 102,
+     "correct": 41,
+     "precision": 0.8367,
+     "recall": 0.402,
+     "f1": 0.543
+    },
+    "interception": {
+     "found": 23,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0435,
+     "recall": 0.0476,
+     "f1": 0.0455
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3001,
+   "overall": {
+    "pass": {
+     "found": 53,
+     "labelled": 102,
+     "correct": 43,
+     "precision": 0.8113,
+     "recall": 0.4216,
+     "f1": 0.5548
+    },
+    "interception": {
+     "found": 23,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0435,
+     "recall": 0.0476,
+     "f1": 0.0455
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.2863,
+   "overall": {
+    "pass": {
+     "found": 37,
+     "labelled": 102,
+     "correct": 35,
+     "precision": 0.9459,
+     "recall": 0.3431,
+     "f1": 0.5036
+    },
+    "interception": {
+     "found": 8,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.125,
+     "recall": 0.0476,
+     "f1": 0.069
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3003,
+   "overall": {
+    "pass": {
+     "found": 41,
+     "labelled": 102,
+     "correct": 38,
+     "precision": 0.9268,
+     "recall": 0.3725,
+     "f1": 0.5315
+    },
+    "interception": {
+     "found": 8,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.125,
+     "recall": 0.0476,
+     "f1": 0.069
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.2973,
+   "overall": {
+    "pass": {
+     "found": 42,
+     "labelled": 102,
+     "correct": 38,
+     "precision": 0.9048,
+     "recall": 0.3725,
+     "f1": 0.5278
+    },
+    "interception": {
+     "found": 9,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.1111,
+     "recall": 0.0476,
+     "f1": 0.0667
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2965,
+   "overall": {
+    "pass": {
+     "found": 44,
+     "labelled": 102,
+     "correct": 39,
+     "precision": 0.8864,
+     "recall": 0.3824,
+     "f1": 0.5342
+    },
+    "interception": {
+     "found": 13,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0769,
+     "recall": 0.0476,
+     "f1": 0.0588
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3001,
+   "overall": {
+    "pass": {
+     "found": 49,
+     "labelled": 102,
+     "correct": 41,
+     "precision": 0.8367,
+     "recall": 0.402,
+     "f1": 0.543
+    },
+    "interception": {
+     "found": 14,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0714,
+     "recall": 0.0476,
+     "f1": 0.0571
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.2016,
+   "overall": {
+    "pass": {
+     "found": 27,
+     "labelled": 102,
+     "correct": 26,
+     "precision": 0.963,
+     "recall": 0.2549,
+     "f1": 0.4031
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.2137,
+   "overall": {
+    "pass": {
+     "found": 29,
+     "labelled": 102,
+     "correct": 28,
+     "precision": 0.9655,
+     "recall": 0.2745,
+     "f1": 0.4275
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.2137,
+   "overall": {
+    "pass": {
+     "found": 29,
+     "labelled": 102,
+     "correct": 28,
+     "precision": 0.9655,
+     "recall": 0.2745,
+     "f1": 0.4275
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2336,
+   "overall": {
+    "pass": {
+     "found": 35,
+     "labelled": 102,
+     "correct": 32,
+     "precision": 0.9143,
+     "recall": 0.3137,
+     "f1": 0.4672
+    },
+    "interception": {
+     "found": 3,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 6.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.2374,
+   "overall": {
+    "pass": {
+     "found": 37,
+     "labelled": 102,
+     "correct": 33,
+     "precision": 0.8919,
+     "recall": 0.3235,
+     "f1": 0.4748
+    },
+    "interception": {
+     "found": 4,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.31,
+   "overall": {
+    "pass": {
+     "found": 95,
+     "labelled": 102,
+     "correct": 52,
+     "precision": 0.5474,
+     "recall": 0.5098,
+     "f1": 0.5279
+    },
+    "interception": {
+     "found": 131,
+     "labelled": 21,
+     "correct": 7,
+     "precision": 0.0534,
+     "recall": 0.3333,
+     "f1": 0.0921
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3112,
+   "overall": {
+    "pass": {
+     "found": 103,
+     "labelled": 102,
+     "correct": 55,
+     "precision": 0.534,
+     "recall": 0.5392,
+     "f1": 0.5366
+    },
+    "interception": {
+     "found": 142,
+     "labelled": 21,
+     "correct": 7,
+     "precision": 0.0493,
+     "recall": 0.3333,
+     "f1": 0.0859
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3182,
+   "overall": {
+    "pass": {
+     "found": 105,
+     "labelled": 102,
+     "correct": 56,
+     "precision": 0.5333,
+     "recall": 0.549,
+     "f1": 0.5411
+    },
+    "interception": {
+     "found": 147,
+     "labelled": 21,
+     "correct": 8,
+     "precision": 0.0544,
+     "recall": 0.381,
+     "f1": 0.0952
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3226,
+   "overall": {
+    "pass": {
+     "found": 117,
+     "labelled": 102,
+     "correct": 59,
+     "precision": 0.5043,
+     "recall": 0.5784,
+     "f1": 0.5388
+    },
+    "interception": {
+     "found": 148,
+     "labelled": 21,
+     "correct": 9,
+     "precision": 0.0608,
+     "recall": 0.4286,
+     "f1": 0.1065
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 1,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3317,
+   "overall": {
+    "pass": {
+     "found": 125,
+     "labelled": 102,
+     "correct": 62,
+     "precision": 0.496,
+     "recall": 0.6078,
+     "f1": 0.5463
+    },
+    "interception": {
+     "found": 150,
+     "labelled": 21,
+     "correct": 10,
+     "precision": 0.0667,
+     "recall": 0.4762,
+     "f1": 0.117
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.3247,
+   "overall": {
+    "pass": {
+     "found": 84,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.6071,
+     "recall": 0.5,
+     "f1": 0.5484
+    },
+    "interception": {
+     "found": 78,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0641,
+     "recall": 0.2381,
+     "f1": 0.101
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3189,
+   "overall": {
+    "pass": {
+     "found": 90,
+     "labelled": 102,
+     "correct": 52,
+     "precision": 0.5778,
+     "recall": 0.5098,
+     "f1": 0.5417
+    },
+    "interception": {
+     "found": 83,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0602,
+     "recall": 0.2381,
+     "f1": 0.0962
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3148,
+   "overall": {
+    "pass": {
+     "found": 92,
+     "labelled": 102,
+     "correct": 52,
+     "precision": 0.5652,
+     "recall": 0.5098,
+     "f1": 0.5361
+    },
+    "interception": {
+     "found": 86,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0581,
+     "recall": 0.2381,
+     "f1": 0.0935
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3054,
+   "overall": {
+    "pass": {
+     "found": 99,
+     "labelled": 102,
+     "correct": 52,
+     "precision": 0.5253,
+     "recall": 0.5098,
+     "f1": 0.5174
+    },
+    "interception": {
+     "found": 86,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0581,
+     "recall": 0.2381,
+     "f1": 0.0935
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 2,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3187,
+   "overall": {
+    "pass": {
+     "found": 110,
+     "labelled": 102,
+     "correct": 56,
+     "precision": 0.5091,
+     "recall": 0.549,
+     "f1": 0.5283
+    },
+    "interception": {
+     "found": 89,
+     "labelled": 21,
+     "correct": 6,
+     "precision": 0.0674,
+     "recall": 0.2857,
+     "f1": 0.1091
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.3592,
+   "overall": {
+    "pass": {
+     "found": 65,
+     "labelled": 102,
+     "correct": 49,
+     "precision": 0.7538,
+     "recall": 0.4804,
+     "f1": 0.5868
+    },
+    "interception": {
+     "found": 55,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0909,
+     "recall": 0.2381,
+     "f1": 0.1316
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.359,
+   "overall": {
+    "pass": {
+     "found": 70,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.7286,
+     "recall": 0.5,
+     "f1": 0.593
+    },
+    "interception": {
+     "found": 59,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0847,
+     "recall": 0.2381,
+     "f1": 0.125
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3541,
+   "overall": {
+    "pass": {
+     "found": 72,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.7083,
+     "recall": 0.5,
+     "f1": 0.5862
+    },
+    "interception": {
+     "found": 61,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.082,
+     "recall": 0.2381,
+     "f1": 0.122
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.342,
+   "overall": {
+    "pass": {
+     "found": 79,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.6456,
+     "recall": 0.5,
+     "f1": 0.5635
+    },
+    "interception": {
+     "found": 62,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.0806,
+     "recall": 0.2381,
+     "f1": 0.1205
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 3,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3599,
+   "overall": {
+    "pass": {
+     "found": 87,
+     "labelled": 102,
+     "correct": 55,
+     "precision": 0.6322,
+     "recall": 0.5392,
+     "f1": 0.582
+    },
+    "interception": {
+     "found": 66,
+     "labelled": 21,
+     "correct": 6,
+     "precision": 0.0909,
+     "recall": 0.2857,
+     "f1": 0.1379
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.3891,
+   "overall": {
+    "pass": {
+     "found": 59,
+     "labelled": 102,
+     "correct": 49,
+     "precision": 0.8305,
+     "recall": 0.4804,
+     "f1": 0.6087
+    },
+    "interception": {
+     "found": 38,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.1316,
+     "recall": 0.2381,
+     "f1": 0.1695
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3837,
+   "overall": {
+    "pass": {
+     "found": 63,
+     "labelled": 102,
+     "correct": 50,
+     "precision": 0.7937,
+     "recall": 0.4902,
+     "f1": 0.6061
+    },
+    "interception": {
+     "found": 41,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.122,
+     "recall": 0.2381,
+     "f1": 0.1613
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.3787,
+   "overall": {
+    "pass": {
+     "found": 67,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.7612,
+     "recall": 0.5,
+     "f1": 0.6036
+    },
+    "interception": {
+     "found": 44,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.1136,
+     "recall": 0.2381,
+     "f1": 0.1538
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.3672,
+   "overall": {
+    "pass": {
+     "found": 73,
+     "labelled": 102,
+     "correct": 51,
+     "precision": 0.6986,
+     "recall": 0.5,
+     "f1": 0.5829
+    },
+    "interception": {
+     "found": 45,
+     "labelled": 21,
+     "correct": 5,
+     "precision": 0.1111,
+     "recall": 0.2381,
+     "f1": 0.1515
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3773,
+   "overall": {
+    "pass": {
+     "found": 79,
+     "labelled": 102,
+     "correct": 53,
+     "precision": 0.6709,
+     "recall": 0.5196,
+     "f1": 0.5856
+    },
+    "interception": {
+     "found": 50,
+     "labelled": 21,
+     "correct": 6,
+     "precision": 0.12,
+     "recall": 0.2857,
+     "f1": 0.169
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.2867,
+   "overall": {
+    "pass": {
+     "found": 42,
+     "labelled": 102,
+     "correct": 38,
+     "precision": 0.9048,
+     "recall": 0.3725,
+     "f1": 0.5278
+    },
+    "interception": {
+     "found": 23,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0435,
+     "recall": 0.0476,
+     "f1": 0.0455
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.2893,
+   "overall": {
+    "pass": {
+     "found": 44,
+     "labelled": 102,
+     "correct": 39,
+     "precision": 0.8864,
+     "recall": 0.3824,
+     "f1": 0.5342
+    },
+    "interception": {
+     "found": 24,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0417,
+     "recall": 0.0476,
+     "f1": 0.0444
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.2898,
+   "overall": {
+    "pass": {
+     "found": 47,
+     "labelled": 102,
+     "correct": 40,
+     "precision": 0.8511,
+     "recall": 0.3922,
+     "f1": 0.5369
+    },
+    "interception": {
+     "found": 26,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0385,
+     "recall": 0.0476,
+     "f1": 0.0426
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2853,
+   "overall": {
+    "pass": {
+     "found": 53,
+     "labelled": 102,
+     "correct": 41,
+     "precision": 0.7736,
+     "recall": 0.402,
+     "f1": 0.529
+    },
+    "interception": {
+     "found": 27,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.037,
+     "recall": 0.0476,
+     "f1": 0.0417
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 6,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.2909,
+   "overall": {
+    "pass": {
+     "found": 57,
+     "labelled": 102,
+     "correct": 43,
+     "precision": 0.7544,
+     "recall": 0.4216,
+     "f1": 0.5409
+    },
+    "interception": {
+     "found": 28,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0357,
+     "recall": 0.0476,
+     "f1": 0.0408
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.2939,
+   "overall": {
+    "pass": {
+     "found": 40,
+     "labelled": 102,
+     "correct": 37,
+     "precision": 0.925,
+     "recall": 0.3627,
+     "f1": 0.5211
+    },
+    "interception": {
+     "found": 9,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.1111,
+     "recall": 0.0476,
+     "f1": 0.0667
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.3023,
+   "overall": {
+    "pass": {
+     "found": 43,
+     "labelled": 102,
+     "correct": 39,
+     "precision": 0.907,
+     "recall": 0.3824,
+     "f1": 0.5379
+    },
+    "interception": {
+     "found": 9,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.1111,
+     "recall": 0.0476,
+     "f1": 0.0667
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.2994,
+   "overall": {
+    "pass": {
+     "found": 44,
+     "labelled": 102,
+     "correct": 39,
+     "precision": 0.8864,
+     "recall": 0.3824,
+     "f1": 0.5342
+    },
+    "interception": {
+     "found": 10,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.1,
+     "recall": 0.0476,
+     "f1": 0.0645
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2996,
+   "overall": {
+    "pass": {
+     "found": 46,
+     "labelled": 102,
+     "correct": 40,
+     "precision": 0.8696,
+     "recall": 0.3922,
+     "f1": 0.5405
+    },
+    "interception": {
+     "found": 13,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0769,
+     "recall": 0.0476,
+     "f1": 0.0588
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 8,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.3031,
+   "overall": {
+    "pass": {
+     "found": 51,
+     "labelled": 102,
+     "correct": 42,
+     "precision": 0.8235,
+     "recall": 0.4118,
+     "f1": 0.549
+    },
+    "interception": {
+     "found": 14,
+     "labelled": 21,
+     "correct": 1,
+     "precision": 0.0714,
+     "recall": 0.0476,
+     "f1": 0.0571
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 1.0
+   },
+   "mean_f1": 0.2197,
+   "overall": {
+    "pass": {
+     "found": 30,
+     "labelled": 102,
+     "correct": 29,
+     "precision": 0.9667,
+     "recall": 0.2843,
+     "f1": 0.4394
+    },
+    "interception": {
+     "found": 0,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 1.5
+   },
+   "mean_f1": 0.2197,
+   "overall": {
+    "pass": {
+     "found": 30,
+     "labelled": 102,
+     "correct": 29,
+     "precision": 0.9667,
+     "recall": 0.2843,
+     "f1": 0.4394
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 2.0
+   },
+   "mean_f1": 0.2197,
+   "overall": {
+    "pass": {
+     "found": 30,
+     "labelled": 102,
+     "correct": 29,
+     "precision": 0.9667,
+     "recall": 0.2843,
+     "f1": 0.4394
+    },
+    "interception": {
+     "found": 1,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 3.0
+   },
+   "mean_f1": 0.2392,
+   "overall": {
+    "pass": {
+     "found": 36,
+     "labelled": 102,
+     "correct": 33,
+     "precision": 0.9167,
+     "recall": 0.3235,
+     "f1": 0.4783
+    },
+    "interception": {
+     "found": 2,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  },
+  {
+   "rules": {
+    "control_radius_m": 8.0,
+    "min_hold_frames": 12,
+    "max_flight_s": 5.0
+   },
+   "mean_f1": 0.2429,
+   "overall": {
+    "pass": {
+     "found": 38,
+     "labelled": 102,
+     "correct": 34,
+     "precision": 0.8947,
+     "recall": 0.3333,
+     "f1": 0.4857
+    },
+    "interception": {
+     "found": 3,
+     "labelled": 21,
+     "correct": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   }
+  }
+ ]
+}

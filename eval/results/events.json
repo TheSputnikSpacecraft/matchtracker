@@ -1,0 +1,464 @@
+{
+  "tolerance_s": 1.0,
+  "validation_matches": [
+    "117093",
+    "132877"
+  ],
+  "test_matches": [
+    "128057",
+    "132831"
+  ],
+  "rules": {
+    "control_radius_m": 4.0,
+    "min_hold_frames": 4,
+    "max_flight_s": 2.0
+  },
+  "checks": {
+    "117093": {
+      "team_accuracy": {
+        "boxes": 59647,
+        "accuracy": 0.8772
+      },
+      "label_clock": {
+        "used": 0,
+        "source": "file",
+        "from_file": 0,
+        "from_our_ball": {
+          "shift": -1,
+          "median_m": 1.18,
+          "touches_with_ball_seen": 44,
+          "within_2m": 0.8182,
+          "best_median_m_over_2s_away": 8.91
+        }
+      },
+      "labelled_events": {
+        "pass": 43,
+        "interception": 11
+      }
+    },
+    "132877": {
+      "team_accuracy": {
+        "boxes": 63975,
+        "accuracy": 0.9567
+      },
+      "label_clock": {
+        "used": -8996,
+        "source": "our ball",
+        "from_file": null,
+        "from_our_ball": {
+          "shift": -8996,
+          "median_m": 1.21,
+          "touches_with_ball_seen": 73,
+          "within_2m": 0.7397,
+          "best_median_m_over_2s_away": 9.92
+        }
+      },
+      "labelled_events": {
+        "pass": 59,
+        "interception": 10
+      }
+    },
+    "128057": {
+      "team_accuracy": {
+        "boxes": 59013,
+        "accuracy": 0.8661
+      },
+      "label_clock": {
+        "used": -3,
+        "source": "file",
+        "from_file": -3,
+        "from_our_ball": {
+          "shift": -6,
+          "median_m": 3.9,
+          "touches_with_ball_seen": 28,
+          "within_2m": 0.3929,
+          "best_median_m_over_2s_away": 7.31
+        }
+      },
+      "labelled_events": {
+        "pass": 25,
+        "interception": 14
+      }
+    },
+    "132831": {
+      "team_accuracy": {
+        "boxes": 37075,
+        "accuracy": 0.9171
+      },
+      "label_clock": {
+        "used": -3,
+        "source": "our ball",
+        "from_file": null,
+        "from_our_ball": {
+          "shift": -3,
+          "median_m": 1.39,
+          "touches_with_ball_seen": 21,
+          "within_2m": 0.619,
+          "best_median_m_over_2s_away": 4.19
+        }
+      },
+      "labelled_events": {
+        "pass": 43,
+        "interception": 8
+      }
+    }
+  },
+  "validation": {
+    "nearest_player": {
+      "overall": {
+        "pass": {
+          "found": 138,
+          "labelled": 102,
+          "correct": 63,
+          "precision": 0.4565,
+          "recall": 0.6176,
+          "f1": 0.525
+        },
+        "interception": {
+          "found": 168,
+          "labelled": 21,
+          "correct": 9,
+          "precision": 0.0536,
+          "recall": 0.4286,
+          "f1": 0.0952
+        }
+      },
+      "mean_f1": 0.3101,
+      "by_match": {
+        "117093": {
+          "pass": {
+            "found": 59,
+            "labelled": 43,
+            "correct": 27,
+            "precision": 0.4576,
+            "recall": 0.6279,
+            "f1": 0.5294
+          },
+          "interception": {
+            "found": 70,
+            "labelled": 11,
+            "correct": 3,
+            "precision": 0.0429,
+            "recall": 0.2727,
+            "f1": 0.0741
+          }
+        },
+        "132877": {
+          "pass": {
+            "found": 79,
+            "labelled": 59,
+            "correct": 36,
+            "precision": 0.4557,
+            "recall": 0.6102,
+            "f1": 0.5217
+          },
+          "interception": {
+            "found": 98,
+            "labelled": 10,
+            "correct": 6,
+            "precision": 0.0612,
+            "recall": 0.6,
+            "f1": 0.1111
+          }
+        }
+      }
+    },
+    "rules": {
+      "overall": {
+        "pass": {
+          "found": 60,
+          "labelled": 102,
+          "correct": 50,
+          "precision": 0.8333,
+          "recall": 0.4902,
+          "f1": 0.6173
+        },
+        "interception": {
+          "found": 23,
+          "labelled": 21,
+          "correct": 4,
+          "precision": 0.1739,
+          "recall": 0.1905,
+          "f1": 0.1818
+        }
+      },
+      "mean_f1": 0.3995,
+      "by_match": {
+        "117093": {
+          "pass": {
+            "found": 27,
+            "labelled": 43,
+            "correct": 23,
+            "precision": 0.8519,
+            "recall": 0.5349,
+            "f1": 0.6571
+          },
+          "interception": {
+            "found": 7,
+            "labelled": 11,
+            "correct": 1,
+            "precision": 0.1429,
+            "recall": 0.0909,
+            "f1": 0.1111
+          }
+        },
+        "132877": {
+          "pass": {
+            "found": 33,
+            "labelled": 59,
+            "correct": 27,
+            "precision": 0.8182,
+            "recall": 0.4576,
+            "f1": 0.587
+          },
+          "interception": {
+            "found": 16,
+            "labelled": 10,
+            "correct": 3,
+            "precision": 0.1875,
+            "recall": 0.3,
+            "f1": 0.2308
+          }
+        }
+      }
+    },
+    "rules_labelled_players": {
+      "overall": {
+        "pass": {
+          "found": 57,
+          "labelled": 102,
+          "correct": 48,
+          "precision": 0.8421,
+          "recall": 0.4706,
+          "f1": 0.6038
+        },
+        "interception": {
+          "found": 25,
+          "labelled": 21,
+          "correct": 4,
+          "precision": 0.16,
+          "recall": 0.1905,
+          "f1": 0.1739
+        }
+      },
+      "mean_f1": 0.3889,
+      "by_match": {
+        "117093": {
+          "pass": {
+            "found": 23,
+            "labelled": 43,
+            "correct": 20,
+            "precision": 0.8696,
+            "recall": 0.4651,
+            "f1": 0.6061
+          },
+          "interception": {
+            "found": 7,
+            "labelled": 11,
+            "correct": 2,
+            "precision": 0.2857,
+            "recall": 0.1818,
+            "f1": 0.2222
+          }
+        },
+        "132877": {
+          "pass": {
+            "found": 34,
+            "labelled": 59,
+            "correct": 28,
+            "precision": 0.8235,
+            "recall": 0.4746,
+            "f1": 0.6022
+          },
+          "interception": {
+            "found": 18,
+            "labelled": 10,
+            "correct": 2,
+            "precision": 0.1111,
+            "recall": 0.2,
+            "f1": 0.1429
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "nearest_player": {
+      "overall": {
+        "pass": {
+          "found": 111,
+          "labelled": 68,
+          "correct": 17,
+          "precision": 0.1532,
+          "recall": 0.25,
+          "f1": 0.1899
+        },
+        "interception": {
+          "found": 151,
+          "labelled": 22,
+          "correct": 10,
+          "precision": 0.0662,
+          "recall": 0.4545,
+          "f1": 0.1156
+        }
+      },
+      "mean_f1": 0.1527,
+      "by_match": {
+        "128057": {
+          "pass": {
+            "found": 64,
+            "labelled": 25,
+            "correct": 8,
+            "precision": 0.125,
+            "recall": 0.32,
+            "f1": 0.1798
+          },
+          "interception": {
+            "found": 79,
+            "labelled": 14,
+            "correct": 7,
+            "precision": 0.0886,
+            "recall": 0.5,
+            "f1": 0.1505
+          }
+        },
+        "132831": {
+          "pass": {
+            "found": 47,
+            "labelled": 43,
+            "correct": 9,
+            "precision": 0.1915,
+            "recall": 0.2093,
+            "f1": 0.2
+          },
+          "interception": {
+            "found": 72,
+            "labelled": 8,
+            "correct": 3,
+            "precision": 0.0417,
+            "recall": 0.375,
+            "f1": 0.075
+          }
+        }
+      }
+    },
+    "rules": {
+      "overall": {
+        "pass": {
+          "found": 15,
+          "labelled": 68,
+          "correct": 8,
+          "precision": 0.5333,
+          "recall": 0.1176,
+          "f1": 0.1928
+        },
+        "interception": {
+          "found": 28,
+          "labelled": 22,
+          "correct": 5,
+          "precision": 0.1786,
+          "recall": 0.2273,
+          "f1": 0.2
+        }
+      },
+      "mean_f1": 0.1964,
+      "by_match": {
+        "128057": {
+          "pass": {
+            "found": 9,
+            "labelled": 25,
+            "correct": 3,
+            "precision": 0.3333,
+            "recall": 0.12,
+            "f1": 0.1765
+          },
+          "interception": {
+            "found": 18,
+            "labelled": 14,
+            "correct": 4,
+            "precision": 0.2222,
+            "recall": 0.2857,
+            "f1": 0.25
+          }
+        },
+        "132831": {
+          "pass": {
+            "found": 6,
+            "labelled": 43,
+            "correct": 5,
+            "precision": 0.8333,
+            "recall": 0.1163,
+            "f1": 0.2041
+          },
+          "interception": {
+            "found": 10,
+            "labelled": 8,
+            "correct": 1,
+            "precision": 0.1,
+            "recall": 0.125,
+            "f1": 0.1111
+          }
+        }
+      }
+    },
+    "rules_labelled_players": {
+      "overall": {
+        "pass": {
+          "found": 19,
+          "labelled": 68,
+          "correct": 7,
+          "precision": 0.3684,
+          "recall": 0.1029,
+          "f1": 0.1609
+        },
+        "interception": {
+          "found": 30,
+          "labelled": 22,
+          "correct": 5,
+          "precision": 0.1667,
+          "recall": 0.2273,
+          "f1": 0.1923
+        }
+      },
+      "mean_f1": 0.1766,
+      "by_match": {
+        "128057": {
+          "pass": {
+            "found": 9,
+            "labelled": 25,
+            "correct": 1,
+            "precision": 0.1111,
+            "recall": 0.04,
+            "f1": 0.0588
+          },
+          "interception": {
+            "found": 14,
+            "labelled": 14,
+            "correct": 3,
+            "precision": 0.2143,
+            "recall": 0.2143,
+            "f1": 0.2143
+          }
+        },
+        "132831": {
+          "pass": {
+            "found": 10,
+            "labelled": 43,
+            "correct": 6,
+            "precision": 0.6,
+            "recall": 0.1395,
+            "f1": 0.2264
+          },
+          "interception": {
+            "found": 16,
+            "labelled": 8,
+            "correct": 2,
+            "precision": 0.125,
+            "recall": 0.25,
+            "f1": 0.1667
+          }
+        }
+      }
+    }
+  }
+}

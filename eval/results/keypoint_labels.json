@@ -1,0 +1,12 @@
+{
+  "train": {
+    "kept": 2814,
+    "dropped": 36,
+    "median_line_error_m": 0.0619
+  },
+  "valid": {
+    "kept": 1437,
+    "dropped": 13,
+    "median_line_error_m": 0.0709
+  }
+}

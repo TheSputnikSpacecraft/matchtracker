@@ -1,0 +1,385 @@
+{
+  "stride": 2,
+  "validation_matches": [
+    "117093",
+    "132877"
+  ],
+  "test_matches": [
+    "128057",
+    "132831"
+  ],
+  "chosen": "botsort_soccernet_tuned",
+  "chosen_by": "highest HOTA on the validation matches",
+  "validation": {
+    "bytetrack_default": {
+      "settings": {
+        "method": "bytetrack",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 30,
+        "match_threshold": 0.8
+      },
+      "overall": {
+        "hota": 0.3658,
+        "det_a": 0.664,
+        "ass_a": 0.202,
+        "mota": 0.7806,
+        "idf1": 0.3293,
+        "id_switches": 1118,
+        "false_positives": 19507,
+        "misses": 8183,
+        "labelled_boxes": 131274
+      },
+      "by_match": {
+        "117093": {
+          "hota": 0.3041,
+          "det_a": 0.6459,
+          "ass_a": 0.1438,
+          "mota": 0.7622,
+          "idf1": 0.2795,
+          "id_switches": 792,
+          "false_positives": 8469,
+          "misses": 6374,
+          "labelled_boxes": 65736
+        },
+        "132877": {
+          "hota": 0.4172,
+          "det_a": 0.6816,
+          "ass_a": 0.2558,
+          "mota": 0.799,
+          "idf1": 0.3767,
+          "id_switches": 326,
+          "false_positives": 11038,
+          "misses": 1809,
+          "labelled_boxes": 65538
+        }
+      }
+    },
+    "botsort_default": {
+      "settings": {
+        "method": "botsort",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 30,
+        "match_threshold": 0.8
+      },
+      "overall": {
+        "hota": 0.3596,
+        "det_a": 0.6927,
+        "ass_a": 0.1872,
+        "mota": 0.7847,
+        "idf1": 0.3006,
+        "id_switches": 1088,
+        "false_positives": 19469,
+        "misses": 7707,
+        "labelled_boxes": 131274
+      },
+      "by_match": {
+        "117093": {
+          "hota": 0.3116,
+          "det_a": 0.6747,
+          "ass_a": 0.1446,
+          "mota": 0.7687,
+          "idf1": 0.2732,
+          "id_switches": 736,
+          "false_positives": 8426,
+          "misses": 6045,
+          "labelled_boxes": 65736
+        },
+        "132877": {
+          "hota": 0.4009,
+          "det_a": 0.7103,
+          "ass_a": 0.2267,
+          "mota": 0.8008,
+          "idf1": 0.3268,
+          "id_switches": 352,
+          "false_positives": 11043,
+          "misses": 1662,
+          "labelled_boxes": 65538
+        }
+      }
+    },
+    "bytetrack_soccernet_tuned": {
+      "settings": {
+        "method": "bytetrack",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 15,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.4806,
+        "det_a": 0.6664,
+        "ass_a": 0.347,
+        "mota": 0.7931,
+        "idf1": 0.5114,
+        "id_switches": 606,
+        "false_positives": 20766,
+        "misses": 5789,
+        "labelled_boxes": 131274
+      },
+      "by_match": {
+        "117093": {
+          "hota": 0.4099,
+          "det_a": 0.6514,
+          "ass_a": 0.2585,
+          "mota": 0.7832,
+          "idf1": 0.4303,
+          "id_switches": 430,
+          "false_positives": 9238,
+          "misses": 4585,
+          "labelled_boxes": 65736
+        },
+        "132877": {
+          "hota": 0.541,
+          "det_a": 0.6813,
+          "ass_a": 0.4299,
+          "mota": 0.803,
+          "idf1": 0.5894,
+          "id_switches": 176,
+          "false_positives": 11528,
+          "misses": 1204,
+          "labelled_boxes": 65538
+        }
+      }
+    },
+    "botsort_soccernet_tuned": {
+      "settings": {
+        "method": "botsort",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 60,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.5012,
+        "det_a": 0.6911,
+        "ass_a": 0.3641,
+        "mota": 0.7936,
+        "idf1": 0.5134,
+        "id_switches": 654,
+        "false_positives": 21013,
+        "misses": 5434,
+        "labelled_boxes": 131274
+      },
+      "by_match": {
+        "117093": {
+          "hota": 0.409,
+          "det_a": 0.6747,
+          "ass_a": 0.2487,
+          "mota": 0.7828,
+          "idf1": 0.4093,
+          "id_switches": 485,
+          "false_positives": 9416,
+          "misses": 4375,
+          "labelled_boxes": 65736
+        },
+        "132877": {
+          "hota": 0.5777,
+          "det_a": 0.7075,
+          "ass_a": 0.4721,
+          "mota": 0.8043,
+          "idf1": 0.6138,
+          "id_switches": 169,
+          "false_positives": 11597,
+          "misses": 1059,
+          "labelled_boxes": 65538
+        }
+      }
+    }
+  },
+  "test": {
+    "bytetrack_default": {
+      "settings": {
+        "method": "bytetrack",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 30,
+        "match_threshold": 0.8
+      },
+      "overall": {
+        "hota": 0.2355,
+        "det_a": 0.5069,
+        "ass_a": 0.1099,
+        "mota": 0.5763,
+        "idf1": 0.2136,
+        "id_switches": 1583,
+        "false_positives": 14247,
+        "misses": 39873,
+        "labelled_boxes": 131472
+      },
+      "by_match": {
+        "128057": {
+          "hota": 0.3023,
+          "det_a": 0.6205,
+          "ass_a": 0.1476,
+          "mota": 0.7274,
+          "idf1": 0.2802,
+          "id_switches": 594,
+          "false_positives": 9723,
+          "misses": 7605,
+          "labelled_boxes": 65736
+        },
+        "132831": {
+          "hota": 0.128,
+          "det_a": 0.3833,
+          "ass_a": 0.0429,
+          "mota": 0.4253,
+          "idf1": 0.1278,
+          "id_switches": 989,
+          "false_positives": 4524,
+          "misses": 32268,
+          "labelled_boxes": 65736
+        }
+      }
+    },
+    "botsort_default": {
+      "settings": {
+        "method": "botsort",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 30,
+        "match_threshold": 0.8
+      },
+      "overall": {
+        "hota": 0.2477,
+        "det_a": 0.5274,
+        "ass_a": 0.1169,
+        "mota": 0.5812,
+        "idf1": 0.2154,
+        "id_switches": 1539,
+        "false_positives": 14103,
+        "misses": 39417,
+        "labelled_boxes": 131472
+      },
+      "by_match": {
+        "128057": {
+          "hota": 0.3195,
+          "det_a": 0.6486,
+          "ass_a": 0.1577,
+          "mota": 0.7303,
+          "idf1": 0.2827,
+          "id_switches": 555,
+          "false_positives": 9663,
+          "misses": 7509,
+          "labelled_boxes": 65736
+        },
+        "132831": {
+          "hota": 0.1315,
+          "det_a": 0.3964,
+          "ass_a": 0.0439,
+          "mota": 0.4321,
+          "idf1": 0.1291,
+          "id_switches": 984,
+          "false_positives": 4440,
+          "misses": 31908,
+          "labelled_boxes": 65736
+        }
+      }
+    },
+    "bytetrack_soccernet_tuned": {
+      "settings": {
+        "method": "bytetrack",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 15,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.3007,
+        "det_a": 0.5305,
+        "ass_a": 0.171,
+        "mota": 0.6163,
+        "idf1": 0.2931,
+        "id_switches": 819,
+        "false_positives": 15655,
+        "misses": 33976,
+        "labelled_boxes": 131472
+      },
+      "by_match": {
+        "128057": {
+          "hota": 0.3655,
+          "det_a": 0.6227,
+          "ass_a": 0.2149,
+          "mota": 0.7365,
+          "idf1": 0.3512,
+          "id_switches": 365,
+          "false_positives": 10442,
+          "misses": 6514,
+          "labelled_boxes": 65736
+        },
+        "132831": {
+          "hota": 0.2085,
+          "det_a": 0.4305,
+          "ass_a": 0.1013,
+          "mota": 0.496,
+          "idf1": 0.2212,
+          "id_switches": 454,
+          "false_positives": 5213,
+          "misses": 27462,
+          "labelled_boxes": 65736
+        }
+      }
+    },
+    "botsort_soccernet_tuned": {
+      "settings": {
+        "method": "botsort",
+        "camera_motion": "none",
+        "high_threshold": 0.25,
+        "low_threshold": 0.1,
+        "new_track_threshold": 0.25,
+        "lost_frames": 60,
+        "match_threshold": 0.99
+      },
+      "overall": {
+        "hota": 0.3088,
+        "det_a": 0.5486,
+        "ass_a": 0.1745,
+        "mota": 0.6173,
+        "idf1": 0.2961,
+        "id_switches": 867,
+        "false_positives": 16166,
+        "misses": 33279,
+        "labelled_boxes": 131472
+      },
+      "by_match": {
+        "128057": {
+          "hota": 0.3814,
+          "det_a": 0.6458,
+          "ass_a": 0.2255,
+          "mota": 0.7348,
+          "idf1": 0.3654,
+          "id_switches": 362,
+          "false_positives": 10829,
+          "misses": 6241,
+          "labelled_boxes": 65736
+        },
+        "132831": {
+          "hota": 0.2025,
+          "det_a": 0.4436,
+          "ass_a": 0.0929,
+          "mota": 0.4998,
+          "idf1": 0.2103,
+          "id_switches": 505,
+          "false_positives": 5337,
+          "misses": 27038,
+          "labelled_boxes": 65736
+        }
+      }
+    }
+  }
+}
