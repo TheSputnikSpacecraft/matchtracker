@@ -1,12 +1,13 @@
 """FastAPI service: start and stop a session, and stream its results."""
 
-import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from functools import partial
 from pathlib import Path
 from typing import Annotated
 
+import anyio
+import anyio.abc
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -62,31 +63,34 @@ def create_app(
     async def stream(socket: WebSocket) -> None:
         await socket.accept()
 
-        async def send() -> None:
+        async def send(group: anyio.abc.TaskGroup) -> None:
             hello = HelloMessage(
                 pitch_length_m=settings.pitch.length_m, pitch_width_m=settings.pitch.width_m
             )
-            await socket.send_text(hello.model_dump_json())
-            async for event in session.events():
-                message = event.message if isinstance(event, Update) else event
-                await socket.send_text(message.model_dump_json())
+            try:
+                await socket.send_text(hello.model_dump_json())
+                async for event in session.events():
+                    message = event.message if isinstance(event, Update) else event
+                    await socket.send_text(message.model_dump_json())
+            except WebSocketDisconnect:
+                pass
+            group.cancel_scope.cancel()
 
-        async def wait_for_disconnect() -> None:
-            while True:
-                await socket.receive_text()
+        async def wait_for_disconnect(group: anyio.abc.TaskGroup) -> None:
+            try:
+                while True:
+                    await socket.receive_text()
+            except WebSocketDisconnect:
+                pass
+            group.cancel_scope.cancel()
 
         # Without the second task, a closed browser tab goes unnoticed until the next send.
-        tasks = [asyncio.create_task(send()), asyncio.create_task(wait_for_disconnect())]
-        try:
-            done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-            for task in done:
-                task.result()
-        except WebSocketDisconnect:
-            pass
-        finally:
-            for task in tasks:
-                task.cancel()
-            await asyncio.gather(*tasks, return_exceptions=True)
+        # An anyio task group (what Starlette itself uses) rather than asyncio tasks: hand-made
+        # cancel-and-gather cleanup could leak a stray CancelledError when the server shut the
+        # connection down at the same moment, which failed CI about one run in ten.
+        async with anyio.create_task_group() as group:
+            group.start_soon(send, group)
+            group.start_soon(wait_for_disconnect, group)
 
     @app.get("/api/video")
     async def video() -> StreamingResponse:
